@@ -600,6 +600,10 @@ def rx(s):
 <p>Receptförnyelse innebär alltid en medicinsk bedömning av läkare, som går igenom journal, tidigare ordinationer och behandlingsplan. Avgiften (450 kr) gäller bedömningen, även om receptet inte förnyas.</p>
 <p>Så går det till: du väljer din läkare, loggar in med BankID och betalar 450 kr vid beställningen. Därefter fyller du i ett kort formulär om vilket läkemedel det gäller och hur du mår. Din läkare går igenom begäran inom 48 timmar på vardagar.</p>
 <p><a class="btn btn-primary" href="{BOOK_RX}">Begär receptförnyelse (BankID)</a></p>
+<div class="note">
+<h3 style="font-size:1.1rem">Beställer du för en patient?</h3>
+<p>Är du sjuksköterska i hemsjukvården, personal på ett boende, god man eller annat ombud skickar du receptbegäran via vårt <a href="{CONTACT_FORM}">kontaktformulär</a> – det kräver inget BankID. Ange patientens namn och personnummer, vilka läkemedel och doser det gäller, när de tar slut, hur läkemedlen förvaras samt ditt namn, din roll och hur vi når dig. Formuläret är krypterat, så du kan skriva patientuppgifter där. Vi svarar inom en arbetsdag på vardagar. Avgiften för receptbedömning faktureras patienten.</p>
+</div>
 <p><b>Boka i stället en tid om</b></p>
 <ul>
 <li>läkaren tidigare har sagt att återbesök krävs innan nästa recept</li>
@@ -679,13 +683,17 @@ def doctors(s):
 def contact(s):
     p = "/kontakt/"
     body = page_hero(s, p, "Kontakt", "Kontakt",
-                     "Vi har ingen telefonmottagning. Skriv till oss via vårt kontaktformulär med BankID – då hamnar ditt meddelande säkert i rätt journal.",
+                     "Vi har ingen telefonmottagning. Skriv till oss via vårt säkra kontaktformulär – det kräver inget BankID, och meddelandet hamnar direkt hos oss i journalsystemet.",
                      crumbs="Kontakt", cta=False) + f"""
 <section><div class="wrap">
 <div class="grid grid-3">
 <div class="card"><h3>Skriv till oss</h3><p class="grow">Frågor om vård, recept, intyg eller bokning – ny patient eller redan patient. Meddelandet hamnar säkert hos oss i journalsystemet. Vi svarar inom två arbetsdagar.</p><a class="btn btn-primary" href="{CONTACT_FORM}">Öppna kontaktformuläret</a><a class="small" href="{LOGIN}">Redan patient? Logga in med BankID →</a></div>
 <div class="card"><h3>Ny patient?</h3><p class="grow">Du behöver inte ringa eller skriva först. Boka en läkarbedömning direkt med BankID – det går snabbast.</p><a class="btn btn-ghost" href="{s.href(p, '/boka/')}">Boka läkarbedömning</a></div>
 <div class="card"><h3>Mottagning</h3><p class="grow">{ADDRESS}. Besök på mottagningen sker efter överenskommelse med din läkare.</p><p class="small">E-post för allmänna frågor (inte för personuppgifter eller hälsofrågor): {EMAIL}</p></div>
+</div>
+<div class="note" style="margin-top:24px">
+<h2 style="font-size:1.3rem">Vårdpersonal, kommun, boende eller ombud?</h2>
+<p>Skriver du för en patients räkning – till exempel som sjuksköterska i hemsjukvården, personal på ett boende eller god man – använder du samma <a href="{CONTACT_FORM}">kontaktformulär</a>. Du behöver inget BankID. Ange patientens namn och personnummer, ditt namn, din roll och hur vi når dig. Formuläret är krypterat, så du kan skriva patientuppgifter där. Vi svarar inom en arbetsdag på vardagar.</p>
 </div>
 </div></section>
 <section><div class="wrap">{NOT_FOR_US}</div></section>
@@ -694,7 +702,7 @@ def contact(s):
 <p>Lillakliniken Psykiatri Cura drivs av {ORG}, {ADDRESS}.</p>
 </div></section>"""
     s.write(p, layout(s, p, "Kontakt | Lillakliniken Psykiatri Cura",
-                      "Kontakta Lillakliniken via kontaktformulär med BankID. Mottagning på Vändgatan 9 i Göteborg.", body))
+                      "Kontakta Lillakliniken via vårt säkra kontaktformulär – utan BankID. Mottagning på Vändgatan 9 i Göteborg.", body))
 
 
 def research(s):
@@ -736,7 +744,7 @@ def legals(s):
            ("Var uppgifterna lagras", "<p>Journal, bokning och meddelanden hanteras i vårt journalsystem Kaddio, med inloggning via BankID. Vi skickar inte hälsouppgifter via vanlig e-post eller via webbplatsen.</p>"),
            ("Hur länge vi sparar uppgifterna", "<p>Journaluppgifter sparas så länge patientdatalagen kräver, normalt minst tio år efter den sista anteckningen. Övriga uppgifter sparas så länge de behövs för ändamålet.</p>"),
            ("Dina rättigheter", "<p>Du har rätt att få information om och tillgång till dina uppgifter, begära rättelse och i vissa fall begära begränsning. Journaluppgifter kan inte raderas på begäran utom i de fall lagen medger. Du kan klaga till Integritetsskyddsmyndigheten (IMY).</p>"),
-           ("Kontakt", "<p>Frågor om personuppgifter skickar du via kontaktformuläret när du är inloggad, eller till vår postadress.</p>")],
+           ("Kontakt", "<p>Frågor om personuppgifter skickar du via vårt kontaktformulär (lillakliniken.kaddio.com/contact-us), eller till vår postadress.</p>")],
           "Integritetspolicy för Lillakliniken Psykiatri Cura.")
     legal(s, "/cookies/", "Cookies",
           "Den här webbplatsen använder inga cookies för spårning eller marknadsföring.",
@@ -751,7 +759,7 @@ def legals(s):
           "Patientsäkerhet hos Lillakliniken Psykiatri Cura.")
     legal(s, "/klagomal/", "Klagomål och synpunkter",
           "Vi vill veta om något inte blev som du förväntade dig.",
-          [("Kontakta oss först", "<p>Skriv till oss via kontaktformuläret när du är inloggad. Vi svarar och utreder ditt klagomål så snart vi kan.</p>"),
+          [("Kontakta oss först", "<p>Skriv till oss via vårt kontaktformulär (lillakliniken.kaddio.com/contact-us). Vi svarar och utreder ditt klagomål så snart vi kan.</p>"),
            ("Om du inte är nöjd", "<p>Du kan också vända dig till Patientnämnden i din region, som ger stöd och kan hjälpa dig att föra fram dina synpunkter. Inspektionen för vård och omsorg (IVO) tar emot klagomål på vården i vissa fall.</p>")],
           "Så lämnar du klagomål och synpunkter till Lillakliniken.")
 
