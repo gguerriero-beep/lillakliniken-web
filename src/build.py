@@ -627,7 +627,7 @@ def rx(s):
 <li>Medicinsk sammanfattning på begäran</li>
 </ul>
 <h2>Remiss och provtagning</h2>
-<p>Läkaren kan skriva remiss till annan vårdgivare eller till provtagning. Prover tas hos SYNLAB eller samarbetspartner. Laboratoriets kostnad tillkommer, och för hantering av remiss och svar tar vi en administrativ avgift på normalt 150–300 kr per provtagningstillfälle.</p>
+<p>Läkaren kan skriva remiss till annan vårdgivare eller till provtagning. Standardprover tas hos SYNLAB eller samarbetspartner och kostar 500 kr för provtagning och analyser. Remiss som skrivs utan läkarbesök kostar 750 kr. Prover hos annat laboratorium, t.ex. Sahlgrenska, kostar laboratoriets pris plus 150 kr och betalas i förskott.</p>
 <p>Priser för intyg och remiss finns på <a href="{h('/priser/')}">prissidan</a>.</p>
 <p><a class="btn btn-ghost" href="{LOGIN}">Logga in och beställ</a></p>
 </div></section>"""
@@ -649,7 +649,18 @@ def prices(s):
 <section><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
 {table("Läkarbesök", [("Nybesök hos specialistläkare i psykiatri", "60 min", "2 500 kr"), ("Nybesök vid mer komplex frågeställning", "90 min", "3 500 kr"), ("Journalgranskning inför övertag av pågående behandling (före nybesöket)", "30 min", "1 500 kr"), ("Återbesök", "30 min", "1 500 kr"), ("Återbesök", "45 min", "2 000 kr"), ("Återbesök", "60 min", "2 500 kr"), ("Telefonrådgivning", "20 min", "750 kr"), ("Anhörigkonsultation", "30 min", "1 500 kr"), ("Anhörigkonsultation", "60 min", "2 500 kr")])}
 {table("Utredning", [("ADHD-utredning (psykolog och specialistläkare, inkl. läkarbesök 90 min)", "Flera besök", "26 900 kr")])}
-{table("Recept, intyg och administration", [("Receptförnyelse", "–", "450 kr"), ("Kontakt med andra vårdgivare", "20 min", "750 kr"), ("Remissutfärdande", "15 min", "750 kr"), ("Specialistunderlag för vård", "20 min", "1 000 kr"), ("Läkarintyg till försäkringsbolag / arbetsgivare (inkl. moms)", "20 min", "1 250 kr"), ("Reseintyg för läkemedel (inkl. moms)", "20 min", "1 250 kr"), ("Läkarintyg för förskola (inkl. moms)", "20 min", "1 250 kr"), ("Sjukintyg FK7804", "30 min", "1 500 kr"), ("Medicinsk sammanfattning på begäran", "30 min", "1 500 kr"), ("Läkarutlåtande för aktivitets- eller sjukersättning", "60 min", "2 500 kr"), ("Färdtjänstintyg (inkl. moms)", "20 min", "1 875 kr"), ("Läkarintyg Transportstyrelsen (inkl. moms)", "30 min", "1 875 kr"), ("Rättsligt intyg / medicinskt underlag (inkl. moms)", "30 min", "1 875 kr"), ("Administrativ avgift provtagning (labbkostnad tillkommer)", "–", "150–300 kr")])}
+{table("Recept, intyg och administration", [("Receptförnyelse", "–", "450 kr"), ("Kontakt med andra vårdgivare", "20 min", "750 kr"), ("Remissutfärdande", "15 min", "750 kr"), ("Specialistunderlag för vård", "20 min", "1 000 kr"), ("Läkarintyg till försäkringsbolag / arbetsgivare (inkl. moms)", "20 min", "1 250 kr"), ("Reseintyg för läkemedel (inkl. moms)", "20 min", "1 250 kr"), ("Läkarintyg för förskola (inkl. moms)", "20 min", "1 250 kr"), ("Sjukintyg FK7804", "30 min", "1 500 kr"), ("Medicinsk sammanfattning på begäran", "30 min", "1 500 kr"), ("Läkarutlåtande för aktivitets- eller sjukersättning", "60 min", "2 500 kr"), ("Färdtjänstintyg (inkl. moms)", "20 min", "1 875 kr"), ("Läkarintyg Transportstyrelsen (inkl. moms)", "30 min", "1 875 kr"), ("Rättsligt intyg / medicinskt underlag (inkl. moms)", "30 min", "1 875 kr")])}
+{table("Provtagning och laboratorieprover", [("Provtagning och analyser av standardprover (SYNLAB)", "–", "500 kr"), ("Remiss utan läkarbesök (tillkommer)", "15 min", "750 kr"), ("Specialprover hos annat laboratorium, t.ex. Sahlgrenska (betalas i förskott)", "–", "Labbets pris + 150 kr")])}
+</div></section>
+<section><div class="wrap prose">
+<h2>Så fungerar provtagning</h2>
+<ul>
+<li>Läkaren skickar en elektronisk remiss. Du lämnar proverna på en ansluten provtagningsmottagning nära dig, se <a href="https://provio.nu/new-map/v2/lillaklinikenpsykiatricura/" target="_blank" rel="noopener">kartan över provtagningsställen</a>.</li>
+<li>Provtagning och analyser av standardprover kostar 500 kr, oavsett var du lämnar proverna.</li>
+<li>Om remissen skrivs vid ett bokat läkarbesök ingår remissen i besöket. Om den skrivs utan besök tillkommer 750 kr för remissutfärdande.</li>
+<li>Prover som inte kan analyseras via SYNLAB skickas till annat laboratorium med pappersremiss. Då betalar du laboratoriets pris plus en administrativ avgift på 150 kr i förskott. Om laboratoriet debiterar ytterligare avgifter kan dessa tillkomma.</li>
+<li>Normala provsvar meddelas i Kaddio och ingår i priset. Om svaren behöver diskuteras bokar vi ett uppföljande besök.</li>
+</ul>
 </div></section>
 <section class="band-white"><div class="wrap prose">
 <h2>Villkor</h2>
