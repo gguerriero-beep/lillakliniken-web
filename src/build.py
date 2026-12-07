@@ -602,7 +602,7 @@ def rx(s):
 <p><a class="btn btn-primary" href="{BOOK_RX}">Begär receptförnyelse (BankID)</a></p>
 <div class="note">
 <h3 style="font-size:1.1rem">Beställer du för en patient?</h3>
-<p>Är du sjuksköterska i hemsjukvården, personal på ett boende, god man eller annat ombud skickar du receptbegäran via vårt <a href="{CONTACT_FORM}">kontaktformulär</a> – det kräver inget BankID. Ange patientens namn och personnummer, vilka läkemedel och doser det gäller, när de tar slut, hur läkemedlen förvaras samt ditt namn, din roll och hur vi når dig. Formuläret är krypterat, så du kan skriva patientuppgifter där. Vi svarar inom en arbetsdag på vardagar. Avgiften för receptbedömning faktureras patienten.</p>
+<p>Är du sjuksköterska i hemsjukvården, personal på ett boende, god man eller annat ombud skickar du receptbegäran via vårt <a href="{CONTACT_FORM}">kontaktformulär</a> – det kräver inget BankID. Ange patientens namn och personnummer, vilka läkemedel och doser det gäller, när de tar slut, hur läkemedlen förvaras samt ditt namn, din roll och hur vi når dig. Formuläret är krypterat, så du kan skriva patientuppgifter där. Vi svarar inom två arbetsdagar. Avgiften för receptbedömning faktureras patienten.</p>
 </div>
 <p><b>Boka i stället en tid om</b></p>
 <ul>
@@ -704,7 +704,7 @@ def contact(s):
 </div>
 <div class="note" style="margin-top:24px">
 <h2 style="font-size:1.3rem">Vårdpersonal, kommun, boende eller ombud?</h2>
-<p>Skriver du för en patients räkning – till exempel som sjuksköterska i hemsjukvården, personal på ett boende eller god man – använder du samma <a href="{CONTACT_FORM}">kontaktformulär</a>. Du behöver inget BankID. Ange patientens namn och personnummer, ditt namn, din roll och hur vi når dig. Formuläret är krypterat, så du kan skriva patientuppgifter där. Vi svarar inom en arbetsdag på vardagar.</p>
+<p>Skriver du för en patients räkning – till exempel som sjuksköterska i hemsjukvården, personal på ett boende eller god man – använder du samma <a href="{CONTACT_FORM}">kontaktformulär</a>. Du behöver inget BankID. Ange patientens namn och personnummer, ditt namn, din roll och hur vi når dig. Formuläret är krypterat, så du kan skriva patientuppgifter där. Vi svarar inom två arbetsdagar.</p>
 </div>
 </div></section>
 <section><div class="wrap">{NOT_FOR_US}</div></section>
