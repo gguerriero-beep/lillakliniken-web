@@ -47,7 +47,6 @@ BOOK_NEW_90 = K + "/booking/cal/psykiater-nybesok-90-min-online"
 BOOK_ADHD = K + "/booking/cal/psykiater-nybesok-90-min-online"   # byt till ADHD-frågeställning när den finns
 BOOK_RX = K + "/booking/cal/psykiater-forskrivningsfornyelse"
 BOOK_ONSITE_90 = K + "/booking/cal/psykiater-nybesok-90-min-mottagning-goteborg"
-BOOK_JOURNAL = K + "/booking/cal/journalgranskning-infor-overtag-av-behandling-30-min"
 LOGIN = K + "/login"
 CONTACT_FORM = K + "/contact-us"
 KDK = "https://lillaklinikendk.kaddio.com"   # dansk enhed (DKK)
@@ -508,9 +507,9 @@ def boka(s):
 <div class="actions"><a class="btn btn-primary" href="{BOOK_ONSITE_90}">Boka 90 min på mottagningen</a></div></div>
 </div>
 <div class="card" style="margin-top:24px"><span class="eyebrow">Pågående behandling</span><h3>Vill du att vi tar över din behandling?</h3>
-<p class="grow">Har du redan en diagnos och pågående läkemedelsbehandling, till exempel för ADHD, börjar du med en journalgranskning. Läkaren går igenom din journal och tidigare utredning och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Du betalar vid bokningen, fyller i ett kort formulär och laddar upp journalkopia och utredning i Kaddio. Övertag kan inte garanteras innan medicinsk bedömning.</p>
+<p class="grow">Har du redan en diagnos och pågående läkemedelsbehandling, till exempel för ADHD, börjar du med en journalgranskning. Läkaren går igenom din journal och tidigare utredning och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Skriv till oss via kontaktformuläret, så återkommer vi med pris och nästa steg. Du betalar via en länk innan granskningen och laddar upp journalkopia och utredning i Kaddio. Övertag kan inte garanteras innan medicinsk bedömning.</p>
 <div class="price-row"><span>Journalgranskning, 30 minuter</span><strong>1 500 kr</strong></div>
-<div class="actions"><a class="btn btn-ghost" href="{BOOK_JOURNAL}">Boka journalgranskning</a></div></div>
+<div class="actions"><a class="btn btn-ghost" href="{CONTACT_FORM}">Skriv till oss</a></div></div>
 <p class="muted" style="margin-top:24px">Du bokar och loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Boka 60 minuter online – läkaren hjälper dig vidare.</p>
 <p class="muted">Redan patient? <a href="{LOGIN}">Logga in</a> för att boka återbesök eller skriva till oss. Bor du i Danmark? <a href="{h('/dk/')}">Book på dansk</a>.</p>
 </div></section>
@@ -553,7 +552,7 @@ def adhd(s):
 <div class="section-head"><h2>Vanliga frågor</h2></div>
 {faq([
     ("Kan jag boka en utredning direkt?", "Nej. Utredningen bokas först efter en läkarbedömning, så att du inte genomgår en utredning som inte behövs."),
-    ("Jag har redan en ADHD-diagnos. Kan jag få behandling hos er?", f'Ja. Har du en pågående läkemedelsbehandling börjar du med en <a href="{BOOK_JOURNAL}">journalgranskning</a> (30 min, 1 500 kr): läkaren går igenom din utredning och journal och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Har du diagnos men ingen pågående behandling bokar du ett nybesök och laddar upp ditt utredningsutlåtande i Kaddio.'),
+    ("Jag har redan en ADHD-diagnos. Kan jag få behandling hos er?", f'Ja. Har du en pågående läkemedelsbehandling börjar du med en journalgranskning (30 min, 1 500 kr). Skriv till oss via <a href="{CONTACT_FORM}">kontaktformuläret</a>, så återkommer vi med nästa steg. Läkaren går igenom din utredning och journal och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Har du diagnos men ingen pågående behandling bokar du ett nybesök och laddar upp ditt utredningsutlåtande i Kaddio.'),
     ("Kan ni skriva ut mitt tidigare läkemedel direkt?", "Vi förnyar inte recept på centralstimulerande läkemedel utan en egen bedömning. Det är en fråga om patientsäkerhet."),
 ])}
 </div></section>
@@ -652,9 +651,9 @@ def prices(s):
                      "Vi är en privat mottagning utan avtal med regionen. Högkostnadsskyddet gäller inte. Alla priser i svenska kronor.",
                      crumbs="Priser", cta=False) + f"""
 <section><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
-{table("Läkarbesök", [("Nybesök hos specialistläkare i psykiatri", "60 min", "2 500 kr"), ("Nybesök vid mer komplex frågeställning", "90 min", "3 500 kr"), (f'<a href="{BOOK_JOURNAL}">Journalgranskning inför övertag av pågående behandling</a> (före nybesöket)', "30 min", "1 500 kr"), ("Återbesök", "30 min", "1 500 kr"), ("Återbesök", "45 min", "2 000 kr"), ("Återbesök", "60 min", "2 500 kr"), ("Telefonrådgivning", "20 min", "750 kr"), ("Anhörigkonsultation", "30 min", "1 500 kr"), ("Anhörigkonsultation", "60 min", "2 500 kr")])}
+{table("Läkarbesök", [("Nybesök hos specialistläkare i psykiatri", "60 min", "2 500 kr"), ("Nybesök vid mer komplex frågeställning", "90 min", "3 500 kr"), ("Journalgranskning inför övertag av pågående behandling (före nybesöket)", "30 min", "1 500 kr"), ("Återbesök", "30 min", "1 500 kr"), ("Återbesök", "45 min", "2 000 kr"), ("Återbesök", "60 min", "2 500 kr"), ("Telefonrådgivning", "20 min", "750 kr"), ("Anhörigkonsultation", "30 min", "1 500 kr"), ("Anhörigkonsultation", "60 min", "2 500 kr")])}
 {table("Utredning", [("ADHD-utredning (psykolog och specialistläkare, inkl. läkarbesök 90 min)", "Flera besök", "26 900 kr")])}
-{table("Recept, intyg och administration", [("Receptförnyelse", "–", "450 kr"), ("Kontakt med andra vårdgivare", "20 min", "750 kr"), ("Remissutfärdande", "15 min", "750 kr"), ("Specialistunderlag för vård", "20 min", "1 000 kr"), ("Läkarintyg till försäkringsbolag / arbetsgivare (inkl. moms)", "20 min", "1 250 kr"), ("Reseintyg för läkemedel (inkl. moms)", "20 min", "1 250 kr"), ("Läkarintyg för förskola (inkl. moms)", "20 min", "1 250 kr"), ("Sjukintyg FK7804", "30 min", "1 500 kr"), ("Medicinsk sammanfattning på begäran", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag inför intyg, utlåtande eller bedömning", "per påbörjad 30 min", "1 500 kr"), ("Läkarutlåtande för aktivitets- eller sjukersättning", "60 min", "2 500 kr"), ("Färdtjänstintyg (inkl. moms)", "20 min", "1 875 kr"), ("Läkarintyg Transportstyrelsen (inkl. moms)", "30 min", "1 875 kr"), ("Rättsligt intyg / medicinskt underlag (inkl. moms)", "30 min", "1 875 kr")])}
+{table("Recept, intyg och administration", [("Receptförnyelse", "–", "450 kr"), ("Kontakt med andra vårdgivare", "20 min", "750 kr"), ("Remissutfärdande", "15 min", "750 kr"), ("Specialistunderlag för vård", "20 min", "1 000 kr"), ("Läkarintyg till försäkringsbolag / arbetsgivare (inkl. moms)", "20 min", "1 250 kr"), ("Reseintyg för läkemedel (inkl. moms)", "20 min", "1 250 kr"), ("Läkarintyg för förskola (inkl. moms)", "20 min", "1 250 kr"), ("Sjukintyg FK7804", "30 min", "1 500 kr"), ("Medicinsk sammanfattning på begäran", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag inför intyg, utlåtande eller bedömning", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag", "60 min", "2 500 kr"), ("Journalgenomgång av externa underlag", "90 min", "3 500 kr"), ("Läkarutlåtande för aktivitets- eller sjukersättning", "60 min", "2 500 kr"), ("Färdtjänstintyg (inkl. moms)", "20 min", "1 875 kr"), ("Läkarintyg Transportstyrelsen (inkl. moms)", "30 min", "1 875 kr"), ("Rättsligt intyg / medicinskt underlag (inkl. moms)", "30 min", "1 875 kr")])}
 {table("Provtagning och laboratorieprover", [("Provtagning och analyser av standardprover (SYNLAB)", "–", "500 kr"), ("Remiss utan läkarbesök (tillkommer)", "15 min", "750 kr"), ("Specialprover hos annat laboratorium, t.ex. Sahlgrenska (betalas i förskott)", "–", "Labbets pris + 150 kr")])}
 </div></section>
 <section><div class="wrap prose">
@@ -674,7 +673,7 @@ def prices(s):
 <li>Villkor för avbokning och ombokning framgår när du bokar.</li>
 <li>Tiderna är ungefärliga. Journalföring, bedömning och förskrivning kan ingå i den bokade tiden.</li>
 <li>Intyg och administrativa tjänster är inte patientbesök och bokas separat.</li>
-<li>Genomgång av journaler och utredningar från andra vårdgivare ingår i ADHD-utredningen och, vid kortare underlag, i besöket. Vid mer omfattande underlag, till exempel inför ett utlåtande, lämnar läkaren en tidsuppskattning i förväg. Arbetet påbörjas när du eller beställaren har godkänt och betalat kostnaden. Underlag som i första hand ska användas av någon annan än vården är momspliktiga (25 %).</li>
+<li>Genomgång av journaler och utredningar från andra vårdgivare ingår i ADHD-utredningen och, vid kortare underlag, i besöket. Vid mer omfattande underlag, till exempel inför ett utlåtande, lämnar läkaren en tidsuppskattning (30, 60 eller 90 minuter) i förväg och bokar genomgången. Arbetet påbörjas när du eller beställaren har godkänt och betalat kostnaden. Underlag som i första hand ska användas av någon annan än vården är momspliktiga (25 %).</li>
 </ul>
 </div></section>
 {cta_band(s, p)}"""
