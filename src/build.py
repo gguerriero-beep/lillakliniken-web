@@ -411,23 +411,25 @@ def home(s):
 DOCTORS = [
     ("giuseppe-guerriero.jpg", "Giuseppe Guerriero", "Specialistläkare i psykiatri · grundare och medicinskt ansvarig",
      "Ser varje människa som en helhet, där symtom är ett uttryck för samspelet mellan kropp, psyke och livssituation. Lång klinisk erfarenhet i Sverige och internationellt, och doktorand vid Sahlgrenska akademin, Göteborgs universitet.",
-     "Svenska, italienska, engelska, danska"),
+     "Svenska, italienska, engelska, danska", "giuseppe-guerriero", "Online och på mottagningen i Göteborg"),
     ("nikolai-magerkurth.jpg", "Nikolai Magerkurth", "Specialistläkare i psykiatri",
      "Humanistisk och fenomenologisk inriktning med en helhetssyn på människan. Ser behandling som en relationell process där samtalet är lika viktigt som läkemedlet.",
-     "Svenska, engelska, spanska"),
+     "Svenska, engelska, spanska", "nikolai-magerkurth", "Online via video"),
     ("cecilia-mircica.jpg", "Cecilia Mircica", "Specialistläkare i psykiatri och allmänmedicin",
      "Helhetsinriktad och systemisk, med blick för relationer, familj och livssituation. Kombinerar medicinska och psykologiska perspektiv och har även utbildning i psykologi och psykoterapi.",
-     "Svenska, rumänska, engelska"),
+     "Svenska, rumänska, engelska", "cecilia-mircica", "På mottagningen i Göteborg"),
 ]
 
 
 def doctors_grid(s, path, short=False):
     out = []
-    for img, name, role, bio, langs in DOCTORS:
+    for img, name, role, bio, langs, slug, where in DOCTORS:
         b = "" if short else f"<p>{bio}</p>"
         src = s.asset(path, "img/" + img)
+        book = "" if short else (f'<span class="langs">Nybesök: {where}</span>'
+                                 f'<a class="btn btn-primary doctor-book" href="{K}/booking/{slug}">Boka tid hos {name.split()[0]}</a>')
         out.append(f'<div class="doctor"><img class="photo" src="{src}" alt="{name}" width="120" height="120" loading="lazy"><h3>{name}</h3>'
-                   f'<span class="role">{role}</span>{b}<span class="langs">Språk: {langs}</span></div>')
+                   f'<span class="role">{role}</span>{b}<span class="langs">Språk: {langs}</span>{book}</div>')
     return '<div class="doctors">' + "".join(out) + "</div>"
 
 
