@@ -538,6 +538,12 @@ def goteborg(s):
 <p>Läget är ett medvetet val: inga köer, ingen trängsel och inga långa korridorer. Ett besök här blir lugnt och diskret, i en miljö som är både professionell och personlig.</p>
 <p>Hit kommer du för nybesök på plats och när läkaren behöver träffa dig fysiskt, till exempel vid en kroppslig undersökning. Övriga besök sker ofta via video, så att du slipper resa.</p>
 <img class="photo-wide" src="{s.asset(p, 'img/mottagning-vallmo.jpg')}" alt="Ljustak med himmel och en tavla med två vallmor i vaser" width="1000" height="1000" loading="lazy" style="max-width:520px">
+<h2>Hitta hit</h2>
+<ul>
+<li><b>Spårvagn 1 och 5</b> till Kaggeledstorget eller Munkebäckstorget</li>
+<li><b>Buss 17</b> till Qvidingsgatan</li>
+</ul>
+<p>Aktuella tider och resvägar hittar du hos <a href="https://www.vasttrafik.se/" rel="noopener">Västtrafik</a>.</p>
 <h2>Så bokar du</h2>
 <ol>
 <li>Välj besök ovan – på mottagningen eller via video.</li>
