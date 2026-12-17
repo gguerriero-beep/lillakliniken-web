@@ -375,7 +375,7 @@ def home(s):
 </div></section>
 
 <section style="padding-top:0" aria-labelledby="mottagning"><div class="wrap">
-<div class="section-head section-head-leaf"><h2 id="mottagning">Vår mottagning i Göteborg</h2><p class="muted">En liten, lugn mottagning på {ADDRESS}. Här träffar du läkaren när ett besök på plats behövs – övriga besök sker via video.</p></div>
+<div class="section-head section-head-leaf"><h2 id="mottagning">Vår mottagning i Göteborg</h2><p class="muted">En liten, lugn mottagning i en villa nära Östra sjukhuset, på {ADDRESS}. Här träffar du läkaren när ett besök på plats behövs – övriga besök sker via video.</p></div>
 <div class="gallery">
 <img src="{s.asset(p, 'img/mottagning-rum.jpg')}" alt="Mottagningsrummet i dagsljus, med skrivbord, en fåtölj och ett fönster med gröna växter" width="1400" height="729" loading="lazy">
 <img src="{s.asset(p, 'img/mottagning-ljusrum.jpg')}" alt="Mottagningsrum med ljustak som visar himmel, ett skrivbord med en grön växt och två fåtöljer" width="900" height="1152" loading="lazy">
@@ -447,7 +447,7 @@ def how(s):
 </div></section>
 <section class="band-white"><div class="wrap prose">
 <h2>Online eller på mottagningen</h2>
-<p>De flesta besök sker via video, oavsett var i Sverige du bor. Vår mottagning ligger på {ADDRESS}. Besök på mottagningen bokas efter överenskommelse med din läkare, till exempel när en fysisk undersökning behövs.</p>
+<p>De flesta besök sker via video, oavsett var i Sverige du bor. Vår mottagning ligger i en villa i ett lugnt bostadsområde nära Östra sjukhuset, på {ADDRESS}. Besök på mottagningen bokas efter överenskommelse med din läkare, till exempel när en fysisk undersökning behövs.</p>
 <h2>Vad du kan förvänta dig vid första besöket</h2>
 <ul>
 <li>En genomgång av dina besvär, din bakgrund och tidigare behandling</li>
@@ -534,7 +534,9 @@ def goteborg(s):
 <h2>Privat psykiatri i Göteborg</h2>
 <p>Lillakliniken Psykiatri Cura är en liten privat psykiatrisk mottagning för vuxna. Hos oss är det en specialistläkare i psykiatri som gör bedömningen, beslutar om behandling och följer upp – och du träffar samma läkare över tid. Du behöver ingen remiss och ingen vårdcentral först.</p>
 <h2>Mottagningen</h2>
-<p>Mottagningen ligger på {ADDRESS}: ett lugnt rum med dagsljus och ett litet väntrum. Hit kommer du för nybesök på plats och när läkaren behöver träffa dig fysiskt. Övriga besök sker ofta via video, så att du slipper resa.</p>
+<p>Mottagningen ligger i en villa i ett lugnt bostadsområde nära Östra sjukhuset, på {ADDRESS}. Utifrån ser det ut som ett vanligt hus. Innanför finns en fullständig mottagning med tre samtalsrum, ett behandlingsrum, väntrum och toalett.</p>
+<p>Läget är ett medvetet val: inga köer, ingen trängsel och inga långa korridorer. Ett besök här blir lugnt och diskret, i en miljö som är både professionell och personlig.</p>
+<p>Hit kommer du för nybesök på plats och när läkaren behöver träffa dig fysiskt, till exempel vid en kroppslig undersökning. Övriga besök sker ofta via video, så att du slipper resa.</p>
 <img class="photo-wide" src="{s.asset(p, 'img/mottagning-vallmo.jpg')}" alt="Ljustak med himmel och en tavla med två vallmor i vaser" width="1000" height="1000" loading="lazy" style="max-width:520px">
 <h2>Så bokar du</h2>
 <ol>
