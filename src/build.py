@@ -8,7 +8,9 @@ Användning:
 Allt innehåll finns i den här filen. Ändra texter, priser eller Kaddio-länkar här
 och kör skriptet igen.
 """
+import json
 import os
+import re
 import shutil
 import sys
 from datetime import date
@@ -187,6 +189,7 @@ def footer_sv(s, path):
 <nav class="col" aria-label="Tjänster">
 <a href="{h('/psykiater-online/')}">Psykiater online</a>
 <a href="{h('/psykiater-goteborg/')}">Psykiater Göteborg</a>
+<a href="{h('/privat-psykiatri/')}">Privat psykiatri</a>
 <a href="{h('/adhd/')}">ADHD hos vuxna</a>
 <a href="{h('/depression/')}">Depression</a>
 <a href="{h('/angest/')}">Ångest</a>
@@ -194,6 +197,7 @@ def footer_sv(s, path):
 <a href="{h('/recept-intyg-remiss/')}">Recept, intyg och remiss</a></nav>
 <nav class="col" aria-label="Information">
 <a href="{h('/priser/')}">Priser</a>
+<a href="{h('/vanliga-fragor/')}">Vanliga frågor</a>
 <a href="{h('/lakare/')}">Våra läkare</a>
 <a href="{h('/forskning/')}">Forskning</a>
 <a href="{h('/kontakt/')}">Kontakt</a>
@@ -254,6 +258,45 @@ def faq(items):
         f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
 
 
+def faq_jsonld(items):
+    """FAQPage-data för Google, byggd från samma frågor som visas på sidan."""
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q,
+         "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in items]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
+CLINIC_JSONLD = ('<script type="application/ld+json">' + json.dumps({
+    "@context": "https://schema.org", "@type": "MedicalClinic",
+    "name": "Lillakliniken Psykiatri Cura", "alternateName": ["Lillakliniken", "Psykiatri Cura"],
+    "url": SITE_URL + "/", "email": EMAIL, "medicalSpecialty": "Psychiatric",
+    "isAcceptingNewPatients": True, "priceRange": "1 500–3 500 kr",
+    "address": {"@type": "PostalAddress", "streetAddress": "Vändgatan 9", "postalCode": "416 44",
+                "addressLocality": "Göteborg", "addressCountry": "SE"},
+    "areaServed": ["SE", "DK"]}, ensure_ascii=False) + "</script>")
+
+
+# Svar på de vanligaste frågorna om pris och bokning. Används på /vanliga-fragor/
+# och delvis på landningssidorna, så att patienter kan boka utan att skriva till oss.
+def booking_faq(h):
+    return [
+        ("Vad kostar ett besök?", f'Nybesök hos specialistläkare i psykiatri kostar 2 500 kr (60 min) eller 3 500 kr (90 min). Återbesök kostar 1 500 kr (30 min), 2 000 kr (45 min) eller 2 500 kr (60 min). Receptförnyelse kostar 450 kr. Alla priser finns på <a href="{h("/priser/")}">prissidan</a>.'),
+        ("Ska jag välja 60 eller 90 minuter?", "Välj 90 minuter om din situation är mer komplex, till exempel vid frågor om ADHD, flera diagnoser eller lång behandlingshistorik. Nybesök på mottagningen i Göteborg är alltid 90 minuter. Är du osäker räcker det att boka 60 minuter online – läkaren hjälper dig vidare."),
+        ("Hur bokar jag?", f'Gå till <a href="{h("/boka/")}">Boka nybesök</a>, välj video eller mottagningen i Göteborg och välj en ledig tid. Du loggar in med BankID och betalar direkt vid bokningen. Inför besöket fyller du i en hälsodeklaration. Du behöver inte ringa eller skriva till oss först.'),
+        ("Vad ingår i nybesöket?", "En genomgång av dina besvär, din bakgrund och tidigare behandling, en medicinsk helhetsbedömning av en specialistläkare i psykiatri och ett förslag på fortsatt plan som ni går igenom tillsammans. Planen kan vara behandling, utredning, uppföljning eller hänvisning om en annan vårdform passar bättre."),
+        ("Behöver jag remiss?", "Nej. Du bokar direkt. Har du journaler eller tidigare utredningar kan du ladda upp dem i Kaddio när du har bokat."),
+        ("Hur snabbt kan jag få en tid?", f'Lediga tider syns direkt när du väljer besök på <a href="{h("/boka/")}">bokningssidan</a>.'),
+        ("Gäller högkostnadsskyddet eller frikort?", "Nej. Vi är en privat mottagning utan avtal med regionen, och besöken betalas av dig själv."),
+        ("Hur går ett videobesök till?", "Du behöver BankID, en dator, surfplatta eller mobil med kamera och en lugn plats där du kan prata ostört. Videobesök fungerar för de flesta bedömningar och uppföljningar, var du än bor i Sverige."),
+        ("Kan jag avboka eller boka om?", "Ja. Villkoren för avbokning och ombokning visas när du bokar."),
+        ("Jag har redan en ADHD-diagnos och medicin. Kan ni ta över?", f'Ja, det börjar med en journalgranskning (30 min, 1 500 kr). Skriv till oss via <a href="{CONTACT_FORM}">kontaktformuläret</a>, så skickar vi en betalningslänk. Läkaren går igenom journal och utredning och ger besked om vi kan ta över och vilket nybesök som passar. Övertag kan inte garanteras före medicinsk bedömning.'),
+        ("Kan jag få ett visst läkemedel utskrivet?", "Läkemedel kan aldrig utlovas före en medicinsk bedömning. Läkaren förskriver när det är medicinskt motiverat efter en individuell bedömning."),
+        ("Jag är redan patient. Hur bokar jag återbesök eller förnyar recept?", f'<a href="{LOGIN}">Logga in med BankID</a> för att boka återbesök. Receptförnyelse beställer du <a href="{h("/recept-intyg-remiss/")}">här</a> och den hanteras inom 48 timmar på vardagar.'),
+        ("Kan jag ringa er?", f'Vi har ingen telefonmottagning. Det går snabbast att boka direkt. Har du en fråga som inte besvaras här, skriv via <a href="{CONTACT_FORM}">kontaktformuläret</a> – vi svarar inom två arbetsdagar.'),
+        ("Vad gör jag om det är akut?", "Vi bedriver inte akut vård. Ring 112 vid akut fara, eller 1177 för råd om vård dygnet runt."),
+    ]
+
+
 NOT_FOR_US = """<div class="note">
 <h2 style="font-size:1.3rem">Vi är inte rätt mottagning om du</h2>
 <ul>
@@ -272,7 +315,7 @@ NOT_FOR_US = """<div class="note">
 def home(s):
     p = "/"
     h = lambda t: s.href(p, t)
-    jsonld = f"""<script type="application/ld+json">{{"@context":"https://schema.org","@type":"MedicalClinic","name":"Lillakliniken Psykiatri Cura","url":"{SITE_URL}/","email":"{EMAIL}","medicalSpecialty":"Psychiatric","address":{{"@type":"PostalAddress","streetAddress":"Vändgatan 9","postalCode":"416 44","addressLocality":"Göteborg","addressCountry":"SE"}},"areaServed":["SE","DK"]}}</script>"""
+    jsonld = CLINIC_JSONLD
     body = f"""
 <div class="hero"><div class="wrap">
 <div class="hero-main">
@@ -360,7 +403,7 @@ def home(s):
 <section><div class="wrap">{NOT_FOR_US}</div></section>
 {cta_band(s, p)}
 """
-    s.write(p, layout(s, p, "Psykiater online och i Göteborg | Lillakliniken",
+    s.write(p, layout(s, p, "Psykiater online och i Göteborg | Lillakliniken Psykiatri Cura",
                       "Specialistläkare i psykiatri online i hela Sverige och på mottagning i Göteborg. Nybesök 2 500 kr. Boka med BankID.",
                       body, alt={"sv": "/", "da": "/dk/"}, jsonld=jsonld))
 
@@ -463,16 +506,42 @@ def online(s):
 def goteborg(s):
     p = "/psykiater-goteborg/"
     h = lambda t: s.href(p, t)
-    body = page_hero(s, p, "Psykiater Göteborg", "Privat psykiater i Göteborg",
-                     f"Specialistläkare i psykiatri med mottagning på {ADDRESS}. De flesta besök sker via video, och du träffar läkaren på plats när det behövs.",
+    qa = [
+        ("Behöver jag remiss för att träffa en psykiater i Göteborg?", "Nej. Vi är en privat psykiatrisk mottagning och du bokar direkt, utan remiss och utan att ringa först."),
+        ("Vad kostar en privat psykiater i Göteborg?", f'Ett nybesök kostar 2 500 kr (60 min, video) eller 3 500 kr (90 min, video eller på mottagningen). Återbesök från 1 500 kr. Högkostnadsskyddet gäller inte. Se alla <a href="{h("/priser/")}">priser</a>.'),
+        ("Kan jag träffa läkaren på plats?", f"Ja. Nybesök på mottagningen på {ADDRESS} är 90 minuter. Återbesök kan ske på plats eller via video, efter vad som passar dig och behandlingen."),
+        ("Är psykiater och psykiatriker samma sak?", "Ja. Båda orden betyder en läkare med specialistkompetens i psykiatri. Hos oss är alla läkare specialister i psykiatri."),
+    ]
+    body = page_hero(s, p, "Psykiater Göteborg", "Privat psykiater i Göteborg – utan remiss",
+                     f"Specialistläkare i psykiatri med mottagning på {ADDRESS}. Boka själv med BankID och se lediga tider direkt. Nybesök på plats eller via video.",
                      crumbs="Psykiater Göteborg") + f"""
-<section><div class="wrap prose">
+<section><div class="wrap">
+<div class="grid">
+<div class="card"><span class="eyebrow">På mottagningen</span><h3>Nybesök på Vändgatan 9</h3>
+<p class="grow">Du träffar en psykiatriker på plats i Göteborg. Nybesöket på mottagningen är alltid 90 minuter.</p>
+<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
+<div class="actions"><a class="btn btn-primary" href="{BOOK_ONSITE_90}">Boka på mottagningen</a></div></div>
+<div class="card"><span class="eyebrow">Via video</span><h3>Nybesök online</h3>
+<p class="grow">Samma specialistläkare, utan resväg. Passar de flesta bedömningar och uppföljningar.</p>
+<div class="price-row"><span>60 minuter</span><strong>2 500 kr</strong></div>
+<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
+<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_60}">Boka 60 min</a><a class="btn btn-ghost" href="{BOOK_NEW_90}">Boka 90 min</a></div></div>
+</div>
+<p class="muted" style="margin-top:18px">Du loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Läs <a href="{h('/vanliga-fragor/')}">vanliga frågor</a>.</p>
+</div></section>
+<section class="band-white"><div class="wrap prose">
 <img class="photo-wide" src="{s.asset(p, 'img/mottagning-rum.jpg')}" alt="Mottagningsrummet på Vändgatan 9 i dagsljus, med skrivbord, en fåtölj och ett fönster med gröna växter" width="1400" height="729" loading="lazy">
+<h2>Privat psykiatri i Göteborg</h2>
+<p>Lillakliniken Psykiatri Cura är en liten privat psykiatrisk mottagning för vuxna. Hos oss är det en specialistläkare i psykiatri som gör bedömningen, beslutar om behandling och följer upp – och du träffar samma läkare över tid. Du behöver ingen remiss och ingen vårdcentral först.</p>
 <h2>Mottagningen</h2>
-<p>Vår mottagning ligger på {ADDRESS}. Du kan boka ditt nybesök direkt på mottagningen, och återbesök kan ske på plats eller via video – efter vad som passar dig och behandlingen.</p>
+<p>Mottagningen ligger på {ADDRESS}: ett lugnt rum med dagsljus och ett litet väntrum. Hit kommer du för nybesök på plats och när läkaren behöver träffa dig fysiskt. Övriga besök sker ofta via video, så att du slipper resa.</p>
 <img class="photo-wide" src="{s.asset(p, 'img/mottagning-vallmo.jpg')}" alt="Ljustak med himmel och en tavla med två vallmor i vaser" width="1000" height="1000" loading="lazy" style="max-width:520px">
-<h2>Så börjar du</h2>
-<p>Alla nya patienter börjar med ett nybesök hos en specialistläkare i psykiatri – på mottagningen i Göteborg (90 minuter) eller via video (60 eller 90 minuter). Du väljer när du <a href="{h('/boka/')}">bokar</a>.</p>
+<h2>Så bokar du</h2>
+<ol>
+<li>Välj besök ovan – på mottagningen eller via video.</li>
+<li>Välj en ledig tid, logga in med BankID och betala.</li>
+<li>Fyll i hälsodeklarationen inför besöket.</li>
+</ol>
 <h2>Vi hjälper vuxna med</h2>
 <ul>
 <li><a href="{h('/adhd/')}">ADHD</a> – läkarbedömning, utredning och behandling</li>
@@ -480,11 +549,77 @@ def goteborg(s):
 <li><a href="{h('/angest/')}">Ångest och panikångest</a></li>
 <li><a href="{h('/second-opinion/')}">Second opinion och oklar diagnos</a></li>
 </ul>
+<p>Bor du utanför Göteborg? Läs om <a href="{h('/psykiater-online/')}">psykiater online i hela Sverige</a>.</p>
+</div></section>
+<section><div class="wrap">
+<div class="section-head"><h2>Vanliga frågor</h2></div>
+{faq(qa)}
 </div></section>
 <section><div class="wrap">{NOT_FOR_US}</div></section>
 {cta_band(s, p)}"""
-    s.write(p, layout(s, p, "Psykiater Göteborg – privat specialistpsykiatri | Lillakliniken",
-                      "Privat psykiater i Göteborg. Specialistläkare i psykiatri med mottagning på Vändgatan 9 och besök via video.", body))
+    s.write(p, layout(s, p, "Psykiater Göteborg – privat psykiatriker utan remiss | Lillakliniken",
+                      "Privat psykiater i Göteborg. Specialistläkare i psykiatri på Vändgatan 9 och via video. Utan remiss, boka med BankID. Nybesök från 2 500 kr.",
+                      body, jsonld=CLINIC_JSONLD + faq_jsonld(qa)))
+
+
+def private(s):
+    p = "/privat-psykiatri/"
+    h = lambda t: s.href(p, t)
+    qa = [
+        ("Vad är skillnaden mot psykiatrin i regionen?", "Regionens psykiatri tar oftast emot via remiss och prioriterar de svåraste tillstånden. Hos en privat mottagning bokar du själv, väljer tid och betalar besöket själv."),
+        ("Kan jag gå både hos er och i regionen?", "Ja. Läkaren kan samarbeta med din vårdcentral, psykolog eller annan vårdgivare om du vill."),
+        ("Vad kostar privat psykiatri hos er?", f'Nybesök 2 500 kr (60 min) eller 3 500 kr (90 min), återbesök från 1 500 kr. Se alla <a href="{h("/priser/")}">priser</a>.'),
+    ]
+    body = page_hero(s, p, "Privat psykiatri", "Privat psykiatri – utan remiss och utan telefonkö",
+                     "Träffa en specialistläkare i psykiatri utan remiss. Online i hela Sverige eller på vår mottagning i Göteborg. Du bokar själv med BankID och ser lediga tider direkt.",
+                     crumbs="Privat psykiatri") + f"""
+<section><div class="wrap">
+<div class="grid grid-3">
+<div class="card"><h3>Utan remiss</h3><p class="grow">Du bokar direkt hos en specialistläkare i psykiatri. Ingen vårdcentral först, inget samtal i telefonkö.</p></div>
+<div class="card"><h3>Samma läkare</h3><p class="grow">Läkaren som gör bedömningen följer också upp din behandling.</p></div>
+<div class="card"><h3>Tydliga priser</h3><p class="grow">Nybesök 2 500 kr (60 min) eller 3 500 kr (90 min). Du betalar vid bokningen.</p></div>
+</div>
+</div></section>
+<section class="band-white"><div class="wrap prose">
+<h2>När väljer man privat psykiatri?</h2>
+<p>Många söker en privat psykiater när de vill ha en bedömning snabbare, när tidigare behandling inte hjälpt, när diagnosen är oklar eller när de vill ha en ny medicinsk helhetsbedömning. Vi tar emot vuxna med till exempel <a href="{h('/adhd/')}">ADHD</a>, <a href="{h('/depression/')}">depression</a> och <a href="{h('/angest/')}">ångest</a>, och gör även <a href="{h('/second-opinion/')}">second opinion</a>.</p>
+<h2>Online eller i Göteborg</h2>
+<p>De flesta besök sker via video, var du än bor i Sverige. I Göteborg kan du också träffa läkaren på vår <a href="{h('/psykiater-goteborg/')}">mottagning på Vändgatan 9</a>.</p>
+<h2>Det här ingår i ett nybesök</h2>
+<ul>
+<li>Genomgång av dina besvär, din bakgrund och tidigare behandling</li>
+<li>Medicinsk helhetsbedömning av en specialistläkare i psykiatri</li>
+<li>Förslag på fortsatt plan: behandling, utredning, uppföljning eller hänvisning</li>
+</ul>
+<p>Högkostnadsskyddet gäller inte, eftersom vi inte har avtal med regionen.</p>
+</div></section>
+<section><div class="wrap">
+<div class="section-head"><h2>Vanliga frågor</h2></div>
+{faq(qa)}
+<p style="margin-top:18px"><a href="{h('/vanliga-fragor/')}">Fler frågor om bokning och priser →</a></p>
+</div></section>
+<section><div class="wrap">{NOT_FOR_US}</div></section>
+{cta_band(s, p)}"""
+    s.write(p, layout(s, p, "Privat psykiatri utan remiss – online och i Göteborg | Lillakliniken",
+                      "Privat psykiatri för vuxna: specialistläkare i psykiatri utan remiss, online i hela Sverige och på mottagning i Göteborg. Nybesök från 2 500 kr.",
+                      body, jsonld=faq_jsonld(qa)))
+
+
+def questions(s):
+    p = "/vanliga-fragor/"
+    h = lambda t: s.href(p, t)
+    qa = booking_faq(h)
+    body = page_hero(s, p, "Vanliga frågor", "Vanliga frågor om bokning och priser",
+                     "Här finns svaren på det patienter oftast undrar innan de bokar. Du behöver inte kontakta oss först – du kan boka direkt med BankID.",
+                     crumbs="Vanliga frågor") + f"""
+<section><div class="wrap">
+{faq(qa)}
+<p class="muted" style="margin-top:24px">Hittar du inte svaret? Skriv via vårt <a href="{CONTACT_FORM}">kontaktformulär</a>, så svarar vi inom två arbetsdagar.</p>
+</div></section>
+{cta_band(s, p)}"""
+    s.write(p, layout(s, p, "Vanliga frågor om bokning och priser | Lillakliniken",
+                      "Svar på vanliga frågor: vad ett besök hos psykiater kostar, hur du bokar med BankID, remiss, videobesök, avbokning och recept.",
+                      body, jsonld=faq_jsonld(qa)))
 
 
 def boka(s):
@@ -510,7 +645,7 @@ def boka(s):
 <p class="grow">Har du redan en diagnos och pågående läkemedelsbehandling, till exempel för ADHD, börjar du med en journalgranskning. Läkaren går igenom din journal och tidigare utredning och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Skriv till oss via kontaktformuläret, så återkommer vi med pris och nästa steg. Du betalar via en länk innan granskningen och laddar upp journalkopia och utredning i Kaddio. Övertag kan inte garanteras innan medicinsk bedömning.</p>
 <div class="price-row"><span>Journalgranskning, 30 minuter</span><strong>1 500 kr</strong></div>
 <div class="actions"><a class="btn btn-ghost" href="{CONTACT_FORM}">Skriv till oss</a></div></div>
-<p class="muted" style="margin-top:24px">Du bokar och loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Boka 60 minuter online – läkaren hjälper dig vidare.</p>
+<p class="muted" style="margin-top:24px">Du bokar och loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Boka 60 minuter online – läkaren hjälper dig vidare. Frågor om pris, remiss eller avbokning? Se <a href="{h('/vanliga-fragor/')}">vanliga frågor</a>.</p>
 <p class="muted">Redan patient? <a href="{LOGIN}">Logga in</a> för att boka återbesök eller skriva till oss. Bor du i Danmark? <a href="{h('/dk/')}">Book på dansk</a>.</p>
 </div></section>
 <section><div class="wrap">{NOT_FOR_US}</div></section>"""
@@ -557,7 +692,7 @@ def adhd(s):
 ])}
 </div></section>
 {cta_band(s, p)}"""
-    s.write(p, layout(s, p, "ADHD hos vuxna – bedömning och utredning | Lillakliniken",
+    s.write(p, layout(s, p, "ADHD-utredning för vuxna – Göteborg och online | Lillakliniken",
                       "ADHD-bedömning, utredning och behandling för vuxna hos specialistläkare i psykiatri. Utredning med psykolog och läkare: 26 900 kr.", body))
 
 
@@ -703,7 +838,7 @@ def contact(s):
                      crumbs="Kontakt", cta=False) + f"""
 <section><div class="wrap">
 <div class="grid grid-3">
-<div class="card"><h3>Skriv till oss</h3><p class="grow">Frågor om vård, recept, intyg eller bokning – ny patient eller redan patient. Meddelandet hamnar säkert hos oss i journalsystemet. Vi svarar inom två arbetsdagar.</p><a class="btn btn-primary" href="{CONTACT_FORM}">Öppna kontaktformuläret</a><a class="small" href="{LOGIN}">Redan patient? Logga in med BankID →</a></div>
+<div class="card"><h3>Skriv till oss</h3><p class="grow">Gäller det pris eller bokning? Svaret finns oftast redan bland <a href="{s.href(p, '/vanliga-fragor/')}">vanliga frågor</a>. Frågor om vård, recept, intyg eller bokning – ny patient eller redan patient. Meddelandet hamnar säkert hos oss i journalsystemet. Vi svarar inom två arbetsdagar.</p><a class="btn btn-primary" href="{CONTACT_FORM}">Öppna kontaktformuläret</a><a class="small" href="{LOGIN}">Redan patient? Logga in med BankID →</a></div>
 <div class="card"><h3>Ny patient?</h3><p class="grow">Du behöver inte ringa eller skriva först. Boka en läkarbedömning direkt med BankID – det går snabbast.</p><a class="btn btn-ghost" href="{s.href(p, '/boka/')}">Boka läkarbedömning</a></div>
 <div class="card"><h3>Mottagning</h3><p class="grow">{ADDRESS}. Besök på mottagningen sker efter överenskommelse med din läkare.</p><p class="small">E-post för allmänna frågor (inte för personuppgifter eller hälsofrågor): {EMAIL}</p></div>
 </div>
@@ -876,7 +1011,7 @@ def build(out, preview=False):
         shutil.rmtree(out)
     os.makedirs(out)
     s = Site(out, preview)
-    home(s); how(s); online(s); goteborg(s); boka(s); adhd(s); conditions(s); rx(s); prices(s)
+    home(s); how(s); online(s); goteborg(s); private(s); questions(s); boka(s); adhd(s); conditions(s); rx(s); prices(s)
     doctors(s); contact(s); research(s); legals(s); dk_home(s); dk_contact(s); not_found(s)
     for item in os.listdir(STATIC):
         src = os.path.join(STATIC, item)
