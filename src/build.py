@@ -280,8 +280,9 @@ CLINIC_JSONLD = ('<script type="application/ld+json">' + json.dumps({
 # och delvis på landningssidorna, så att patienter kan boka utan att skriva till oss.
 def booking_faq(h):
     return [
-        ("Vad kostar ett besök?", f'Nybesök hos specialistläkare i psykiatri kostar 2 500 kr (60 min) eller 3 500 kr (90 min). Återbesök kostar 1 500 kr (30 min), 2 000 kr (45 min) eller 2 500 kr (60 min). Receptförnyelse kostar 450 kr. Alla priser finns på <a href="{h("/priser/")}">prissidan</a>.'),
+        ("Vad kostar ett besök?", f'Nybesök hos specialistläkare i psykiatri kostar 2 500 kr (60 min) eller 3 500 kr (90 min). Återbesök kostar 1 500 kr (30 min), 2 000 kr (45 min) eller 2 500 kr (60 min). Tiden är den bokade tiden – samtalet med läkaren är ca 50 min vid nybesök på 60 min och ca 75 min vid 90 min. Receptförnyelse kostar 450 kr. Alla priser finns på <a href="{h("/priser/")}">prissidan</a>.'),
         ("Ska jag välja 60 eller 90 minuter?", "Välj 90 minuter om din situation är mer komplex, till exempel vid frågor om ADHD, flera diagnoser eller lång behandlingshistorik. Nybesök på mottagningen i Göteborg är alltid 90 minuter. Är du osäker räcker det att boka 60 minuter online – läkaren hjälper dig vidare."),
+        ("Hur länge pratar jag med läkaren?", "Den bokade tiden omfattar mer än själva samtalet. Nybesök 60 min: samtal med läkaren ca 50 min. Nybesök 90 min: ca 75 min. Återbesök 30 min: ca 20 min, 45 min: ca 35 min och 60 min: ca 45 min. Resten av tiden används till journalföring, recept och uppföljning."),
         ("Hur bokar jag?", f'Gå till <a href="{h("/boka/")}">Boka nybesök</a>, välj video eller mottagningen i Göteborg och välj en ledig tid. Du loggar in med BankID och betalar direkt vid bokningen. Inför besöket fyller du i en hälsodeklaration. Du behöver inte ringa eller skriva till oss först.'),
         ("Vad ingår i nybesöket?", "En genomgång av dina besvär, din bakgrund och tidigare behandling, en medicinsk helhetsbedömning av en specialistläkare i psykiatri och ett förslag på fortsatt plan som ni går igenom tillsammans. Planen kan vara behandling, utredning, uppföljning eller hänvisning om en annan vårdform passar bättre."),
         ("Behöver jag remiss?", "Nej. Du bokar direkt. Har du journaler eller tidigare utredningar kan du ladda upp dem i Kaddio när du har bokat."),
@@ -329,8 +330,8 @@ def home(s):
 <img class="hero-photo" src="{s.asset(p, 'img/mottagning-kopp.jpg')}" alt="Kaffekopp med Lillaklinikens logotyp på ett bord, med en kvist i vas i bakgrunden" width="768" height="861">
 <div class="price-card">
 <h2>Nybesök hos psykiater</h2>
-<div class="price-row"><span>60 minuter</span><strong>2 500 kr</strong></div>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
+<div class="price-row"><span>60 minuter<span class="talk">samtal med läkaren ca 50 min</span></span><strong>2 500 kr</strong></div>
+<div class="price-row"><span>90 minuter<span class="talk">samtal med läkaren ca 75 min</span></span><strong>3 500 kr</strong></div>
 <ul class="checks">
 <li>{CHECK}Specialistläkare i psykiatri</li>
 <li>{CHECK}Bokning och inloggning med BankID</li>
@@ -521,12 +522,12 @@ def goteborg(s):
 <div class="grid">
 <div class="card"><span class="eyebrow">På mottagningen</span><h3>Nybesök på Vändgatan 9</h3>
 <p class="grow">Du träffar en psykiatriker på plats i Göteborg. Nybesöket på mottagningen är alltid 90 minuter.</p>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
+<div class="price-row"><span>90 minuter<span class="talk">samtal med läkaren ca 75 min</span></span><strong>3 500 kr</strong></div>
 <div class="actions"><a class="btn btn-primary" href="{BOOK_ONSITE_90}">Boka på mottagningen</a></div></div>
 <div class="card"><span class="eyebrow">Via video</span><h3>Nybesök online</h3>
 <p class="grow">Samma specialistläkare, utan resväg. Passar de flesta bedömningar och uppföljningar.</p>
-<div class="price-row"><span>60 minuter</span><strong>2 500 kr</strong></div>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
+<div class="price-row"><span>60 minuter<span class="talk">samtal med läkaren ca 50 min</span></span><strong>2 500 kr</strong></div>
+<div class="price-row"><span>90 minuter<span class="talk">samtal med läkaren ca 75 min</span></span><strong>3 500 kr</strong></div>
 <div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_60}">Boka 60 min</a><a class="btn btn-ghost" href="{BOOK_NEW_90}">Boka 90 min</a></div></div>
 </div>
 <p class="muted" style="margin-top:18px">Du loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Läs <a href="{h('/vanliga-fragor/')}">vanliga frågor</a>.</p>
@@ -643,13 +644,13 @@ def boka(s):
 <div class="grid">
 <div class="card"><span class="eyebrow">Online – hela Sverige</span><h3>Nybesök via video</h3>
 <p class="grow">Du träffar läkaren via säker videolänk, var du än bor i Sverige. Välj 90 minuter om du har en mer komplex frågeställning, till exempel ADHD eller en lång sjukdomshistoria.</p>
-<div class="price-row"><span>60 minuter</span><strong>2 500 kr</strong></div>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
+<div class="price-row"><span>60 minuter<span class="talk">samtal med läkaren ca 50 min</span></span><strong>2 500 kr</strong></div>
+<div class="price-row"><span>90 minuter<span class="talk">samtal med läkaren ca 75 min</span></span><strong>3 500 kr</strong></div>
 <div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_60}">Boka 60 min online</a>
 <a class="btn btn-ghost" href="{BOOK_NEW_90}">Boka 90 min online</a></div></div>
 <div class="card"><span class="eyebrow">På mottagningen i Göteborg</span><h3>Nybesök på plats</h3>
 <p class="grow">Du träffar läkaren på vår mottagning på {ADDRESS}. Nybesöket på plats är alltid 90 minuter.</p>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
+<div class="price-row"><span>90 minuter<span class="talk">samtal med läkaren ca 75 min</span></span><strong>3 500 kr</strong></div>
 <div class="actions"><a class="btn btn-primary" href="{BOOK_ONSITE_90}">Boka 90 min på mottagningen</a></div></div>
 </div>
 <div class="card" style="margin-top:24px"><span class="eyebrow">Pågående behandling</span><h3>Vill du att vi tar över din behandling?</h3>
@@ -797,7 +798,8 @@ def prices(s):
                      "Vi är en privat mottagning utan avtal med regionen. Högkostnadsskyddet gäller inte. Alla priser i svenska kronor.",
                      crumbs="Priser", cta=False) + f"""
 <section><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
-{table("Läkarbesök", [("Nybesök hos specialistläkare i psykiatri", "60 min", "2 500 kr"), ("Nybesök vid mer komplex frågeställning", "90 min", "3 500 kr"), ("Journalgranskning inför övertag av pågående behandling (före nybesöket)", "30 min", "1 500 kr"), ("Återbesök", "30 min", "1 500 kr"), ("Återbesök", "45 min", "2 000 kr"), ("Återbesök", "60 min", "2 500 kr"), ("Telefonrådgivning", "20 min", "750 kr"), ("Anhörigkonsultation", "30 min", "1 500 kr"), ("Anhörigkonsultation", "60 min", "2 500 kr")])}
+{table("Läkarbesök", [("Nybesök hos specialistläkare i psykiatri", '60 min<span class="talk">samtal ca 50 min</span>', "2 500 kr"), ("Nybesök vid mer komplex frågeställning", '90 min<span class="talk">samtal ca 75 min</span>', "3 500 kr"), ("Journalgranskning inför övertag av pågående behandling (före nybesöket)", "30 min", "1 500 kr"), ("Återbesök", '30 min<span class="talk">samtal ca 20 min</span>', "1 500 kr"), ("Återbesök", '45 min<span class="talk">samtal ca 35 min</span>', "2 000 kr"), ("Återbesök", '60 min<span class="talk">samtal ca 45 min</span>', "2 500 kr"), ("Telefonrådgivning", "20 min", "750 kr"), ("Anhörigkonsultation", '30 min<span class="talk">samtal ca 20 min</span>', "1 500 kr"), ("Anhörigkonsultation", '60 min<span class="talk">samtal ca 45 min</span>', "2 500 kr")])}
+<p class="muted">Tiden är den bokade tiden. Samtalet med läkaren är kortare: ca 50 min vid nybesök på 60 min, ca 75 min vid nybesök på 90 min och ca 20, 35 respektive 45 min vid besök på 30, 45 och 60 min. Resten av tiden används till journalföring, recept och uppföljning.</p>
 {table("Utredning", [("ADHD-utredning (psykolog och specialistläkare, inkl. läkarbesök 90 min)", "Flera besök", "26 900 kr")])}
 {table("Recept, intyg och administration", [("Receptförnyelse", "–", "450 kr"), ("Kontakt med andra vårdgivare", "20 min", "750 kr"), ("Remissutfärdande", "15 min", "750 kr"), ("Specialistunderlag för vård", "20 min", "1 000 kr"), ("Läkarintyg till försäkringsbolag / arbetsgivare (inkl. moms)", "20 min", "1 250 kr"), ("Reseintyg för läkemedel (inkl. moms)", "20 min", "1 250 kr"), ("Läkarintyg för förskola (inkl. moms)", "20 min", "1 250 kr"), ("Sjukintyg FK7804", "30 min", "1 500 kr"), ("Medicinsk sammanfattning på begäran", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag inför intyg, utlåtande eller bedömning", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag", "60 min", "2 500 kr"), ("Journalgenomgång av externa underlag", "90 min", "3 500 kr"), ("Läkarutlåtande för aktivitets- eller sjukersättning", "60 min", "2 500 kr"), ("Färdtjänstintyg (inkl. moms)", "20 min", "1 875 kr"), ("Läkarintyg Transportstyrelsen (inkl. moms)", "30 min", "1 875 kr"), ("Rättsligt intyg / medicinskt underlag (inkl. moms)", "30 min", "1 875 kr")])}
 {table("Provtagning och laboratorieprover", [("Provtagning och analyser av standardprover (SYNLAB)", "–", "500 kr"), ("Remiss utan läkarbesök (tillkommer)", "15 min", "750 kr"), ("Specialprover hos annat laboratorium, t.ex. Sahlgrenska (betalas i förskott)", "–", "Labbets pris + 150 kr")])}
@@ -817,7 +819,7 @@ def prices(s):
 <ul>
 <li>Nybesök betalas vid bokningen.</li>
 <li>Villkor för avbokning och ombokning framgår när du bokar.</li>
-<li>Tiderna är ungefärliga. Journalföring, bedömning och förskrivning kan ingå i den bokade tiden.</li>
+<li>Tiderna är ungefärliga. Den bokade tiden är längre än samtalet med läkaren: resten av tiden används till journalföring, recept och uppföljning.</li>
 <li>Intyg och administrativa tjänster är inte patientbesök och bokas separat.</li>
 <li>Genomgång av journaler och utredningar från andra vårdgivare ingår i ADHD-utredningen och, vid kortare underlag, i besöket. Vid mer omfattande underlag, till exempel inför ett utlåtande, lämnar läkaren en tidsuppskattning (30, 60 eller 90 minuter) i förväg och bokar genomgången. Arbetet påbörjas när du eller beställaren har godkänt och betalat kostnaden. Underlag som i första hand ska användas av någon annan än vården är momspliktiga (25 %).</li>
 </ul>
@@ -944,8 +946,8 @@ def dk_home(s):
 </div>
 <aside class="hero-side"><div class="price-card" id="priser">
 <h2>Første konsultation</h2>
-<div class="price-row"><span>60 minutter</span><strong>2 500 kr.</strong></div>
-<div class="price-row"><span>90 minutter</span><strong>3 500 kr.</strong></div>
+<div class="price-row"><span>60 minutter<span class="talk">samtale med lægen ca 50 min</span></span><strong>2 500 kr.</strong></div>
+<div class="price-row"><span>90 minutter<span class="talk">samtale med lægen ca 75 min</span></span><strong>3 500 kr.</strong></div>
 <ul class="checks">
 <li>{CHECK}Kun videokonsultation</li>
 <li>{CHECK}Log ind med MitID</li>
@@ -965,12 +967,13 @@ def dk_home(s):
 <section><div class="wrap">
 <div class="section-head"><h2>Priser</h2><p class="muted">Alle priser i danske kroner.</p></div>
 <div class="table-box"><table><thead><tr><th scope="col">Ydelse</th><th scope="col">Tid</th><th scope="col" class="num">Pris</th></tr></thead><tbody>
-<tr><td>Første konsultation</td><td>60 min</td><td class="num">2 500 kr.</td></tr>
-<tr><td>Første konsultation ved mere kompleks problemstilling</td><td>90 min</td><td class="num">3 500 kr.</td></tr>
+<tr><td>Første konsultation</td><td>60 min<span class="talk">samtale ca 50 min</span></td><td class="num">2 500 kr.</td></tr>
+<tr><td>Første konsultation ved mere kompleks problemstilling</td><td>90 min<span class="talk">samtale ca 75 min</span></td><td class="num">3 500 kr.</td></tr>
 <tr><td>Journalgennemgang ved overtagelse af igangværende behandling (før første konsultation)</td><td>30 min</td><td class="num">1 500 kr.</td></tr>
-<tr><td>Opfølgende konsultation</td><td>30 min</td><td class="num">1 500 kr.</td></tr>
-<tr><td>Opfølgende konsultation</td><td>60 min</td><td class="num">2 500 kr.</td></tr>
+<tr><td>Opfølgende konsultation</td><td>30 min<span class="talk">samtale ca 25 min</span></td><td class="num">1 500 kr.</td></tr>
+<tr><td>Opfølgende konsultation</td><td>60 min<span class="talk">samtale ca 50 min</span></td><td class="num">2 500 kr.</td></tr>
 </tbody></table></div>
+<p class="muted" style="margin-top:16px">Tiden er den bookede tid. Samtalen med lægen er kortere: ca 25 min ved 30 min, ca 50 min ved 60 min og ca 75 min ved 90 min. Resten af tiden bruges til journal, recepter og opfølgning.</p>
 </div></section>
 <section id="laege" class="band-white"><div class="wrap">
 <div class="section-head"><h2>Lægen</h2></div>
