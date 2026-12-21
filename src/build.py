@@ -199,7 +199,7 @@ def footer_sv(s, path):
 <a href="{h('/priser/')}">Priser</a>
 <a href="{h('/vanliga-fragor/')}">Vanliga frågor</a>
 <a href="{h('/lakare/')}">Våra läkare</a>
-<a href="{h('/forskning/')}">Forskning</a>
+<a href="{h('/forskning/')}">Publikationer</a>
 <a href="{h('/kontakt/')}">Kontakt</a>
 <a href="{h('/dk/')}" lang="da">Dansk side</a></nav>
 <div class="legal">
@@ -869,30 +869,16 @@ def contact(s):
 
 def research(s):
     p = "/forskning/"
-    body = page_hero(s, p, "Forskning", "Klinisk forskning och utveckling",
-                     "Vår kliniska verksamhet är nära kopplad till forskning inom translationell psykiatri vid Göteborgs universitet.",
-                     crumbs="Forskning", cta=False) + f"""
+    body = page_hero(s, p, "Forskning", "Publikationer",
+                     "Giuseppe Guerriero är, utöver sitt kliniska arbete, forskare vid Sahlgrenska akademin, Göteborgs universitet. I publikationerna nedan anges Lillakliniken Psykiatri Cura som en av hans anknytningar.",
+                     crumbs="Publikationer", cta=False) + """
 <section><div class="wrap prose">
-<h2>Forskningsområden</h2>
-<p>Forskningen handlar om sårbarhetsmekanismer vid stress- och traumarelaterade tillstånd, där klinisk psykiatri kombineras med neurovetenskapliga och psykofysiologiska modeller.</p>
-<ul>
-<li>Stressreglering, autonom reglering och interoception</li>
-<li>Icke-invasiv neuromodulering, inom ramen för ett doktorandprojekt</li>
-<li>Affektreglering och långsiktig sårbarhet vid PTSD och komplext trauma</li>
-<li>ADHD hos vuxna, särskilt vid samsjuklighet och komplex problematik</li>
-</ul>
-<h2>Aktuellt: nytt bokkapitel</h2>
-<p>Giuseppe Guerriero har tillsammans med Anthony C. Ruocco och Michael Carnovale skrivit kapitel 12 i den nyutgivna boken <em>Personality Functioning and Personality Pathology: Integrating Theory, Assessment, and Treatment</em>, redigerad av Amanda A. Uliaszek och Christopher J. Hopwood (Guilford Press, 2026).</p>
-<p>Kapitlet beskriver hur modern neurovetenskap kan bidra till förståelsen av personlighetsfunktion, med särskilt fokus på interoception – förmågan att uppfatta och tolka kroppens inre signaler – och dess betydelse för identitet, känsloreglering och relationer. Även neuromodulering och vagusnervstimulering vid emotionellt instabilt personlighetssyndrom diskuteras.</p>
-<p>Lillakliniken Psykiatri Curas forsknings- och utvecklingsenhet finns med bland författarnas institutionella anknytningar, tillsammans med Sahlgrenska akademin vid Göteborgs universitet och Aalborg Universitetshospital.</p>
-<p><a href="https://www.guilford.com/books/Personality-Functioning-and-Personality-Pathology/Uliaszek-Hopwood/9781462564095/contents" rel="noopener">Läs mer om boken hos Guilford Press</a></p>
-<h2>Forskning och klinik</h2>
-<p>Strukturerade kliniska observationer kan ge upphov till nya forskningsfrågor, men klinisk vård ersätter aldrig formella forskningsprotokoll. Forskningen följer etiska och vetenskapliga riktlinjer.</p>
-<h2>Kontakt</h2>
-<p>Frågor om forskning och samarbeten: research@lillakliniken.com</p>
+<h2>2026</h2>
+<p>Guerriero G, Ruocco AC, Carlsen HK, Daros AR, Kosara D, Steingrimsson S. <em>Transcutaneous auricular vagus nerve stimulation and emotional responding in borderline personality disorder: a randomized single-blind, sham-controlled study.</em> Borderline Personality Disorder and Emotion Dysregulation, 2026;13. <a href="https://doi.org/10.1186/s40479-026-00367-x" rel="noopener">doi:10.1186/s40479-026-00367-x</a></p>
+<p>Kapitel 12 (Giuseppe Guerriero, Anthony C. Ruocco, Michael Carnovale) i <em>Personality Functioning and Personality Pathology: Integrating Theory, Assessment, and Treatment</em>, red. Uliaszek AA och Hopwood CJ. New York: Guilford Press, 2026. <a href="https://www.guilford.com/books/Personality-Functioning-and-Personality-Pathology/Uliaszek-Hopwood/9781462564095/contents" rel="noopener">Bokens innehåll hos Guilford Press</a></p>
 </div></section>"""
-    s.write(p, layout(s, p, "Forskning | Lillakliniken Psykiatri Cura",
-                      "Lillakliniken bedriver klinisk forskning inom translationell psykiatri, stressreglering och vuxen-ADHD.", body))
+    s.write(p, layout(s, p, "Publikationer | Lillakliniken Psykiatri Cura",
+                      "Vetenskapliga publikationer där Lillakliniken Psykiatri Cura anges som anknytning.", body))
 
 
 def legal(s, p, title, lead, sections, meta_desc):
