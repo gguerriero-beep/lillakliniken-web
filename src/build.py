@@ -876,6 +876,7 @@ def research(s):
 <h2>2026</h2>
 <p>Guerriero G, Ruocco AC, Carlsen HK, Daros AR, Kosara D, Steingrimsson S. <em>Transcutaneous auricular vagus nerve stimulation and emotional responding in borderline personality disorder: a randomized single-blind, sham-controlled study.</em> Borderline Personality Disorder and Emotion Dysregulation, 2026;13. <a href="https://doi.org/10.1186/s40479-026-00367-x" rel="noopener">doi:10.1186/s40479-026-00367-x</a></p>
 <p>Ruocco AC, Carnovale M, Guerriero G. <em>Integrating Dimensional Neurobiology and Personality Psychopathology Frameworks to Understand Personality Functioning and Impairment.</em> Kapitel 12 i <em>Personality Functioning and Personality Pathology: Integrating Theory, Assessment, and Treatment</em>, red. Uliaszek AA och Hopwood CJ. New York: Guilford Press, 2026. <a href="https://www.guilford.com/books/Personality-Functioning-and-Personality-Pathology/Uliaszek-Hopwood/9781462564095/contents" rel="noopener">Bokens innehåll hos Guilford Press</a></p>
+<p class="small">Fullständig publikationslista finns i Giuseppe Guerrieros <a href="https://orcid.org/0000-0002-3423-8661" rel="noopener">ORCID-profil (0000-0002-3423-8661)</a>.</p>
 </div></section>"""
     s.write(p, layout(s, p, "Publikationer | Lillakliniken Psykiatri Cura",
                       "Vetenskapliga publikationer där Lillakliniken Psykiatri Cura anges som anknytning.", body))
