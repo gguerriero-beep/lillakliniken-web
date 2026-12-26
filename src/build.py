@@ -54,6 +54,8 @@ CONTACT_FORM = K + "/contact-us"
 KDK = "https://lillaklinikendk.kaddio.com"   # dansk enhed (DKK)
 DK_FIRST_60 = KDK + "/booking/cal/psykiater-frste-konsultation-60-min-online"
 DK_FIRST_90 = KDK + "/booking/cal/psykiater-frste-konsultation-90-min-online"
+# Danmark: False = ingen nye patienter (pause besluttet 2026-12-26, tages op igen i slutningen af marts 2027).
+DK_NYE_PATIENTER = False
 DK_LOGIN = KDK + "/login"
 DK_CONTACT_FORM = KDK + "/contact-us"
 
@@ -138,8 +140,12 @@ def layout(s, path, title, desc, body, lang="sv", alt=None, jsonld=""):
                f'<a href="{h("/dk/")}" aria-current="true" lang="da">Dansk</a></span>')
         nav_items = [("/dk/#sadan", "Sådan foregår det"), ("/dk/#priser", "Priser"),
                      ("/dk/#laege", "Lægen"), ("/dk/kontakt/", "Kontakt")]
-        login = f'<a class="btn btn-ghost" href="{DK_LOGIN}">Log ind</a>'
-        book = (f'<a class="btn btn-primary" href="{DK_FIRST_60}">Book konsultation</a>')
+        if DK_NYE_PATIENTER:
+            login = f'<a class="btn btn-ghost" href="{DK_LOGIN}">Log ind</a>'
+            book = f'<a class="btn btn-primary" href="{DK_FIRST_60}">Book konsultation</a>'
+        else:
+            login = ""
+            book = f'<a class="btn btn-primary" href="{DK_LOGIN}">Log ind</a>'
         home = "/dk/"
         skip = "Gå til indhold"
         menu_label = "Menu"
@@ -285,6 +291,12 @@ CLINIC_JSONLD = ('<script type="application/ld+json">' + json.dumps({
 
 # Svar på de vanligaste frågorna om pris och bokning. Används på /vanliga-fragor/
 # och delvis på landningssidorna, så att patienter kan boka utan att skriva till oss.
+VAD_AR_PSYKIATER = ("Vad är skillnaden mellan en psykiater och en psykolog?",
+                    "En psykiater är läkare och specialist i psykiatri. Läkaren kan undersöka, ställa diagnos, skriva ut läkemedel och skriva intyg. En psykolog är inte läkare och skriver inte ut läkemedel, utan arbetar med psykologisk utredning och samtalsbehandling. Hos oss träffar du alltid en läkare.")
+PSYKIATER_ELLER_PSYKIATRIKER = ("Heter det psykiater eller psykiatriker?",
+                                "Båda orden betyder samma sak: en läkare som är specialist i psykiatri. Hos oss är alla läkare specialister i psykiatri.")
+
+
 def booking_faq(h):
     return [
         ("Vad kostar ett besök?", f'Nybesök hos specialistläkare i psykiatri kostar 2 500 kr (60 min) eller 3 500 kr (90 min). Återbesök kostar 1 500 kr (30 min), 2 000 kr (45 min) eller 2 500 kr (60 min). Receptförnyelse kostar 450 kr. Alla priser finns på <a href="{h("/priser/")}">prissidan</a>.'),
@@ -490,6 +502,8 @@ def online(s):
                      "Träffa en specialistläkare i psykiatri via video – var du än bor i Sverige. Bedömning, läkemedelsbehandling och uppföljning hos samma läkare.",
                      crumbs="Psykiater online") + f"""
 <section><div class="wrap prose">
+<h2>Vad är en psykiater?</h2>
+<p>En psykiater, eller psykiatriker, är en läkare som är specialist på psykiska besvär och sjukdomar, till exempel ångest, depression och ADHD. Till skillnad från en psykolog kan psykiatern skriva ut läkemedel.</p>
 <h2>När passar det att träffa en psykiater online?</h2>
 <p>Många söker psykiater vid till exempel ångest eller panik, nedstämdhet, koncentrationssvårigheter, när tidigare behandling inte hjälpt eller när man vill ha en medicinsk helhetsbedömning. Ett videobesök fungerar för de flesta bedömningar och uppföljningar.</p>
 <h2>Det här ingår</h2>
@@ -510,13 +524,15 @@ def online(s):
 <section class="band-white"><div class="wrap">
 <div class="section-head"><h2>Vanliga frågor</h2></div>
 {faq([
+    VAD_AR_PSYKIATER,
+    PSYKIATER_ELLER_PSYKIATRIKER,
     ("Kan en psykiater skriva ut läkemedel efter ett videobesök?", "Ja, när det är medicinskt motiverat efter en individuell bedömning. Vissa läkemedel kräver tätare uppföljning eller ett besök på plats. Läkemedel kan aldrig utlovas i förväg."),
     ("Behöver jag remiss?", "Nej, du kan boka direkt. Har du journaler eller tidigare utredningar är det bra att ta med information om dem."),
     ("Gäller högkostnadsskyddet?", "Nej. Vi är en privat mottagning utan avtal med regionen, och besöken betalas av dig själv."),
 ])}
 </div></section>
 {cta_band(s, p)}"""
-    s.write(p, layout(s, p, "Psykiater online – specialistläkare via video | Lillakliniken",
+    s.write(p, layout(s, p, "Psykiater online – psykiatriker via video | Lillakliniken",
                       "Psykiater online i hela Sverige. Specialistläkare i psykiatri via video, med bokning och journal via BankID. Nybesök från 2 500 kr.", body))
 
 
@@ -527,7 +543,8 @@ def goteborg(s):
         ("Behöver jag remiss för att träffa en psykiater i Göteborg?", "Nej. Vi är en privat psykiatrisk mottagning och du bokar direkt, utan remiss och utan att ringa först."),
         ("Vad kostar en privat psykiater i Göteborg?", f'Ett nybesök kostar 2 500 kr (60 min, video) eller 3 500 kr (90 min, video eller på mottagningen). Återbesök från 1 500 kr. Högkostnadsskyddet gäller inte. Se alla <a href="{h("/priser/")}">priser</a>.'),
         ("Kan jag träffa läkaren på plats?", f"Ja. Nybesök på mottagningen på {ADDRESS} är 90 minuter. Återbesök kan ske på plats eller via video, efter vad som passar dig och behandlingen."),
-        ("Är psykiater och psykiatriker samma sak?", "Ja. Båda orden betyder en läkare med specialistkompetens i psykiatri. Hos oss är alla läkare specialister i psykiatri."),
+        VAD_AR_PSYKIATER,
+        PSYKIATER_ELLER_PSYKIATRIKER,
     ]
     body = page_hero(s, p, "Psykiater Göteborg", "Privat psykiater i Göteborg – utan remiss",
                      f"Specialistläkare i psykiatri med mottagning på {ADDRESS}. Boka själv med BankID och se lediga tider direkt. Nybesök på plats eller via video.",
@@ -672,7 +689,7 @@ def boka(s):
 <div class="price-row"><span>Journalgranskning, 30 minuter</span><strong>1 500 kr</strong></div>
 <div class="actions"><a class="btn btn-ghost" href="{CONTACT_FORM}">Skriv till oss</a></div></div>
 <p class="muted" style="margin-top:24px">Du bokar och loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Boka 60 minuter online – läkaren hjälper dig vidare. Frågor om pris, remiss eller avbokning? Se <a href="{h('/vanliga-fragor/')}">vanliga frågor</a>.</p>
-<p class="muted">Redan patient? <a href="{LOGIN}">Logga in</a> för att boka återbesök eller skriva till oss. Bor du i Danmark? <a href="{h('/dk/')}">Book på dansk</a>.</p>
+<p class="muted">Redan patient? <a href="{LOGIN}">Logga in</a> för att boka återbesök eller skriva till oss. Bor du i Danmark? <a href="{h('/dk/')}">Läs mer på dansk</a>.</p>
 </div></section>
 <section><div class="wrap">{NOT_FOR_US}</div></section>"""
     s.write(p, layout(s, p, "Boka nybesök hos psykiater – online eller i Göteborg | Lillakliniken",
@@ -845,7 +862,7 @@ def prices(s):
 def doctors(s):
     p = "/lakare/"
     body = page_hero(s, p, "Våra läkare", "Specialistläkare i psykiatri",
-                     "Hos oss är det läkaren som bedömer, beslutar och följer upp. Alla våra läkare är specialister i psykiatri och tar personligt medicinskt ansvar för sina patienter.",
+                     "Alla våra läkare är psykiatriker, det vill säga läkare som är specialister på psykiska besvär och sjukdomar. Läkaren bedömer, beslutar och följer upp, och tar personligt medicinskt ansvar för sina patienter.",
                      crumbs="Våra läkare") + f"""
 <section><div class="wrap">{doctors_grid(s, p)}</div></section>
 <section class="band-white"><div class="wrap prose">
@@ -940,13 +957,26 @@ def legals(s):
 def dk_home(s):
     p = "/dk/"
     h = lambda t: s.href(p, t)
+    if DK_NYE_PATIENTER:
+        pause = ""
+        cta = f'<a class="btn btn-primary btn-lg" href="{DK_FIRST_60}">Book første konsultation</a>'
+        meta = ("Privat psykiater online: speciallæge i psykiatri via video i hele Danmark. "
+                "Første konsultation fra 2 500 kr. Log ind med MitID.")
+    else:
+        pause = ('<div class="note"><p><b>Vi tager ikke imod nye patienter i Danmark lige nu.</b> '
+                 'Er du allerede patient hos os, fortsætter din behandling som planlagt. '
+                 'Log ind for at booke opfølgning eller skrive til os.</p></div>')
+        cta = f'<a class="btn btn-primary btn-lg" href="{DK_LOGIN}">Allerede patient? Log ind</a>'
+        meta = ("Speciallæge i psykiatri via video i Danmark. Vi tager ikke imod nye patienter lige nu. "
+                "Er du allerede patient, kan du logge ind med MitID.")
     body = f"""
 <div class="hero"><div class="wrap">
 <div class="hero-main">
 <span class="eyebrow">Speciallæge i psykiatri</span>
 <h1>Psykiater online – i hele Danmark</h1>
 <p class="lead">Psykiatrisk vurdering, medicinsk behandling og opfølgning hos speciallæge i psykiatri. Alle konsultationer foregår som videokonsultation.</p>
-<div class="actions"><a class="btn btn-primary btn-lg" href="{DK_FIRST_60}">Book første konsultation</a>
+{pause}
+<div class="actions">{cta}
 <a class="btn btn-ghost btn-lg" href="#sadan">Sådan foregår det</a></div>
 </div>
 <aside class="hero-side"><div class="price-card" id="priser">
@@ -979,6 +1009,10 @@ def dk_home(s):
 <tr><td>Opfølgende konsultation</td><td>60 min</td><td class="num">2 500 kr.</td></tr>
 </tbody></table></div>
 </div></section>
+<section><div class="wrap prose">
+<h2>Hvad er forskellen på en psykiater og en psykolog?</h2>
+<p>En psykiater er læge med speciale i psykiatri. Lægen kan stille en diagnose og ordinere medicin, når det er lægefagligt begrundet. En psykolog er ikke læge og kan ikke ordinere medicin, men arbejder især med samtaleterapi. Hos os taler du altid med en speciallæge i psykiatri.</p>
+</div></section>
 <section id="laege" class="band-white"><div class="wrap">
 <div class="section-head"><h2>Lægen</h2></div>
 <div class="doctors"><div class="doctor"><img class="photo" src="{s.asset(p, 'img/giuseppe-guerriero.jpg')}" alt="Giuseppe Guerriero" width="120" height="120" loading="lazy"><h3>Giuseppe Guerriero</h3>
@@ -994,7 +1028,7 @@ def dk_home(s):
 <p>Ved akut behov: kontakt egen læge eller lægevagten.</p>
 </div></div></section>"""
     s.write(p, layout(s, p, "Psykiater online i Danmark | Lillakliniken",
-                      "Speciallæge i psykiatri via video i hele Danmark. Første konsultation fra 2 500 kr. Log ind med MitID.",
+                      meta,
                       body, lang="da", alt={"sv": "/", "da": "/dk/"}))
 
 
