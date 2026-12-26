@@ -54,6 +54,8 @@ CONTACT_FORM = K + "/contact-us"
 KDK = "https://lillaklinikendk.kaddio.com"   # dansk enhed (DKK)
 DK_FIRST_60 = KDK + "/booking/cal/psykiater-frste-konsultation-60-min-online"
 DK_FIRST_90 = KDK + "/booking/cal/psykiater-frste-konsultation-90-min-online"
+# Danmark: False = ingen nye patienter (pause besluttet 2026-12-26, tages op igen i slutningen af marts 2027).
+DK_NYE_PATIENTER = False
 DK_LOGIN = KDK + "/login"
 DK_CONTACT_FORM = KDK + "/contact-us"
 
@@ -135,8 +137,11 @@ def layout(s, path, title, desc, body, lang="sv", alt=None, jsonld=""):
                f'<a href="{h("/dk/")}" aria-current="true" lang="da">Dansk</a></span>')
         nav_items = [("/dk/#sadan", "Sådan foregår det"), ("/dk/#priser", "Priser"),
                      ("/dk/#laege", "Lægen"), ("/dk/kontakt/", "Kontakt")]
-        actions = (f'<a class="btn btn-ghost" href="{DK_LOGIN}">Log ind</a>'
-                   f'<a class="btn btn-primary" href="{DK_FIRST_60}">Book konsultation</a>')
+        if DK_NYE_PATIENTER:
+            actions = (f'<a class="btn btn-ghost" href="{DK_LOGIN}">Log ind</a>'
+                       f'<a class="btn btn-primary" href="{DK_FIRST_60}">Book konsultation</a>')
+        else:
+            actions = f'<a class="btn btn-primary" href="{DK_LOGIN}">Log ind</a>'
         home = "/dk/"
         skip = "Gå til indhold"
         nav_label = "Hovedmenu"
@@ -668,7 +673,7 @@ def boka(s):
 <div class="price-row"><span>Journalgranskning, 30 minuter</span><strong>1 500 kr</strong></div>
 <div class="actions"><a class="btn btn-ghost" href="{CONTACT_FORM}">Skriv till oss</a></div></div>
 <p class="muted" style="margin-top:24px">Du bokar och loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Boka 60 minuter online – läkaren hjälper dig vidare. Frågor om pris, remiss eller avbokning? Se <a href="{h('/vanliga-fragor/')}">vanliga frågor</a>.</p>
-<p class="muted">Redan patient? <a href="{LOGIN}">Logga in</a> för att boka återbesök eller skriva till oss. Bor du i Danmark? <a href="{h('/dk/')}">Book på dansk</a>.</p>
+<p class="muted">Redan patient? <a href="{LOGIN}">Logga in</a> för att boka återbesök eller skriva till oss. Bor du i Danmark? <a href="{h('/dk/')}">Läs mer på dansk</a>.</p>
 </div></section>
 <section><div class="wrap">{NOT_FOR_US}</div></section>"""
     s.write(p, layout(s, p, "Boka nybesök hos psykiater – online eller i Göteborg | Lillakliniken",
@@ -936,13 +941,26 @@ def legals(s):
 def dk_home(s):
     p = "/dk/"
     h = lambda t: s.href(p, t)
+    if DK_NYE_PATIENTER:
+        pause = ""
+        cta = f'<a class="btn btn-primary btn-lg" href="{DK_FIRST_60}">Book første konsultation</a>'
+        meta = ("Privat psykiater online: speciallæge i psykiatri via video i hele Danmark. "
+                "Første konsultation fra 2 500 kr. Log ind med MitID.")
+    else:
+        pause = ('<div class="note"><p><b>Vi tager ikke imod nye patienter i Danmark lige nu.</b> '
+                 'Er du allerede patient hos os, fortsætter din behandling som planlagt. '
+                 'Log ind for at booke opfølgning eller skrive til os.</p></div>')
+        cta = f'<a class="btn btn-primary btn-lg" href="{DK_LOGIN}">Allerede patient? Log ind</a>'
+        meta = ("Speciallæge i psykiatri via video i Danmark. Vi tager ikke imod nye patienter lige nu. "
+                "Er du allerede patient, kan du logge ind med MitID.")
     body = f"""
 <div class="hero"><div class="wrap">
 <div class="hero-main">
 <span class="eyebrow">Speciallæge i psykiatri</span>
 <h1>Psykiater online – i hele Danmark</h1>
 <p class="lead">Psykiatrisk vurdering, medicinsk behandling og opfølgning hos speciallæge i psykiatri. Alle konsultationer foregår som videokonsultation.</p>
-<div class="actions"><a class="btn btn-primary btn-lg" href="{DK_FIRST_60}">Book første konsultation</a>
+{pause}
+<div class="actions">{cta}
 <a class="btn btn-ghost btn-lg" href="#sadan">Sådan foregår det</a></div>
 </div>
 <aside class="hero-side"><div class="price-card" id="priser">
@@ -994,7 +1012,7 @@ def dk_home(s):
 <p>Ved akut behov: kontakt egen læge eller lægevagten.</p>
 </div></div></section>"""
     s.write(p, layout(s, p, "Psykiater online i Danmark | Lillakliniken",
-                      "Privat psykiater online: speciallæge i psykiatri via video i hele Danmark. Første konsultation fra 2 500 kr. Log ind med MitID.",
+                      meta,
                       body, lang="da", alt={"sv": "/", "da": "/dk/"}))
 
 
