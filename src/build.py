@@ -321,10 +321,20 @@ NOT_FOR_US = """<div class="note">
 <ul>
 <li>behöver akut hjälp eller har tankar på att ta ditt liv – ring 112 eller sök akut psykiatrisk mottagning</li>
 <li>har ett pågående missbruk som behöver behandlas först</li>
+<li>har en pågående psykos eller mani, eller behöver ett vårdteam med täta kontakter – då är regionens psykiatri rätt väg</li>
 <li>söker enbart förskrivning av ett visst läkemedel</li>
 </ul>
 <p>Råd om vård dygnet runt: ring 1177.</p>
 </div>"""
+
+
+def approach_steps():
+    """Vårt arbetssätt vid sammansatta besvär. Används på startsidan och /psykiater-online/."""
+    return """<ol class="steps">
+<li><b>Först helheten</b><span>Läkaren går igenom dina besvär, din bakgrund, din kroppsliga hälsa och vad du redan har provat.</span></li>
+<li><b>Sedan ordningen</b><span>Ni går igenom vad som behöver behandlas först och vad som kan vänta.</span></li>
+<li><b>Samma läkare följer upp</b><span>Din läkare följer hur det går, justerar behandlingen och omprövar planen när det behövs.</span></li>
+</ol>"""
 
 
 # ---------------------------------------------------------------------------
@@ -339,8 +349,8 @@ def home(s):
 <div class="hero"><div class="wrap">
 <div class="hero-main">
 <span class="eyebrow">Specialistpsykiatri för vuxna</span>
-<h1>Psykiater online – i hela Sverige</h1>
-<p class="lead">Hos oss träffar du en specialistläkare i psykiatri som bedömer, beslutar och följer upp din behandling. Via video, och på vår mottagning i Göteborg när det behövs.</p>
+<h1>Din psykiater online – i hela Sverige</h1>
+<p class="lead">Samma specialistläkare från första besöket till uppföljningen. Vi tar oss tid att förstå helheten, även när det inte är så enkelt. Via video, och på vår mottagning i Göteborg när det behövs.</p>
 <div class="actions"><a class="btn btn-primary btn-lg" href="{h('/boka/')}">Boka läkarbedömning</a>
 <a class="btn btn-ghost btn-lg" href="{h('/sa-fungerar-det/')}">Så fungerar det</a></div>
 {hero_doctors(s, p)}
@@ -359,7 +369,14 @@ def home(s):
 </div></div></aside>
 </div></div>
 
-<section aria-labelledby="hjalp"><div class="wrap">
+<section aria-labelledby="helhet"><div class="wrap">
+<div class="section-head"><h2 id="helhet">När det inte är så enkelt</h2>
+<p class="muted">Sömnproblem, ångest, nedstämdhet, svårt att koncentrera sig. Ofta hänger flera saker ihop, och det är inte självklart var man ska börja. Vi försöker förstå helheten och behandlar i rätt ordning.</p></div>
+{approach_steps()}
+<p style="margin-top:22px"><a href="{h('/psykiater-online/')}">Så arbetar våra psykiatriker online →</a></p>
+</div></section>
+
+<section class="band-white" aria-labelledby="hjalp"><div class="wrap">
 <div class="section-head"><h2 id="hjalp">Hur kan vi hjälpa dig?</h2></div>
 <div class="grid grid-3">
 <div class="card"><span class="eyebrow">Ny patient</span><h3>Boka en läkarbedömning</h3>
@@ -374,7 +391,7 @@ def home(s):
 </div>
 </div></section>
 
-<section class="band-white" aria-labelledby="steg"><div class="wrap">
+<section aria-labelledby="steg"><div class="wrap">
 <div class="section-head"><h2 id="steg">Så går det till</h2><p class="muted">Samma läkare tar ansvar för din bedömning och din fortsatta behandling.</p></div>
 <ol class="steps">
 <li><b>Boka och fyll i</b><span>Du bokar med BankID, betalar och fyller i en hälsodeklaration.</span></li>
@@ -384,17 +401,17 @@ def home(s):
 </ol>
 </div></section>
 
-<section id="vi-hjalper" aria-labelledby="omraden"><div class="wrap">
-<div class="section-head"><h2 id="omraden">Vi hjälper vuxna med</h2></div>
+<section id="vi-hjalper" class="band-white" aria-labelledby="omraden"><div class="wrap">
+<div class="section-head"><h2 id="omraden">Vi hjälper vuxna med</h2><p class="muted">Ofta gäller det mer än en sak samtidigt. Du behöver inte veta vad som är vad när du bokar.</p></div>
 <div class="grid">
-<a class="card" href="{h('/adhd/')}"><h3>ADHD</h3><p class="grow">Läkarbedömning, utredning och medicinsk behandling för vuxna.</p><span class="more">Läs mer →</span></a>
 <a class="card" href="{h('/depression/')}"><h3>Depression</h3><p class="grow">Även långvarig eller svårbehandlad depression, när tidigare behandling inte hjälpt.</p><span class="more">Läs mer →</span></a>
 <a class="card" href="{h('/angest/')}"><h3>Ångest</h3><p class="grow">Ångestsyndrom och panikångest, med fokus på stabilisering och funktion.</p><span class="more">Läs mer →</span></a>
+<a class="card" href="{h('/adhd/')}"><h3>ADHD</h3><p class="grow">Läkarbedömning, utredning och medicinsk behandling för vuxna.</p><span class="more">Läs mer →</span></a>
 <a class="card" href="{h('/second-opinion/')}"><h3>Second opinion</h3><p class="grow">När symtomen är oklara eller du vill ha en ny medicinsk helhetsbedömning.</p><span class="more">Läs mer →</span></a>
 </div>
 </div></section>
 
-<section style="padding-top:0" aria-labelledby="mottagning"><div class="wrap">
+<section aria-labelledby="mottagning"><div class="wrap">
 <div class="section-head section-head-leaf"><h2 id="mottagning">Vår mottagning i Göteborg</h2><p class="muted">En liten, lugn mottagning i en villa nära Östra sjukhuset, på {ADDRESS}. Här träffar du läkaren när ett besök på plats behövs – övriga besök sker via video.</p></div>
 <div class="gallery">
 <img src="{s.asset(p, 'img/mottagning-rum.jpg')}" alt="Mottagningsrummet i dagsljus, med skrivbord, en fåtölj och ett fönster med gröna växter" width="1400" height="729" loading="lazy">
@@ -424,7 +441,7 @@ def home(s):
 {cta_band(s, p)}
 """
     s.write(p, layout(s, p, "Psykiater online och i Göteborg | Lillakliniken Psykiatri Cura",
-                      "Specialistläkare i psykiatri online i hela Sverige och på mottagning i Göteborg. Nybesök 2 500 kr. Boka med BankID.",
+                      "Din psykiater online i hela Sverige och på mottagning i Göteborg. Samma specialistläkare från bedömning till uppföljning. Nybesök från 2 500 kr.",
                       body, alt={"sv": "/", "da": "/dk/"}, jsonld=jsonld))
 
 
@@ -498,42 +515,58 @@ def how(s):
 def online(s):
     p = "/psykiater-online/"
     h = lambda t: s.href(p, t)
+    qa = [
+        ("Träffar jag samma psykiater varje gång?", "Ja, det är så vi arbetar. Läkaren du träffar vid nybesöket är också den som följer upp din behandling."),
+        ("Kan ni hjälpa mig om jag har flera diagnoser?", "Ofta, ja. Det är vanligt att ha flera besvär samtidigt. Läkaren bedömer hur de hänger ihop och vad som bör behandlas först. Om en annan vårdform passar bättre säger vi det."),
+        ("Tar ni emot patienter med bipolär sjukdom?", "Ja, när sjukdomen är i en stabil fas. Läkaren gör en egen bedömning vid nybesöket och följer sedan upp behandlingen, vid behov med provtagning. Vid pågående mani eller svår depression med självmordstankar behöver du akut hjälp: ring 112 eller sök akut psykiatrisk mottagning."),
+        ("Ska jag välja 60 eller 90 minuter?", "Välj 90 minuter om du har flera diagnoser, en lång behandlingshistorik eller frågor om ADHD. Är du osäker räcker det att boka 60 minuter."),
+        VAD_AR_PSYKIATER,
+        PSYKIATER_ELLER_PSYKIATRIKER,
+        ("Kan en psykiater skriva ut läkemedel efter ett videobesök?", "Ja, när det är medicinskt motiverat efter en individuell bedömning. Vissa läkemedel kräver tätare uppföljning eller ett besök på plats. Läkemedel kan aldrig utlovas i förväg."),
+        ("Behöver jag remiss?", "Nej, du kan boka direkt. Har du journaler eller tidigare utredningar kan du ladda upp dem i Kaddio när du har bokat."),
+        ("Gäller högkostnadsskyddet?", "Nej. Vi är en privat mottagning utan avtal med regionen, och besöken betalas av dig själv."),
+    ]
     body = page_hero(s, p, "Psykiater online", "Psykiater online i hela Sverige",
-                     "Träffa en specialistläkare i psykiatri via video – var du än bor i Sverige. Bedömning, läkemedelsbehandling och uppföljning hos samma läkare.",
+                     "Träffa en specialistläkare i psykiatri via video, var du än bor. Samma läkare från första besöket till uppföljningen, också när besvären är flera och svåra att reda ut.",
                      crumbs="Psykiater online") + f"""
-<section><div class="wrap prose">
-<h2>Vad är en psykiater?</h2>
-<p>En psykiater, eller psykiatriker, är en läkare som är specialist på psykiska besvär och sjukdomar, till exempel ångest, depression och ADHD. Till skillnad från en psykolog kan psykiatern skriva ut läkemedel.</p>
+<section><div class="wrap">
+<div class="section-head"><h2>När flera besvär hänger ihop</h2>
+<p class="muted">Sömnproblem, ångest och nedstämdhet behöver inte vara tre skilda problem. Ibland finns också ADHD, en kroppslig sjukdom eller ett läkemedel som påverkar. Därför börjar vi med helheten, inte med ett enskilt symtom.</p></div>
+{approach_steps()}
+</div></section>
+<section class="band-white"><div class="wrap prose">
 <h2>När passar det att träffa en psykiater online?</h2>
-<p>Många söker psykiater vid till exempel ångest eller panik, nedstämdhet, koncentrationssvårigheter, när tidigare behandling inte hjälpt eller när man vill ha en medicinsk helhetsbedömning. Ett videobesök fungerar för de flesta bedömningar och uppföljningar.</p>
-<h2>Det här ingår</h2>
+<p>Ett videobesök fungerar för de flesta bedömningar och uppföljningar. Du kan till exempel söka för <a href="{h('/angest/')}">ångest</a>, <a href="{h('/depression/')}">depression</a> eller <a href="{h('/adhd/')}">ADHD</a>, och särskilt när du</p>
 <ul>
-<li>Bedömning av specialistläkare i psykiatri</li>
-<li>Läkemedelsbehandling och uppföljning när det är medicinskt motiverat</li>
-<li>Receptförnyelse, intyg och remisser för dig som är patient hos oss</li>
-<li>Säker inloggning och journal via BankID</li>
+<li>har flera besvär eller diagnoser samtidigt</li>
+<li>har provat behandling som inte hjälpt, eller bara hjälpt delvis</li>
+<li>tar flera läkemedel och vill få behandlingen genomgången</li>
+<li>har bipolär sjukdom i stabil fas och behöver en psykiater som följer upp behandlingen</li>
+<li>är osäker på din diagnos och vill ha en <a href="{h('/second-opinion/')}">second opinion</a></li>
+<li>har svårt att hitta en psykiater där du bor</li>
 </ul>
+<h2>Vad är en psykiater?</h2>
+<p>En psykiater, eller psykiatriker, är en läkare som är specialist på psykiska besvär och sjukdomar. Till skillnad från en psykolog kan psykiatern skriva ut läkemedel. Alla läkare hos oss är specialister i psykiatri. <a href="{h('/lakare/')}">Läs mer om våra läkare</a>.</p>
+<h2>Online, med en mottagning i Göteborg</h2>
+<p>Ibland behöver läkaren träffa dig på plats, till exempel för en kroppslig undersökning. Vid en ADHD-utredning ingår normalt ett fysiskt läkarbesök. Vi har en egen <a href="{h('/psykiater-goteborg/')}">mottagning i Göteborg</a>, och du kan också göra nybesöket där om du hellre vill det.</p>
+<h2>Språk</h2>
+<p>Via video kan du träffa en läkare som talar svenska, engelska, danska, italienska eller spanska. På mottagningen i Göteborg finns även rumänska.</p>
 <h2>Det här behöver du</h2>
 <ul>
-<li>BankID</li>
+<li>BankID, för bokning och säker inloggning</li>
 <li>Dator, surfplatta eller mobil med kamera</li>
 <li>En lugn plats där du kan prata ostört</li>
 </ul>
-<p>Föredrar du att träffas på plats? Vi har även <a href="{h('/psykiater-goteborg/')}">mottagning i Göteborg</a>.</p>
 </div></section>
-<section class="band-white"><div class="wrap">
+<section><div class="wrap">
 <div class="section-head"><h2>Vanliga frågor</h2></div>
-{faq([
-    VAD_AR_PSYKIATER,
-    PSYKIATER_ELLER_PSYKIATRIKER,
-    ("Kan en psykiater skriva ut läkemedel efter ett videobesök?", "Ja, när det är medicinskt motiverat efter en individuell bedömning. Vissa läkemedel kräver tätare uppföljning eller ett besök på plats. Läkemedel kan aldrig utlovas i förväg."),
-    ("Behöver jag remiss?", "Nej, du kan boka direkt. Har du journaler eller tidigare utredningar är det bra att ta med information om dem."),
-    ("Gäller högkostnadsskyddet?", "Nej. Vi är en privat mottagning utan avtal med regionen, och besöken betalas av dig själv."),
-])}
+{faq(qa)}
 </div></section>
+<section style="padding-top:0"><div class="wrap">{NOT_FOR_US}</div></section>
 {cta_band(s, p)}"""
     s.write(p, layout(s, p, "Psykiater online – psykiatriker via video | Lillakliniken",
-                      "Psykiater online i hela Sverige. Specialistläkare i psykiatri via video, med bokning och journal via BankID. Nybesök från 2 500 kr.", body))
+                      "Psykiater online i hela Sverige. Samma specialistläkare via video från bedömning till uppföljning, även vid flera besvär samtidigt. Nybesök från 2 500 kr.",
+                      body, jsonld=faq_jsonld(qa)))
 
 
 def goteborg(s):
