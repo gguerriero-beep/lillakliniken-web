@@ -937,11 +937,19 @@ def panic_march(s):
 <h2>Varför stegen spelar roll för behandlingen</h2>
 <p>Olika delar av problemet kan behöva olika hjälp:</p>
 <ul>
-<li><b>Attackerna</b> kan bli färre med läkemedel, oftast ett antidepressivt läkemedel av typen SSRI. KBT kan också minska dem.</li>
+<li><b>Attackerna</b> kan bli färre eller upphöra med läkemedel, oftast ett antidepressivt läkemedel av typen SSRI. KBT kan också minska dem.</li>
 <li><b>Rädslan och undvikandet</b> behandlas med KBT, där du steg för steg närmar dig det du har börjat undvika.</li>
 <li><b>Depression</b>, eller alkohol som används för att dämpa ångesten, behöver tas med i planen från början, eftersom de kan påverka hur resten går.</li>
 </ul>
-<p>I min kliniska erfarenhet blir det ofta lättare att arbeta med exponering när attackerna har dämpats. För andra räcker KBT från början. Både SSRI och KBT är förstahandsbehandlingar enligt internationella riktlinjer. Vad som passar dig avgör vi efter en bedömning.</p>
+<p>Både SSRI och KBT är förstahandsbehandlingar enligt internationella riktlinjer. Vad som passar dig avgör vi efter en bedömning.</p>
+<h2>Målet är inte att ”hantera” attackerna</h2>
+<p>Många patienter säger till mig att de har lärt sig hantera sin panik. Men de åker fortfarande inte buss, reser inte och är inte gärna ensamma. Då styr paniken fortfarande livet.</p>
+<p>Mitt mål är därför att attackerna ska upphöra helt, inte bara bli färre. Så länge de kommer oväntat får hjärnan gång på gång bekräftat att faran är verklig, och då blir det mycket svårt att våga mer. Jag börjar därför oftast med läkemedel och följer upp tills attackerna är borta.</p>
+<p>När kroppen inte längre larmar börjar många av sig själva göra det de har undvikit.</p>
+<h3>Behövs även psykoterapi?</h3>
+<p>Studier visar att läkemedel och KBT tillsammans ofta ger bättre resultat än läkemedel ensamt. Min erfarenhet är samtidigt att alla inte behöver båda. När läkemedelsbehandlingen fungerar väl räcker den ibland. Det beror på hur svåra besvären är, hur du svarar på behandlingen och hur mycket agorafobin begränsar ditt liv. Om du fortfarande undviker saker när attackerna är borta rekommenderar jag KBT med exponering.</p>
+<p>KBT kräver tid, engagemang och en terapeut som kan metoden. För en del är läkemedel ett enklare första steg. Men behandlingen är inte klar när attackerna är borta: vi planerar tillsammans hur länge du ska fortsätta och hur du trappar ut, eftersom besvären annars kan komma tillbaka.</p>
+<p>Alla blir inte helt fria från attacker, men det är det vi siktar mot.</p>
 <h2>Andningen, hjärnstammen och panik</h2>
 <p>Många med panikångest beskriver att det börjar i andningen: luften räcker inte till. Forskare har länge undersökt varför.</p>
 <h3>Kroppens larm för kvävning</h3>
@@ -968,6 +976,8 @@ def panic_march(s):
 <li><a href="https://doi.org/10.1001/archpsyc.1993.01820160076009">Klein DF. False suffocation alarms, spontaneous panics, and related conditions. Archives of General Psychiatry 1993</a></li>
 <li><a href="https://doi.org/10.1097/00004714-200206000-00011">Perna G m.fl. Antipanic drug modulation of 35% CO2 hyperreactivity and short-term treatment outcome. Journal of Clinical Psychopharmacology 2002</a></li>
 <li><a href="https://doi.org/10.1016/j.jpsychires.2020.11.032">Tural U, Iosifescu DV. A systematic review and network meta-analysis of carbon dioxide provocation in psychiatric disorders. Journal of Psychiatric Research 2021</a></li>
+<li><a href="https://doi.org/10.1002/14651858.CD004364.pub2">Furukawa TA m.fl. Combined psychotherapy plus antidepressants for panic disorder with or without agoraphobia. Cochrane 2007</a></li>
+<li><a href="https://doi.org/10.1136/bmj.j3927">Batelaan NM m.fl. Risk of relapse after antidepressant discontinuation in anxiety disorders, obsessive-compulsive disorder, and post-traumatic stress disorder. BMJ 2017</a></li>
 <li><a href="https://doi.org/10.1080/15622975.2022.2086295">WFSBP 2022: internationella riktlinjer för behandling av ångestsyndrom</a></li>
 <li><a href="https://doi.org/10.1186/1471-244X-14-S1-S1">Katzman m.fl. 2014: kanadensiska riktlinjer för ångestsyndrom</a></li>
 <li><a href="https://www.socialstyrelsen.se/contentassets/5e4ef79d53d34793b4119029c1253bff/2021-4-7339.pdf">Socialstyrelsen: Nationella riktlinjer för vård vid depression och ångestsyndrom</a></li>
