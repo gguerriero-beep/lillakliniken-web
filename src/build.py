@@ -938,8 +938,20 @@ def panic_march(s):
 <li><b>Depression</b>, eller alkohol som används för att dämpa ångesten, behöver tas med i planen från början, eftersom de kan påverka hur resten går.</li>
 </ul>
 <p>I min kliniska erfarenhet blir det ofta lättare att arbeta med exponering när attackerna har dämpats. För andra räcker KBT från början, och Socialstyrelsen rekommenderar KBT i första hand vid paniksyndrom. Vad som passar dig avgör vi efter en bedömning.</p>
-<h2>Vad händer i kroppen?</h2>
-<p>En teori är att den oväntade attacken är ett försvarslarm som går i gång av signaler inifrån kroppen, till exempel från andningen. I en metaanalys som jag var med och skrev andades personer med paniksyndrom i genomsnitt mer luft per minut i vila än personer utan. I en annan översikt såg vi tecken på att hjärnstammen, som styr bland annat andning och hjärtrytm, kan vara inblandad. Underlaget är begränsat och mycket är fortfarande oklart, men symtomen är verkliga och inget du hittar på.</p>
+<h2>Andningen, hjärnstammen och panik</h2>
+<p>Många med panikångest beskriver att det börjar i andningen: luften räcker inte till. Forskare har länge undersökt varför.</p>
+<h3>Kroppens larm för kvävning</h3>
+<p>När du andas bildas koldioxid som kroppen gör sig av med. Hjärnstammen, den del av hjärnan som sköter andning och hjärtrytm utan att du tänker på det, känner av om koldioxiden stiger. Det är ett livsviktigt larm. Enligt en teori från 1993 är larmet för känsligt hos en del personer med paniksyndrom. Då kan det gå i gång fast det finns gott om luft.</p>
+<h3>Vad studierna visar</h3>
+<ul>
+<li><b>Koldioxid kan utlösa panik.</b> I studier får deltagarna andas in luft med extra koldioxid under kontrollerade former. Personer med paniksyndrom får då panikattacker klart oftare än friska personer.</li>
+<li><b>Andningen skiljer sig även i vila.</b> I en metaanalys som jag var med och skrev andades personer med paniksyndrom i genomsnitt mer och mer oregelbundet, med fler suckar, än personer utan.</li>
+<li><b>Behandling kan dämpa reaktionen.</b> I en studie med 123 patienter minskade känsligheten för koldioxid redan efter en vecka med antidepressiva läkemedel.</li>
+</ul>
+<h3>Vad vi ännu inte vet</h3>
+<p>I en översikt från 2014 gick jag och mina kollegor igenom studier där man avbildat hjärnan. Vi fann preliminära tecken på att hjärnstammen och dess serotoninsystem är inblandade vid panik, men studierna var få och hade brister. Känslighet för koldioxid finns också vid andra tillstånd, till exempel social ångest. Den förklarar alltså inte all panik och kan inte användas som ett test för att ställa diagnos.</p>
+<p>Det viktiga för dig är att symtomen är verkliga. Känslan av att inte få luft kan komma från ett larm som reagerar för starkt, inte från att du håller på att kvävas.</p>
+<p><b>Prova inte detta själv.</b> Koldioxidtestet används i forskning, med läkare på plats. Vi använder det inte på mottagningen. Andas inte i påse, och försök inte framkalla en attack på egen hand.</p>
 <h2>När ska du söka hjälp?</h2>
 <p>Du behöver inte vänta tills livet har krympt. Sök hjälp om du oroar dig för nästa attack, börjar undvika saker eller inte har blivit bättre av den behandling du fått. Är attacken ny, eller har du bröstsmärta, svår andnöd eller svimmar, ska du söka vård akut eller ringa 112.</p>
 <p>Läs mer om <a href="{h('/panikangest/')}">panikångest och behandling</a> eller <a href="{h('/lakare/')}">våra läkare</a>.</p>
@@ -949,6 +961,9 @@ def panic_march(s):
 <li><a href="https://doi.org/10.1016/j.janxdis.2003.11.001">Wilson KA, Hayward C. A prospective evaluation of agoraphobia and depression symptoms following panic attacks in a community sample of adolescents. Journal of Anxiety Disorders 2005</a></li>
 <li><a href="https://doi.org/10.1016/j.jad.2012.08.034">Grassi M, Caldirola D, Vanni G, Guerriero G m.fl. Baseline respiratory parameters in panic disorder: a meta-analysis. Journal of Affective Disorders 2013</a></li>
 <li><a href="https://doi.org/10.2174/1871527313666140612112923">Perna G, Guerriero G, Brambilla P, Caldirola D. Panic and the brainstem: clues from neuroimaging studies. CNS &amp; Neurological Disorders – Drug Targets 2014</a></li>
+<li><a href="https://doi.org/10.1001/archpsyc.1993.01820160076009">Klein DF. False suffocation alarms, spontaneous panics, and related conditions. Archives of General Psychiatry 1993</a></li>
+<li><a href="https://doi.org/10.1097/00004714-200206000-00011">Perna G m.fl. Antipanic drug modulation of 35% CO2 hyperreactivity and short-term treatment outcome. Journal of Clinical Psychopharmacology 2002</a></li>
+<li><a href="https://doi.org/10.1016/j.jpsychires.2020.11.032">Tural U, Iosifescu DV. A systematic review and network meta-analysis of carbon dioxide provocation in psychiatric disorders. Journal of Psychiatric Research 2021</a></li>
 <li><a href="https://www.socialstyrelsen.se/contentassets/5e4ef79d53d34793b4119029c1253bff/2021-4-7339.pdf">Socialstyrelsen: Nationella riktlinjer för vård vid depression och ångestsyndrom</a></li>
 </ul>
 <p class="muted">Texten är allmän information och ersätter inte en egen läkarbedömning.</p>
