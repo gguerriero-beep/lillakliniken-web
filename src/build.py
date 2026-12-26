@@ -321,7 +321,7 @@ NOT_FOR_US = """<div class="note">
 <ul>
 <li>behöver akut hjälp eller har tankar på att ta ditt liv – ring 112 eller sök akut psykiatrisk mottagning</li>
 <li>har ett pågående missbruk som behöver behandlas först</li>
-<li>har en pågående psykos eller behöver ett vårdteam med täta kontakter – då är regionens psykiatri rätt väg</li>
+<li>har en pågående psykos eller mani, eller behöver ett vårdteam med täta kontakter – då är regionens psykiatri rätt väg</li>
 <li>söker enbart förskrivning av ett visst läkemedel</li>
 </ul>
 <p>Råd om vård dygnet runt: ring 1177.</p>
@@ -518,6 +518,7 @@ def online(s):
     qa = [
         ("Träffar jag samma psykiater varje gång?", "Ja, det är så vi arbetar. Läkaren du träffar vid nybesöket är också den som följer upp din behandling."),
         ("Kan ni hjälpa mig om jag har flera diagnoser?", "Ofta, ja. Det är vanligt att ha flera besvär samtidigt. Läkaren bedömer hur de hänger ihop och vad som bör behandlas först. Om en annan vårdform passar bättre säger vi det."),
+        ("Tar ni emot patienter med bipolär sjukdom?", "Ja, när sjukdomen är i en stabil fas. Läkaren gör en egen bedömning vid nybesöket och följer sedan upp behandlingen, vid behov med provtagning. Vid pågående mani eller svår depression med självmordstankar behöver du akut hjälp: ring 112 eller sök akut psykiatrisk mottagning."),
         ("Ska jag välja 60 eller 90 minuter?", "Välj 90 minuter om du har flera diagnoser, en lång behandlingshistorik eller frågor om ADHD. Är du osäker räcker det att boka 60 minuter."),
         VAD_AR_PSYKIATER,
         PSYKIATER_ELLER_PSYKIATRIKER,
@@ -540,6 +541,7 @@ def online(s):
 <li>har flera besvär eller diagnoser samtidigt</li>
 <li>har provat behandling som inte hjälpt, eller bara hjälpt delvis</li>
 <li>tar flera läkemedel och vill få behandlingen genomgången</li>
+<li>har bipolär sjukdom i stabil fas och behöver en psykiater som följer upp behandlingen</li>
 <li>är osäker på din diagnos och vill ha en <a href="{h('/second-opinion/')}">second opinion</a></li>
 <li>har svårt att hitta en psykiater där du bor</li>
 </ul>
