@@ -65,6 +65,8 @@ ADDRESS = "Vändgatan 9, 416 44 Göteborg"
 ORG = "GG KONSULT AB, org.nr 559338-1915"
 UPDATED = date.today().isoformat()
 
+MENU_ICON = ('<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+             'stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>')
 CHECK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>'
 
 
@@ -118,27 +120,29 @@ def layout(s, path, title, desc, body, lang="sv", alt=None, jsonld=""):
         alt_links = (f'<link rel="alternate" hreflang="sv" href="{SITE_URL}{alt["sv"]}">'
                      f'<link rel="alternate" hreflang="da" href="{SITE_URL}{alt["da"]}">')
     if lang == "sv":
-        top = ('<span>Vid akuta besvär: ring 1177 eller 112. Vi bedriver inte akut vård.</span>'
-               f'<span class="lang"><a href="{h("/")}" aria-current="true" lang="sv">Svenska</a>'
+        top = ('<span>Vid akuta besvär: ring 1177 eller 112. Vi bedriver inte akut vård.</span>')
+        langs = (f'<span class="lang"><a href="{h("/")}" aria-current="true" lang="sv">Svenska</a>'
                f'<a href="{h("/dk/")}" lang="da">Dansk</a></span>')
         nav_items = [("/sa-fungerar-det/", "Så fungerar det"), ("/#vi-hjalper", "Vi hjälper med"),
                      ("/priser/", "Priser"), ("/lakare/", "Läkare"), ("/kontakt/", "Kontakt")]
-        actions = (f'<a class="btn btn-ghost" href="{LOGIN}">Logga in</a>'
-                   f'<a class="btn btn-primary" href="{h('/boka/')}">Boka läkarbedömning</a>')
+        login = f'<a class="btn btn-ghost" href="{LOGIN}">Logga in</a>'
+        book = (f'<a class="btn btn-primary" href="{h('/boka/')}">Boka läkarbedömning</a>')
         home = "/"
         skip = "Hoppa till innehållet"
+        menu_label = "Meny"
         nav_label = "Huvudmeny"
         footer = footer_sv(s, path)
     else:
-        top = ('<span>Ved akut behov: kontakt egen læge, lægevagten eller ring 112.</span>'
-               f'<span class="lang"><a href="{h("/")}" lang="sv">Svenska</a>'
+        top = ('<span>Ved akut behov: kontakt egen læge, lægevagten eller ring 112.</span>')
+        langs = (f'<span class="lang"><a href="{h("/")}" lang="sv">Svenska</a>'
                f'<a href="{h("/dk/")}" aria-current="true" lang="da">Dansk</a></span>')
         nav_items = [("/dk/#sadan", "Sådan foregår det"), ("/dk/#priser", "Priser"),
                      ("/dk/#laege", "Lægen"), ("/dk/kontakt/", "Kontakt")]
-        actions = (f'<a class="btn btn-ghost" href="{DK_LOGIN}">Log ind</a>'
-                   f'<a class="btn btn-primary" href="{DK_FIRST_60}">Book konsultation</a>')
+        login = f'<a class="btn btn-ghost" href="{DK_LOGIN}">Log ind</a>'
+        book = (f'<a class="btn btn-primary" href="{DK_FIRST_60}">Book konsultation</a>')
         home = "/dk/"
         skip = "Gå til indhold"
+        menu_label = "Menu"
         nav_label = "Hovedmenu"
         footer = footer_dk(s, path)
     nav = "".join(
@@ -159,15 +163,18 @@ def layout(s, path, title, desc, body, lang="sv", alt=None, jsonld=""):
 <meta name="theme-color" content="#16232B">
 <link rel="icon" href="{ico}" type="image/svg+xml">
 <link rel="stylesheet" href="{css}">
+<script src="{s.asset(path, "js/menu.js")}" defer></script>
 {jsonld}
 </head>
 <body>
 <a class="skip" href="#main">{skip}</a>
-<div class="topbar"><div class="wrap">{top}</div></div>
+<div class="topbar"><div class="wrap">{top}{langs}</div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="{h(home)}" aria-label="Lillakliniken Psykiatri Cura – startsida">{LOGO_H}</a>
 <nav class="nav" aria-label="{nav_label}">{nav}</nav>
-<div class="actions">{actions}</div>
+<div class="actions">{login}{book}</div>
+<details class="menu"><summary>{MENU_ICON}<span>{menu_label}</span></summary>
+<div class="menu-panel"><nav aria-label="{nav_label}">{nav}</nav>{login}{langs}</div></details>
 </div></header>
 <main id="main">
 {body}
@@ -324,6 +331,7 @@ def home(s):
 <p class="lead">Hos oss träffar du en specialistläkare i psykiatri som bedömer, beslutar och följer upp din behandling. Via video, och på vår mottagning i Göteborg när det behövs.</p>
 <div class="actions"><a class="btn btn-primary btn-lg" href="{h('/boka/')}">Boka läkarbedömning</a>
 <a class="btn btn-ghost btn-lg" href="{h('/sa-fungerar-det/')}">Så fungerar det</a></div>
+{hero_doctors(s, p)}
 </div>
 <aside class="hero-side"><div class="hero-visual">
 <img class="hero-photo" src="{s.asset(p, 'img/mottagning-kopp.jpg')}" alt="Kaffekopp med Lillaklinikens logotyp på ett bord, med en kvist i vas i bakgrunden" width="768" height="861">
@@ -419,6 +427,13 @@ DOCTORS = [
      "Helhetsinriktad och systemisk, med blick för relationer, familj och livssituation. Kombinerar medicinska och psykologiska perspektiv och har även utbildning i psykologi och psykoterapi.",
      "Svenska, rumänska, engelska", "cecilia-mircica", "På mottagningen i Göteborg"),
 ]
+
+
+def hero_doctors(s, path):
+    faces = "".join(f'<img src="{s.asset(path, "img/" + d[0])}" alt="" width="64" height="64">' for d in DOCTORS)
+    return (f'<a class="hero-doctors" href="{s.href(path, "/lakare/")}"><span class="faces">{faces}</span>'
+            '<span><b>Giuseppe, Nikolai och Cecilia</b>'
+            'Specialister i psykiatri. Giuseppe forskar även vid Sahlgrenska akademin, Göteborgs universitet.</span></a>')
 
 
 def doctors_grid(s, path, short=False):
