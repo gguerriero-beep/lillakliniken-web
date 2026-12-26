@@ -206,6 +206,7 @@ def footer_sv(s, path):
 <a href="{h('/adhd/')}">ADHD hos vuxna</a>
 <a href="{h('/depression/')}">Depression</a>
 <a href="{h('/angest/')}">Ångest</a>
+<a href="{h('/panikangest/')}">Panikångest</a>
 <a href="{h('/second-opinion/')}">Second opinion</a>
 <a href="{h('/recept-intyg-remiss/')}">Recept, intyg och remiss</a></nav>
 <nav class="col" aria-label="Information">
@@ -405,7 +406,7 @@ def home(s):
 <div class="section-head"><h2 id="omraden">Vi hjälper vuxna med</h2><p class="muted">Ofta gäller det mer än en sak samtidigt. Du behöver inte veta vad som är vad när du bokar.</p></div>
 <div class="grid">
 <a class="card" href="{h('/depression/')}"><h3>Depression</h3><p class="grow">Även långvarig eller svårbehandlad depression, när tidigare behandling inte hjälpt.</p><span class="more">Läs mer →</span></a>
-<a class="card" href="{h('/angest/')}"><h3>Ångest</h3><p class="grow">Ångestsyndrom och panikångest, med fokus på stabilisering och funktion.</p><span class="more">Läs mer →</span></a>
+<a class="card" href="{h('/angest/')}"><h3>Ångest</h3><p class="grow">Panikattacker, ständig oro eller undvikande, även när terapi eller läkemedel inte har räckt.</p><span class="more">Läs mer →</span></a>
 <a class="card" href="{h('/adhd/')}"><h3>ADHD</h3><p class="grow">Läkarbedömning, utredning och medicinsk behandling för vuxna.</p><span class="more">Läs mer →</span></a>
 <a class="card" href="{h('/second-opinion/')}"><h3>Second opinion</h3><p class="grow">När symtomen är oklara eller du vill ha en ny medicinsk helhetsbedömning.</p><span class="more">Läs mer →</span></a>
 </div>
@@ -622,7 +623,7 @@ def goteborg(s):
 <ul>
 <li><a href="{h('/adhd/')}">ADHD</a> – läkarbedömning, utredning och behandling</li>
 <li><a href="{h('/depression/')}">Depression</a>, även svårbehandlad</li>
-<li><a href="{h('/angest/')}">Ångest och panikångest</a></li>
+<li><a href="{h('/angest/')}">Ångest</a> och <a href="{h('/panikangest/')}">panikångest</a></li>
 <li><a href="{h('/second-opinion/')}">Second opinion och oklar diagnos</a></li>
 </ul>
 <p>Bor du utanför Göteborg? Läs om <a href="{h('/psykiater-online/')}">psykiater online i hela Sverige</a>.</p>
@@ -790,18 +791,174 @@ def conditions(s):
               "Depression – psykiater online och i Göteborg | Lillakliniken",
               "Bedömning och behandling av depression, även svårbehandlad, hos specialistläkare i psykiatri. Online i hela Sverige.",
               [("Hur snabbt får jag tid?", "Du ser lediga tider direkt i bokningen."), ("Kan jag fortsätta hos min nuvarande psykolog?", "Ja. Läkaren kan samarbeta med din psykolog eller annan vårdgivare om du vill.")])
-    condition(s, "/angest/", "Ångest", "Ångest och panikångest",
-              "Specialistpsykiatrisk behandling av ångestsyndrom och panikångest, med fokus på stabilisering, funktion och långsiktig förbättring.",
-              [("När kan du behöva träffa en psykiater?", "<p>När ångest eller panikattacker begränsar ditt liv, när tidigare behandling inte hjälpt eller när det finns andra psykiatriska eller kroppsliga besvär samtidigt.</p>"),
-               ("Vad vi gör", "<ul><li>Bedömning av typ av ångest och eventuell samsjuklighet</li><li>Läkemedelsbehandling när det är motiverat, med uppföljning</li><li>Råd om och hänvisning till psykologisk behandling</li></ul>")],
-              "Ångest och panikångest – psykiater | Lillakliniken",
-              "Bedömning och behandling av ångest och panikångest hos specialistläkare i psykiatri, online i hela Sverige och i Göteborg.")
     condition(s, "/second-opinion/", "Second opinion", "Second opinion och oklar diagnos",
               "När symtomen är blandade eller oklara, när du fått olika besked eller när du vill ha en ny medicinsk helhetsbedömning av en specialistläkare i psykiatri.",
               [("Vem passar det för?", "<ul><li>Dig som har flera diagnoser och vill förstå helheten</li><li>Dig som har provat behandling utan tillräcklig effekt</li><li>Dig som vill ha en oberoende bedömning innan du fattar ett beslut om behandling</li></ul>"),
                ("Så går det till", "<p>Boka ett nybesök på 90 minuter. Ta gärna med sammanfattningar av tidigare journaler och utredningar. Du får en bedömning och, om du vill, en skriftlig sammanfattning som du kan ta med till din vårdgivare.</p>")],
               "Second opinion psykiatri – ny bedömning | Lillakliniken",
               "Second opinion och bedömning vid oklar diagnos hos specialistläkare i psykiatri. Online i hela Sverige.")
+
+
+SOURCES_ANXIETY = """<h2>Källor</h2>
+<ul>
+<li><a href="https://www.socialstyrelsen.se/contentassets/5e4ef79d53d34793b4119029c1253bff/2021-4-7339.pdf">Socialstyrelsen: Nationella riktlinjer för vård vid depression och ångestsyndrom</a></li>
+<li><a href="https://www.1177.se/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/angest/paniksyndrom/">1177: Paniksyndrom</a></li>
+<li><a href="https://doi.org/10.1136/bmj-2021-066084">Chawla m.fl., BMJ 2022: läkemedel vid paniksyndrom</a></li>
+<li><a href="https://doi.org/10.1002/14651858.CD011004.pub2">Pompoli m.fl., Cochrane 2016: psykologisk behandling vid paniksyndrom</a></li>
+</ul>
+<p class="muted">Texten är allmän information och ersätter inte en egen läkarbedömning.</p>"""
+
+
+def anxiety(s):
+    p = "/angest/"
+    h = lambda t: s.href(p, t)
+    faqs = [
+        ("Är min ångest tillräckligt allvarlig för en psykiater?", "Du behöver inte vara svårt sjuk. Det räcker att ångesten begränsar din vardag, att den kommer tillbaka eller att du vill förstå vad den beror på."),
+        ("Behöver jag ha provat samtalsbehandling först?", "Nej. En del kommer till oss efter terapi som inte har räckt, andra innan de har provat något. Läkaren går igenom vad som är rimligt att börja med för dig."),
+        ("Kan jag fortsätta hos min psykolog?", "Ja, gärna. Läkemedel och psykologisk behandling kan användas var för sig eller tillsammans. Om du vill kan läkaren samarbeta med din psykolog."),
+        ("Måste jag ta läkemedel?", "Nej. Läkaren berättar vilka alternativ som finns och vad de innebär. Ni kommer fram till planen tillsammans."),
+        ("Skriver ni ut lugnande läkemedel?", "Bensodiazepiner kan ge beroende, och Socialstyrelsens riktlinjer avråder från dem vid bland annat paniksyndrom och generaliserat ångestsyndrom. De är därför inte en behandling du kan räkna med att få hos oss. Tar du redan sådana läkemedel ska du inte sluta tvärt, utan ta upp det med läkaren."),
+        VAD_AR_PSYKIATER,
+    ]
+    body = page_hero(s, p, "Ångest", "När ångesten tar för stor plats",
+                     "Många med ångest hamnar mellan stolarna: för komplicerat för vårdcentralen, men inte tillräckligt akut för den specialiserade psykiatrin. Hos oss träffar du en läkare som är specialist i psykiatri, online i hela Sverige eller i Göteborg.",
+                     crumbs="Ångest") + f"""
+<section><div class="wrap prose">
+<h2>Känner du igen dig?</h2>
+<ul>
+<li>Du får plötsliga attacker med hjärtklappning, andnöd eller yrsel</li>
+<li>Du oroar dig nästan hela tiden och har svårt att slappna av eller sova</li>
+<li>Du undviker resor, affärer, möten eller att vara ensam</li>
+<li>Du har sökt vård för hjärtat eller magen, men proverna har sett bra ut</li>
+<li>Du har gått i terapi eller provat läkemedel utan att bli tillräckligt bra</li>
+</ul>
+<h2>Ångest är inte en enda sak</h2>
+<p>Ångest är en normal reaktion på hot. Den blir ett ångestsyndrom när den är för stark, kommer för ofta eller hindrar dig från att leva som du vill. Vilken sorts ångest det gäller påverkar vilken behandling som passar.</p>
+<ul>
+<li><b><a href="{h('/panikangest/')}">Panikångest</a>:</b> plötsliga attacker och rädsla för att få en ny</li>
+<li><b>Generaliserat ångestsyndrom:</b> ihållande oro för många olika saker, ofta med spända muskler och dålig sömn</li>
+<li><b>Social ångest:</b> stark rädsla för att bli granskad eller göra bort sig</li>
+<li><b>Agorafobi:</b> rädsla för platser där det känns svårt att ta sig därifrån eller få hjälp</li>
+</ul>
+<h2>Varför en läkare?</h2>
+<p>Ångest kommer ofta tillsammans med något annat, till exempel depression, ADHD, trauma eller sömnproblem. Kroppsliga sjukdomar, koffein, alkohol och vissa läkemedel kan också ge eller förstärka ångest. En psykiater kan bedöma helheten, ta ställning till om prover behövs och behandla med läkemedel när det är motiverat.</p>
+<h2>Vilken behandling finns?</h2>
+<p>Både psykologisk behandling och läkemedel kan hjälpa. Kognitiv beteendeterapi (KBT) är väl beprövad och rekommenderas ofta först. Antidepressiva läkemedel är ett annat alternativ, även för dig som inte är deprimerad. Effekten kommer oftast efter några veckor, och därför är uppföljningen en viktig del av behandlingen.</p>
+<p>Vi arbetar med läkarbedömning, läkemedelsbehandling och uppföljning. Behöver du KBT hjälper vi dig att förstå vad du ska söka efter.</p>
+</div></section>
+<section class="band-white"><div class="wrap">
+<div class="section-head"><h2>Så arbetar vi</h2></div>
+{approach_steps()}
+</div></section>
+<section><div class="wrap"><div class="section-head"><h2>Vanliga frågor</h2></div>{faq(faqs)}</div></section>
+<section><div class="wrap">{NOT_FOR_US}</div></section>
+<section class="band-white"><div class="wrap prose">{SOURCES_ANXIETY}</div></section>
+""" + cta_band(s, p)
+    s.write(p, layout(s, p, "Ångest – hjälp av psykiater online och i Göteborg | Lillakliniken",
+                      "Ångest som begränsar vardagen eller inte blivit bättre av behandling? Bedömning hos specialistläkare i psykiatri, online i hela Sverige och i Göteborg.",
+                      body, jsonld=faq_jsonld(faqs)))
+
+
+def panic(s):
+    p = "/panikangest/"
+    h = lambda t: s.href(p, t)
+    faqs = [
+        ("Är en panikattack farlig?", "Själva panikattacken är inte farlig, även om den kan kännas livshotande. Men ny eller stark bröstsmärta, svår andnöd eller svimning ska bedömas akut. Ring 112 om du är osäker på om det är hjärtat."),
+        ("Hur länge håller en panikattack i sig?", "Ofta några minuter. Den går över av sig själv, men du kan känna dig trött och orolig en stund efteråt."),
+        ("Kan man få panikattacker utan anledning?", "Ja. Vid paniksyndrom kommer en del attacker helt oväntat, även i vila. Andra utlöses av en viss plats eller situation."),
+        ("Jag har gått i KBT men har fortfarande attacker. Vad kan jag göra?", "Då är det klokt med en ny bedömning. Läkaren går igenom om diagnosen stämmer, hur behandlingen såg ut, om något annat bidrar och om läkemedel kan vara ett alternativ eller ett tillägg."),
+        ("Kan jag ha besöket via video om jag har svårt att ta mig hemifrån?", "Ja. Nybesök och återbesök finns via video i hela Sverige. Om läkaren bedömer att du behöver undersökas på plats får du veta hur det kan ordnas."),
+    ]
+    body = page_hero(s, p, "Panikångest", "Panikattacker som kommer tillbaka går att behandla",
+                     "Hjärtat rusar, du får inte luft och det känns som att du ska dö. Här kan du läsa om vad som händer, vilken hjälp som finns och när det är bra att träffa en psykiater.",
+                     crumbs=f'<a href="{h("/angest/")}">Ångest</a> / Panikångest') + f"""
+<section><div class="wrap prose">
+<h2>Vad är en panikattack?</h2>
+<p>En panikattack är en plötslig våg av stark rädsla som når sin topp inom några minuter. Kroppen reagerar som vid fara, fast det inte finns något hot. Vanliga symtom är:</p>
+<ul>
+<li>hjärtklappning, tryck över bröstet eller andnöd</li>
+<li>yrsel, svettningar, skakningar eller stickningar</li>
+<li>overklighetskänsla</li>
+<li>rädsla för att dö, svimma eller tappa kontrollen</li>
+</ul>
+<p>Många tror första gången att det är en hjärtinfarkt. Är du osäker, eller är symtomen nya, ska du söka vård akut.</p>
+<h2>När blir det paniksyndrom?</h2>
+<p>Många får någon enstaka panikattack i livet. Vid paniksyndrom kommer attackerna tillbaka, och du börjar oroa dig för nästa eller ändra ditt liv för att undvika den. Så kan livet bli mindre, även de dagar du inte har någon attack.</p>
+<p>Utvecklingen följer ofta ett mönster som kallas <a href="{h('/panikmarschen/')}">panikmarschen</a>. Där kan du se de olika stegen och vad som kan hjälpa i varje steg.</p>
+<h2>Vilken behandling hjälper?</h2>
+<p><b>KBT.</b> Du lär dig förstå kroppens signaler och närma dig det du undviker. Socialstyrelsen rekommenderar KBT i första hand vid paniksyndrom.</p>
+<p><b>Läkemedel.</b> Antidepressiva läkemedel, oftast av typen SSRI, kan minska attackerna. De kan ge biverkningar och ibland mer oro i början. Därför planerar läkaren starten och följer upp hur det går.</p>
+<p>Behandlingarna kan också kombineras. Alla blir inte hjälpta av det första de provar, och då finns det fler steg att ta.</p>
+<h2>När är det bra att träffa en psykiater?</h2>
+<ul>
+<li>Attackerna fortsätter trots terapi eller läkemedel</li>
+<li>Du har också depression, ADHD, trauma eller stora sömnproblem</li>
+<li>Du är osäker på om det verkligen är panikångest</li>
+<li>Du vill diskutera läkemedel med en specialist, eller har haft besvärliga biverkningar</li>
+<li>Du undviker allt mer och kommer inte vidare</li>
+</ul>
+<p>Läs också om <a href="{h('/angest/')}">andra former av ångest</a> och om hur en <a href="{h('/second-opinion/')}">second opinion</a> går till.</p>
+</div></section>
+<section class="band-white"><div class="wrap">
+<div class="section-head"><h2>Så arbetar vi</h2></div>
+{approach_steps()}
+</div></section>
+<section><div class="wrap"><div class="section-head"><h2>Vanliga frågor</h2></div>{faq(faqs)}</div></section>
+<section><div class="wrap">{NOT_FOR_US}</div></section>
+<section class="band-white"><div class="wrap prose">{SOURCES_ANXIETY}</div></section>
+""" + cta_band(s, p)
+    s.write(p, layout(s, p, "Panikångest och panikattacker – hjälp av psykiater | Lillakliniken",
+                      "Panikattacker som kommer tillbaka? Läs om symtom, KBT och läkemedel, och när du bör träffa en psykiater. Online i hela Sverige och i Göteborg.",
+                      body, jsonld=faq_jsonld(faqs)))
+
+
+def panic_march(s):
+    p = "/panikmarschen/"
+    h = lambda t: s.href(p, t)
+    body = page_hero(s, p, "Panikångest", "Panikmarschen: så växer panikångest steg för steg",
+                     "Paniksyndrom börjar ofta med en enda oväntad attack. Det som sedan begränsar livet är sällan bara attackerna, utan allt som växer fram runt dem.",
+                     crumbs=f'<a href="{h("/angest/")}">Ångest</a> / <a href="{h("/panikangest/")}">Panikångest</a> / Panikmarschen', cta=False) + f"""
+<section><div class="wrap">
+<p style="margin-bottom:30px">Av Giuseppe Guerriero, specialistläkare i psykiatri</p>
+<ol class="steps">
+<li><b>Den oväntade attacken</b><span>Hjärtat rusar och andningen känns fel, utan tydlig orsak. Många söker akut och får höra att hjärtat är friskt.</span></li>
+<li><b>Rädslan för nästa</b><span>Mellan attackerna börjar du vänta på en ny. Du känner efter i kroppen och reagerar på varje hjärtslag.</span></li>
+<li><b>Rädslan sprider sig</b><span>Platser och situationer som påminner om en attack börjar själva väcka ångest: bussen, kön, mötet.</span></li>
+<li><b>Undvikandet</b><span>Du slutar göra vissa saker, eller gör dem bara med någon du litar på. Det lindrar för stunden men gör rädslan starkare.</span></li>
+<li><b>Agorafobi</b><span>Det trygga området krymper. För en del blir det svårt att resa, handla eller lämna hemmet ensam.</span></li>
+<li><b>Uppgivenhet</b><span>När livet blir mindre är det lätt att tappa hoppet. En del blir deprimerade eller börjar dämpa ångesten med alkohol.</span></li>
+</ol>
+</div></section>
+<section class="band-white"><div class="wrap prose">
+<h2>Alla går inte igenom alla steg</h2>
+<p>Panikmarschen är en modell, inte ett öde. En del stannar vid något steg, andra upplever stegen i en annan ordning, och agorafobi kan finnas utan panikattacker. I en studie som följde ungdomar efter deras första panikattack var svåra och oväntade attacker kopplade till mer agorafobi och nedstämdhet senare. Modellen hjälper oss att förstå var du är just nu och vad som driver besvären.</p>
+<h2>Varför stegen spelar roll för behandlingen</h2>
+<p>Olika delar av problemet kan behöva olika hjälp:</p>
+<ul>
+<li><b>Attackerna</b> kan bli färre med läkemedel, oftast ett antidepressivt läkemedel av typen SSRI. KBT kan också minska dem.</li>
+<li><b>Rädslan och undvikandet</b> behandlas med KBT, där du steg för steg närmar dig det du har börjat undvika.</li>
+<li><b>Depression eller alkohol</b> behöver tas med i planen från början, eftersom de kan påverka hur resten går.</li>
+</ul>
+<p>I min kliniska erfarenhet blir det ofta lättare att arbeta med exponering när attackerna har dämpats. För andra räcker KBT från början, och Socialstyrelsen rekommenderar KBT i första hand vid paniksyndrom. Vad som passar dig avgör vi efter en bedömning.</p>
+<h2>Vad händer i kroppen?</h2>
+<p>En teori är att den oväntade attacken är ett försvarslarm som går i gång av signaler inifrån kroppen, till exempel från andningen. I en metaanalys som jag var med och skrev andades personer med paniksyndrom i genomsnitt mer luft per minut i vila än personer utan. I en annan översikt såg vi tecken på att hjärnstammen, som styr bland annat andning och hjärtrytm, kan vara inblandad. Underlaget är begränsat och mycket är fortfarande oklart, men symtomen är verkliga och inget du hittar på.</p>
+<h2>När ska du söka hjälp?</h2>
+<p>Du behöver inte vänta tills livet har krympt. Sök hjälp om du oroar dig för nästa attack, börjar undvika saker eller inte har blivit bättre av den behandling du fått. Är attacken ny, eller har du bröstsmärta, svår andnöd eller svimmar, ska du söka vård akut eller ringa 112.</p>
+<p>Läs mer om <a href="{h('/panikangest/')}">panikångest och behandling</a> eller <a href="{h('/lakare/')}">våra läkare</a>.</p>
+<h2>Källor</h2>
+<ul>
+<li><a href="https://old.jpsychopathol.it/wp-content/uploads/2015/07/11Perna1.pdf">Perna G. Panic disorder: from psychopathology to treatment. Journal of Psychopathology 2012</a></li>
+<li><a href="https://doi.org/10.1016/j.janxdis.2003.11.001">Wilson KA, Hayward C. A prospective evaluation of agoraphobia and depression symptoms following panic attacks in a community sample of adolescents. Journal of Anxiety Disorders 2005</a></li>
+<li><a href="https://doi.org/10.1016/j.jad.2012.08.034">Grassi M, Caldirola D, Vanni G, Guerriero G m.fl. Baseline respiratory parameters in panic disorder: a meta-analysis. Journal of Affective Disorders 2013</a></li>
+<li><a href="https://doi.org/10.2174/1871527313666140612112923">Perna G, Guerriero G, Brambilla P, Caldirola D. Panic and the brainstem: clues from neuroimaging studies. CNS &amp; Neurological Disorders – Drug Targets 2014</a></li>
+<li><a href="https://www.socialstyrelsen.se/contentassets/5e4ef79d53d34793b4119029c1253bff/2021-4-7339.pdf">Socialstyrelsen: Nationella riktlinjer för vård vid depression och ångestsyndrom</a></li>
+</ul>
+<p class="muted">Texten är allmän information och ersätter inte en egen läkarbedömning.</p>
+</div></section>
+""" + cta_band(s, p)
+    s.write(p, layout(s, p, "Panikmarschen – så utvecklas panikångest | Lillakliniken",
+                      "Från första panikattacken till undvikande och agorafobi. Psykiatern Giuseppe Guerriero förklarar panikångest steg för steg och vad som kan hjälpa.",
+                      body))
 
 
 def rx(s):
@@ -1096,7 +1253,7 @@ def build(out, preview=False):
         shutil.rmtree(out)
     os.makedirs(out)
     s = Site(out, preview)
-    home(s); how(s); online(s); goteborg(s); private(s); questions(s); boka(s); adhd(s); conditions(s); rx(s); prices(s)
+    home(s); how(s); online(s); goteborg(s); private(s); questions(s); boka(s); adhd(s); conditions(s); anxiety(s); panic(s); panic_march(s); rx(s); prices(s)
     doctors(s); contact(s); research(s); legals(s); dk_home(s); dk_contact(s); not_found(s)
     for item in os.listdir(STATIC):
         src = os.path.join(STATIC, item)
