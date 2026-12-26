@@ -884,7 +884,7 @@ def panic(s):
 <p>Många tror första gången att det är en hjärtinfarkt. Är du osäker, eller är symtomen nya, ska du söka vård akut.</p>
 <h2>När blir det paniksyndrom?</h2>
 <p>Många får någon enstaka panikattack i livet. Vid paniksyndrom kommer attackerna tillbaka, och du börjar oroa dig för nästa eller ändra ditt liv för att undvika den. Så kan livet bli mindre, även de dagar du inte har någon attack.</p>
-<p>Utvecklingen följer ofta ett mönster som kallas <a href="{h('/panikmarschen/')}">panikmarschen</a>. Där kan du se de olika stegen och vad som kan hjälpa i varje steg.</p>
+<p>Utvecklingen följer ofta samma mönster. Läs om <a href="{h('/panikens-vag/')}">panikens väg</a>. Där ser du de olika stegen och vad som kan hjälpa i varje steg.</p>
 <h2>Vilken behandling hjälper?</h2>
 <p><b>KBT.</b> Du lär dig förstå kroppens signaler och närma dig det du undviker. Socialstyrelsen rekommenderar KBT i första hand vid paniksyndrom.</p>
 <p><b>Läkemedel.</b> Antidepressiva läkemedel, oftast av typen SSRI, kan minska attackerna. De kan ge biverkningar och ibland mer oro i början. Därför planerar läkaren starten och följer upp hur det går.</p>
@@ -913,31 +913,29 @@ def panic(s):
 
 
 def panic_march(s):
-    p = "/panikmarschen/"
+    p = "/panikens-vag/"
     h = lambda t: s.href(p, t)
-    body = page_hero(s, p, "Panikångest", "Panikmarschen: så växer panikångest steg för steg",
+    body = page_hero(s, p, "Panikångest", "Panikens väg – från första attacken till ett liv som krymper",
                      "Paniksyndrom börjar ofta med en enda oväntad attack. Det som sedan begränsar livet är sällan bara attackerna, utan allt som växer fram runt dem.",
-                     crumbs=f'<a href="{h("/angest/")}">Ångest</a> / <a href="{h("/panikangest/")}">Panikångest</a> / Panikmarschen', cta=False) + f"""
+                     crumbs=f'<a href="{h("/angest/")}">Ångest</a> / <a href="{h("/panikangest/")}">Panikångest</a> / Panikens väg', cta=False) + f"""
 <section><div class="wrap">
 <p style="margin-bottom:30px">Av Giuseppe Guerriero, specialistläkare i psykiatri</p>
 <ol class="steps">
-<li><b>Den oväntade attacken</b><span>Hjärtat rusar och andningen känns fel, utan tydlig orsak. Många söker akut och får höra att hjärtat är friskt.</span></li>
+<li><b>Den första attacken</b><span>Hjärtat rusar och andningen känns fel, ofta utan tydlig orsak. Många söker akut och får höra att hjärtat är friskt.</span></li>
 <li><b>Rädslan för nästa</b><span>Mellan attackerna börjar du vänta på en ny. Du känner efter i kroppen och reagerar på varje hjärtslag.</span></li>
-<li><b>Rädslan sprider sig</b><span>Platser och situationer som påminner om en attack börjar själva väcka ångest: bussen, kön, mötet.</span></li>
-<li><b>Undvikandet</b><span>Du slutar göra vissa saker, eller gör dem bara med någon du litar på. Det lindrar för stunden men gör rädslan starkare.</span></li>
-<li><b>Agorafobi</b><span>Det trygga området krymper. För en del blir det svårt att resa, handla eller lämna hemmet ensam.</span></li>
-<li><b>Uppgivenhet</b><span>När livet blir mindre är det lätt att tappa hoppet. En del blir deprimerade eller börjar dämpa ångesten med alkohol.</span></li>
+<li><b>Undvikandet</b><span>Bussen, kön eller mötet börjar väcka ångest. Du undviker dem, eller går bara dit med någon du litar på. Det lindrar för stunden men gör rädslan starkare.</span></li>
+<li><b>Livet krymper</b><span>Det trygga området blir mindre, och för en del blir det svårt att lämna hemmet ensam (agorafobi). Många tappar hoppet, och en del blir deprimerade.</span></li>
 </ol>
 </div></section>
 <section class="band-white"><div class="wrap prose">
 <h2>Alla går inte igenom alla steg</h2>
-<p>Panikmarschen är en modell, inte ett öde. En del stannar vid något steg, andra upplever stegen i en annan ordning, och agorafobi kan finnas utan panikattacker. I en studie som följde ungdomar efter deras första panikattack var svåra och oväntade attacker kopplade till mer agorafobi och nedstämdhet senare. Modellen hjälper oss att förstå var du är just nu och vad som driver besvären.</p>
+<p>Panikens väg, som ibland kallas panikmarschen, är en modell och inte ett öde. En del stannar vid något steg, andra upplever stegen i en annan ordning, och agorafobi kan finnas utan panikattacker. I en studie som följde ungdomar efter deras första panikattack var svåra och oväntade attacker kopplade till mer agorafobi och nedstämdhet senare. Modellen hjälper oss att förstå var du är just nu och vad som driver besvären.</p>
 <h2>Varför stegen spelar roll för behandlingen</h2>
 <p>Olika delar av problemet kan behöva olika hjälp:</p>
 <ul>
 <li><b>Attackerna</b> kan bli färre med läkemedel, oftast ett antidepressivt läkemedel av typen SSRI. KBT kan också minska dem.</li>
 <li><b>Rädslan och undvikandet</b> behandlas med KBT, där du steg för steg närmar dig det du har börjat undvika.</li>
-<li><b>Depression eller alkohol</b> behöver tas med i planen från början, eftersom de kan påverka hur resten går.</li>
+<li><b>Depression</b>, eller alkohol som används för att dämpa ångesten, behöver tas med i planen från början, eftersom de kan påverka hur resten går.</li>
 </ul>
 <p>I min kliniska erfarenhet blir det ofta lättare att arbeta med exponering när attackerna har dämpats. För andra räcker KBT från början, och Socialstyrelsen rekommenderar KBT i första hand vid paniksyndrom. Vad som passar dig avgör vi efter en bedömning.</p>
 <h2>Vad händer i kroppen?</h2>
@@ -956,7 +954,7 @@ def panic_march(s):
 <p class="muted">Texten är allmän information och ersätter inte en egen läkarbedömning.</p>
 </div></section>
 """ + cta_band(s, p)
-    s.write(p, layout(s, p, "Panikmarschen – så utvecklas panikångest | Lillakliniken",
+    s.write(p, layout(s, p, "Panikens väg – så utvecklas panikångest | Lillakliniken",
                       "Från första panikattacken till undvikande och agorafobi. Psykiatern Giuseppe Guerriero förklarar panikångest steg för steg och vad som kan hjälpa.",
                       body))
 
