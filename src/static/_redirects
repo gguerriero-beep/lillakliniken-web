@@ -3,7 +3,6 @@
 /psykiater-göteborg /psykiater-goteborg/ 301
 /adhd-%26-autismutredning /adhd/ 301
 /adhd-&-autismutredning /adhd/ 301
-/adhd-behandling /adhd/ 301
 /adhd-gruppbehandling /adhd/ 301
 /%C3%A5ngest-%26-panik%C3%A5ngest /angest/ 301
 /ångest-&-panikångest /angest/ 301
@@ -61,6 +60,6 @@
 /adhd/add-/autismutredning /adhd/ 301
 /adhd-%26-autism-1 /adhd/ 301
 /adhd-&-autism-1 /adhd/ 301
-/befintlig-adhd-diagnos /adhd/ 301
-/adhd-behandlingspaket-1 /adhd/ 301
-/i-adhd-behandlingspaket-1 /adhd/ 301
+/befintlig-adhd-diagnos /adhd-behandling/ 301
+/adhd-behandlingspaket-1 /adhd-behandling/ 301
+/i-adhd-behandlingspaket-1 /adhd-behandling/ 301

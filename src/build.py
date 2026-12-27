@@ -310,7 +310,7 @@ def booking_faq(h):
         ("Gäller högkostnadsskyddet eller frikort?", "Nej. Vi är en privat mottagning utan avtal med regionen, och besöken betalas av dig själv."),
         ("Hur går ett videobesök till?", "Du behöver BankID, en dator, surfplatta eller mobil med kamera och en lugn plats där du kan prata ostört. Videobesök fungerar för de flesta bedömningar och uppföljningar, var du än bor i Sverige."),
         ("Kan jag avboka eller boka om?", "Ja. Villkoren för avbokning och ombokning visas när du bokar."),
-        ("Jag har redan en ADHD-diagnos och medicin. Kan ni ta över?", f'Ja, det börjar med en journalgranskning (30 min, 1 500 kr). Skriv till oss via <a href="{CONTACT_FORM}">kontaktformuläret</a>, så skickar vi en betalningslänk. Läkaren går igenom journal och utredning och ger besked om vi kan ta över och vilket nybesök som passar. Övertag kan inte garanteras före medicinsk bedömning.'),
+        ("Jag har redan en ADHD-diagnos och medicin. Kan ni ta över?", f'Ja, det börjar med en journalgranskning (30 min, 1 500 kr). Skriv till oss via <a href="{CONTACT_FORM}">kontaktformuläret</a>, så skickar vi en betalningslänk. Läkaren går igenom journal och utredning och ger besked om vi kan ta över och vilket nybesök som passar. Övertag kan inte garanteras före medicinsk bedömning. Läs mer om <a href="{h("/adhd-behandling/")}">behandling när du redan har en diagnos</a>.'),
         ("Kan jag få ett visst läkemedel utskrivet?", "Läkemedel kan aldrig utlovas före en medicinsk bedömning. Läkaren förskriver när det är medicinskt motiverat efter en individuell bedömning."),
         ("Jag är redan patient. Hur bokar jag återbesök eller förnyar recept?", f'<a href="{LOGIN}">Logga in med BankID</a> för att boka återbesök. Receptförnyelse beställer du <a href="{h("/recept-intyg-remiss/")}">här</a> och den hanteras inom 48 timmar på vardagar.'),
         ("Kan jag ringa er?", f'Vi har ingen telefonmottagning. Det går snabbast att boka direkt. Har du en fråga som inte besvaras här, skriv via <a href="{CONTACT_FORM}">kontaktformuläret</a> – vi svarar inom två arbetsdagar.'),
@@ -759,7 +759,7 @@ def boka(s):
 <div class="actions"><a class="btn btn-primary" href="{BOOK_ONSITE_90}">Boka 90 min på mottagningen</a></div></div>
 </div>
 <div class="card" style="margin-top:24px"><span class="eyebrow">Pågående behandling</span><h3>Vill du att vi tar över din behandling?</h3>
-<p class="grow">Har du redan en diagnos och pågående läkemedelsbehandling, till exempel för ADHD, börjar du med en journalgranskning. Läkaren går igenom din journal och tidigare utredning och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Skriv till oss via kontaktformuläret, så återkommer vi med pris och nästa steg. Du betalar via en länk innan granskningen och laddar upp journalkopia och utredning i Kaddio. Övertag kan inte garanteras innan medicinsk bedömning.</p>
+<p class="grow">Har du redan en diagnos och pågående läkemedelsbehandling, till exempel för ADHD, börjar du med en journalgranskning. Läkaren går igenom din journal och tidigare utredning och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Skriv till oss via kontaktformuläret, så återkommer vi med pris och nästa steg. Du betalar via en länk innan granskningen och laddar upp journalkopia och utredning i Kaddio. Övertag kan inte garanteras innan medicinsk bedömning. Gäller det ADHD? <a href="{h('/adhd-behandling/')}">Läs hur det går till</a>.</p>
 <div class="price-row"><span>Journalgranskning, 30 minuter</span><strong>1 500 kr</strong></div>
 <div class="actions"><a class="btn btn-ghost" href="{CONTACT_FORM}">Skriv till oss</a></div></div>
 <p class="muted" style="margin-top:24px">Du bokar och loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Boka 60 minuter online – läkaren hjälper dig vidare. Frågor om pris, remiss eller avbokning? Se <a href="{h('/vanliga-fragor/')}">vanliga frågor</a>.</p>
@@ -783,7 +783,8 @@ def adhd(s):
 <li><b>Återkoppling</b><span>Du får ett skriftligt utlåtande med eventuell diagnos, styrkor, svårigheter och rekommendationer.</span></li>
 <li><b>Behandling och uppföljning</b><span>Vid behov fortsätter du med medicinsk behandling och uppföljning hos din läkare.</span></li>
 </ol>
-<div class="actions" style="margin-top:30px"><a class="btn btn-primary btn-lg" href="{h('/boka/')}">Boka nybesök – ADHD (90 min)</a></div>
+<div class="actions" style="margin-top:30px"><a class="btn btn-primary btn-lg" href="{h('/boka/')}">Boka nybesök – ADHD (90 min)</a>
+<a class="btn btn-ghost btn-lg" href="{h('/adhd-behandling/')}">Jag har redan en diagnos</a></div>
 </div></section>
 <section class="band-white"><div class="wrap prose">
 <h2>Vad ingår i utredningen?</h2>
@@ -804,13 +805,86 @@ def adhd(s):
 <div class="section-head"><h2>Vanliga frågor</h2></div>
 {faq([
     ("Kan jag boka en utredning direkt?", "Nej. Utredningen bokas först efter en läkarbedömning, så att du inte genomgår en utredning som inte behövs."),
-    ("Jag har redan en ADHD-diagnos. Kan jag få behandling hos er?", f'Ja. Har du en pågående läkemedelsbehandling börjar du med en journalgranskning (30 min, 1 500 kr). Skriv till oss via <a href="{CONTACT_FORM}">kontaktformuläret</a>, så återkommer vi med nästa steg. Läkaren går igenom din utredning och journal och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Har du diagnos men ingen pågående behandling bokar du ett nybesök och laddar upp ditt utredningsutlåtande i Kaddio.'),
+    ("Jag har redan en ADHD-diagnos. Kan jag få behandling hos er?", f'Ja, om läkaren bedömer att det är rätt för dig. Läs hur det går till och vad det kostar på sidan om <a href="{h("/adhd-behandling/")}">behandling för dig som redan har en diagnos</a>.'),
     ("Kan ni skriva ut mitt tidigare läkemedel direkt?", "Vi förnyar inte recept på centralstimulerande läkemedel utan en egen bedömning. Det är en fråga om patientsäkerhet."),
 ])}
 </div></section>
 {cta_band(s, p)}"""
     s.write(p, layout(s, p, "ADHD-utredning för vuxna – Göteborg och online | Lillakliniken",
                       "ADHD-bedömning, utredning och behandling för vuxna hos specialistläkare i psykiatri. Utredning med psykolog och läkare: 26 900 kr.", body))
+
+
+def table(caption, rows):
+    r = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="num">{c}</td></tr>' for a, b, c in rows)
+    return (f'<div class="table-box"><table><caption>{caption}</caption><thead><tr><th scope="col">Tjänst</th>'
+            f'<th scope="col">Tid</th><th scope="col" class="num">Pris</th></tr></thead><tbody>{r}</tbody></table></div>')
+
+
+def adhd_treatment(s):
+    p = "/adhd-behandling/"
+    h = lambda t: s.href(p, t)
+    qa = [
+        ("Får jag recept vid första besöket?", "Det kan vi inte lova. Läkaren gör först en egen bedömning. Centralstimulerande läkemedel skrivs ut tidigast när en kroppslig undersökning är gjord och finns i journalen. Ibland passar en annan behandling bättre, eller så behöver något annat behandlas först."),
+        ("Måste jag komma till Göteborg?", "Oftast inte. Samtalen kan ske via video. Den kroppsliga undersökningen görs däremot på plats: på vår mottagning i Göteborg eller på en extern mottagning som vi samarbetar med."),
+        ("Jag har nyligen gjort en kroppslig undersökning. Räcker den?", "Kanske. Ladda upp dokumentationen i Kaddio före besöket, så avgör läkaren om den räcker eller om undersökningen behöver göras om."),
+        ("Räcker min utredning?", "Läkaren läser utredningen och bedömer om underlaget räcker för diagnos och behandling. Ibland behöver den kompletteras. Du får veta vad som saknas och varför."),
+        ("Kan ni förnya mitt nuvarande recept direkt?", "Nej, inte utan en egen bedömning. Behåll kontakten med din nuvarande läkare tills vi har gett besked om vi kan ta över."),
+        ("Kan jag fortsätta hos min psykolog?", "Ja. Om du vill kan läkaren ha kontakt med din psykolog, med ditt samtycke."),
+        ("Gäller högkostnadsskyddet?", "Nej, inte för besöken. Vi är en privat mottagning utan avtal med regionen, och besöken betalas av dig själv."),
+    ]
+    body = page_hero(s, p, "Behandling vid ADHD", "Har du redan en ADHD-diagnos?",
+                     "Träffa en psykiater som ser helheten och följer upp din behandling. Via video i hela Sverige eller på mottagningen i Göteborg, med samma läkare vid återbesöken.",
+                     crumbs=f'<a href="{h("/adhd/")}">ADHD</a> / Behandling', cta=False) + f"""
+<section><div class="wrap">
+<div class="section-head"><h2>Vilken väg passar dig?</h2></div>
+<div class="grid">
+<div class="card"><span class="eyebrow">Ingen pågående behandling</span><h3>Du har en diagnos men ingen läkare</h3>
+<p class="grow">Boka ett nybesök på 90 minuter och ladda upp ditt utredningsutlåtande i Kaddio före besöket. Du behöver ingen remiss.</p>
+<div class="price-row"><span>Nybesök, 90 minuter</span><strong>3 500 kr</strong></div>
+<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_90}">Boka via video</a>
+<a class="btn btn-ghost" href="{BOOK_ONSITE_90}">Boka i Göteborg</a></div></div>
+<div class="card"><span class="eyebrow">Pågående behandling</span><h3>Du har redan läkemedel från en annan mottagning</h3>
+<p class="grow">Börja med en journalgranskning. Läkaren läser din journal och utredning och ger besked om vi kan ta över och vilket nybesök som passar. Nybesöket betalas separat.</p>
+<div class="price-row"><span>Journalgranskning, 30 minuter</span><strong>1 500 kr</strong></div>
+<div class="actions"><a class="btn btn-ghost" href="{CONTACT_FORM}">Skriv till oss</a></div></div>
+</div>
+</div></section>
+<section class="band-white"><div class="wrap prose">
+<h2>ADHD är ofta inte hela bilden</h2>
+<p>Många med ADHD har också ångest, nedstämdhet eller sömnproblem. Därför börjar vi inte med ett recept, utan med att förstå hur dina besvär hänger ihop. Sedan behandlar vi dem i den ordning som passar dig.</p>
+<h2>Så går det till</h2>
+<ol>
+<li><b>Nybesök.</b> Läkaren går igenom utredningen, din hälsa, tidigare behandling och andra besvär. Ni bestämmer vad som behöver behandlas först.</li>
+<li><b>Kroppslig undersökning.</b> Den behövs innan centralstimulerande läkemedel kan sättas in: hjärta och lungor, blodtryck, puls, längd och vikt. På mottagningen ingår den i nybesöket. Efter ett videobesök bokas den separat.</li>
+<li><b>Behandling.</b> Om läkemedel är rätt för dig provar ni ut dosen steg för steg. Blodtryck och puls följs vid varje dosändring. Du kan ofta mäta hemma eller på apotek.</li>
+<li><b>Uppföljning.</b> När behandlingen fungerar ses ni minst var sjätte månad. Läkaren följer effekt, biverkningar, blodtryck och puls, och hur du mår i övrigt.</li>
+</ol>
+<h2>Vad kostar det?</h2>
+<p>Du betalar för varje besök. Vi har inga paket och ingen bindningstid. Hur många besök du behöver beror på din situation.</p>
+</div>
+<div class="wrap" style="margin-top:24px">
+{table("Priser vid behandling av ADHD", [
+    ("Nybesök, via video eller på mottagningen", "90 min", "3 500 kr"),
+    ("Kroppslig undersökning vid nybesök på mottagningen", "–", "Ingår"),
+    ("Kroppslig undersökning efter videobesök, i Göteborg eller på extern mottagning", "–", "1 500 kr"),
+    ("Återbesök", "30 min", "1 500 kr"),
+    ("Receptförnyelse mellan besöken", "–", "450 kr"),
+])}
+<p class="muted" style="margin-top:16px">Läkemedel och eventuella prover betalas separat. Se alla <a href="{h('/priser/')}">priser</a>.</p>
+</div></section>
+<section><div class="wrap">
+<div class="section-head"><h2>Läkarna du kan träffa</h2></div>
+{doctors_grid(s, p)}
+</div></section>
+<section class="band-white"><div class="wrap">
+<div class="section-head"><h2>Vanliga frågor</h2></div>
+{faq(qa)}
+</div></section>
+<section><div class="wrap">{NOT_FOR_US}</div></section>
+{cta_band(s, p)}"""
+    s.write(p, layout(s, p, "ADHD-behandling för vuxna med diagnos – online | Lillakliniken",
+                      "Har du redan en ADHD-diagnos? Träffa en psykiater som bedömer helheten och följer upp behandlingen. Via video i hela Sverige eller i Göteborg. Nybesök 3 500 kr.",
+                      body, jsonld=faq_jsonld(qa)))
 
 
 def condition(s, p, eyebrow, title, lead, sections, meta_title, meta_desc, faqs=None):
@@ -1080,10 +1154,6 @@ def prices(s):
     p = "/priser/"
     h = lambda t: s.href(p, t)
 
-    def table(caption, rows):
-        r = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="num">{c}</td></tr>' for a, b, c in rows)
-        return (f'<div class="table-box"><table><caption>{caption}</caption><thead><tr><th scope="col">Tjänst</th>'
-                f'<th scope="col">Tid</th><th scope="col" class="num">Pris</th></tr></thead><tbody>{r}</tbody></table></div>')
     body = page_hero(s, p, "Priser", "Priser",
                      "Vi är en privat mottagning utan avtal med regionen. Högkostnadsskyddet gäller inte. Alla priser i svenska kronor.",
                      crumbs="Priser", cta=False) + f"""
@@ -1330,7 +1400,7 @@ def build(out, preview=False):
         shutil.rmtree(out)
     os.makedirs(out)
     s = Site(out, preview)
-    home(s); how(s); online(s); goteborg(s); private(s); questions(s); boka(s); adhd(s); conditions(s); anxiety(s); panic(s); panic_march(s); rx(s); prices(s)
+    home(s); how(s); online(s); goteborg(s); private(s); questions(s); boka(s); adhd(s); adhd_treatment(s); conditions(s); anxiety(s); panic(s); panic_march(s); rx(s); prices(s)
     doctors(s); contact(s); research(s); legals(s); dk_home(s); dk_contact(s); not_found(s)
     for item in os.listdir(STATIC):
         src = os.path.join(STATIC, item)
