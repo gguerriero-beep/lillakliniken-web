@@ -796,7 +796,7 @@ def adhd(s):
 <li>Skriftligt utlåtande med rekommendationer</li>
 </ul>
 <h2>Pris</h2>
-<p>Läkarbedömning (nybesök 90 min): 3 500 kr. Fullständig ADHD-utredning med psykolog och specialistläkare: 26 900 kr. Kroppslig undersökning på vår mottagning i Göteborg ingår i utredningen. Väljer du en extern mottagning betalar du den själv. Se alla <a href="{h('/priser/')}">priser</a>.</p>
+<p>Läkarbedömning (nybesök 90 min): 3 500 kr. Fullständig ADHD-utredning med psykolog och specialistläkare: 26 900 kr. Kroppslig undersökning på vår mottagning i Göteborg ingår i utredningen. På en extern mottagning kostar undersökningen 1 500 kr. Se alla <a href="{h('/priser/')}">priser</a>.</p>
 <h2>Om läkemedel</h2>
 <p>Läkemedelsbehandling kan aldrig utlovas före en medicinsk bedömning. Centralstimulerande läkemedel förskrivs bara när diagnos och indikation är fastställda, och kräver regelbunden uppföljning.</p>
 </div></section>
@@ -1092,7 +1092,7 @@ def prices(s):
 {table("Utredning", [("ADHD-utredning (psykolog och specialistläkare, inkl. läkarbesök 90 min)", "Flera besök", "26 900 kr")])}
 {table("Recept, intyg och administration", [("Receptförnyelse", "–", "450 kr"), ("Kontakt med andra vårdgivare", "20 min", "750 kr"), ("Remissutfärdande", "15 min", "750 kr"), ("Specialistunderlag för vård", "20 min", "1 000 kr"), ("Läkarintyg till försäkringsbolag / arbetsgivare (inkl. moms)", "20 min", "1 250 kr"), ("Reseintyg för läkemedel (inkl. moms)", "20 min", "1 250 kr"), ("Läkarintyg för förskola (inkl. moms)", "20 min", "1 250 kr"), ("Sjukintyg FK7804", "30 min", "1 500 kr"), ("Medicinsk sammanfattning på begäran", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag inför intyg, utlåtande eller bedömning", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag", "60 min", "2 500 kr"), ("Journalgenomgång av externa underlag", "90 min", "3 500 kr"), ("Läkarutlåtande för aktivitets- eller sjukersättning", "60 min", "2 500 kr"), ("Färdtjänstintyg (inkl. moms)", "20 min", "1 875 kr"), ("Läkarintyg Transportstyrelsen (inkl. moms)", "30 min", "1 875 kr"), ("Rättsligt intyg / medicinskt underlag (inkl. moms)", "30 min", "1 875 kr")])}
 {table("Provtagning och laboratorieprover", [("Provtagning och analyser av standardprover (SYNLAB)", "–", "500 kr"), ("Remiss utan läkarbesök (tillkommer)", "15 min", "750 kr"), ("Specialprover hos annat laboratorium, t.ex. Sahlgrenska (betalas i förskott)", "–", "Labbets pris + 150 kr")])}
-{table("Kroppslig undersökning", [("Läkarundersökning på mottagningen i Göteborg, separat besök", "30 min", "1 500 kr"), ("Läkarundersökning på mottagningen inom en ADHD-utredning", "–", "Ingår"), ("Läkarundersökning på extern mottagning: mottagningens pris och 150 kr i avgift (betalas i förskott)", "–", "Pris + 150 kr")])}
+{table("Kroppslig undersökning", [("Läkarundersökning på mottagningen i Göteborg, separat besök", "30 min", "1 500 kr"), ("Läkarundersökning på mottagningen inom en ADHD-utredning", "–", "Ingår"), ("Läkarundersökning på extern mottagning, även inom en ADHD-utredning (remiss ingår, betalas i förskott)", "–", "1 500 kr")])}
 </div></section>
 <section><div class="wrap prose">
 <h2>Så fungerar provtagning</h2>
@@ -1107,8 +1107,8 @@ def prices(s):
 <ul>
 <li>Vid en ADHD-utredning och före behandling med centralstimulerande läkemedel behövs en kroppslig undersökning hos läkare: hjärta och lungor, blodtryck, puls, längd och vikt.</li>
 <li>Undersökningen på vår mottagning i Göteborg ingår i ADHD-utredningen. Den ingår också i ett nybesök på 90 minuter på mottagningen. I övriga fall kostar den 1 500 kr som separat besök.</li>
-<li>Bor du långt från Göteborg kan undersökningen göras på en extern mottagning. Då betalar du mottagningens pris plus en administrativ avgift på 150 kr i förskott, även vid en ADHD-utredning. Du får veta priset innan du bestämmer dig.</li>
-<li>Om remissen till en extern mottagning skrivs utan läkarbesök tillkommer 750 kr för remissutfärdande.</li>
+<li>Bor du långt från Göteborg kan undersökningen göras på en extern mottagning som vi samarbetar med. Den kostar 1 500 kr, även vid en ADHD-utredning, och betalas i förskott. Remiss och administration ingår i priset.</li>
+<li>Du kan också gå till en läkare som du väljer själv och skicka resultatet till oss. Då betalar du den läkaren direkt.</li>
 </ul>
 </div></section>
 <section class="band-white"><div class="wrap prose">
