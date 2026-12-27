@@ -287,7 +287,8 @@ CLINIC_JSONLD = ('<script type="application/ld+json">' + json.dumps({
     "isAcceptingNewPatients": True, "priceRange": "1 500–3 500 kr",
     "address": {"@type": "PostalAddress", "streetAddress": "Vändgatan 9", "postalCode": "416 44",
                 "addressLocality": "Göteborg", "addressCountry": "SE"},
-    "areaServed": ["SE", "DK"]}, ensure_ascii=False) + "</script>")
+    "areaServed": ["SE", "DK"],
+    "sameAs": [u for _, u, _ in SOCIAL]}, ensure_ascii=False) + "</script>")
 
 
 # Svar på de vanligaste frågorna om pris och bokning. Används på /vanliga-fragor/
@@ -466,9 +467,11 @@ def hero_doctors(s, path):
             'Specialister i psykiatri. Giuseppe forskar även vid Sahlgrenska akademin, Göteborgs universitet.</span></a>')
 
 
-def doctors_grid(s, path, short=False):
+def doctors_grid(s, path, short=False, only=None):
     out = []
     for img, name, role, bio, langs, slug, where in DOCTORS:
+        if only and only not in where:
+            continue
         b = "" if short else f"<p>{bio}</p>"
         src = s.asset(path, "img/" + img)
         book = "" if short else (f'<span class="langs">Nybesök: {where}</span>'
@@ -476,6 +479,16 @@ def doctors_grid(s, path, short=False):
         out.append(f'<div class="doctor"><img class="photo" src="{src}" alt="{name}" width="120" height="120" loading="lazy"><h3>{name}</h3>'
                    f'<span class="role">{role}</span>{b}<span class="langs">Språk: {langs}</span>{book}</div>')
     return '<div class="doctors">' + "".join(out) + "</div>"
+
+
+def doctors_jsonld():
+    """Läkarna som strukturerad data, från samma uppgifter som visas på /lakare/."""
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Person", "name": name, "jobTitle": role.split(" · ")[0], "image": f"{SITE_URL}/img/{img}",
+         "url": SITE_URL + "/lakare/", "knowsLanguage": langs.split(", "),
+         "worksFor": {"@type": "MedicalClinic", "name": "Lillakliniken Psykiatri Cura", "url": SITE_URL + "/"}}
+        for img, name, role, bio, langs, slug, where in DOCTORS]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
 def how(s):
@@ -517,6 +530,8 @@ def online(s):
     p = "/psykiater-online/"
     h = lambda t: s.href(p, t)
     qa = [
+        ("Vad kostar en psykiater online?", f'Ett nybesök via video kostar 2 500 kr (60 min) eller 3 500 kr (90 min). Återbesök från 1 500 kr. Se alla <a href="{h("/priser/")}">priser</a>.'),
+        ("Hur snabbt kan jag få en tid?", f'Lediga tider syns direkt när du väljer besök på <a href="{h("/boka/")}">bokningssidan</a>.'),
         ("Träffar jag samma psykiater varje gång?", "Ja, det är så vi arbetar. Läkaren du träffar vid nybesöket är också den som följer upp din behandling."),
         ("Kan ni hjälpa mig om jag har flera diagnoser?", "Ofta, ja. Det är vanligt att ha flera besvär samtidigt. Läkaren bedömer hur de hänger ihop och vad som bör behandlas först. Om en annan vårdform passar bättre säger vi det."),
         ("Tar ni emot patienter med bipolär sjukdom?", "Ja, när sjukdomen är i en stabil fas. Läkaren gör en egen bedömning vid nybesöket och följer sedan upp behandlingen, vid behov med provtagning. Vid pågående mani eller svår depression med självmordstankar behöver du akut hjälp: ring 112 eller sök akut psykiatrisk mottagning."),
@@ -535,7 +550,32 @@ def online(s):
 <p class="muted">Sömnproblem, ångest och nedstämdhet behöver inte vara tre skilda problem. Ibland finns också ADHD, en kroppslig sjukdom eller ett läkemedel som påverkar. Därför börjar vi med helheten, inte med ett enskilt symtom.</p></div>
 {approach_steps()}
 </div></section>
-<section class="band-white"><div class="wrap prose">
+<section style="padding-top:0"><div class="wrap">
+<div class="section-head"><h2>Boka en psykiatriker online</h2>
+<p class="muted">Du behöver ingen remiss. Välj hur lång tid du vill ha och se lediga tider direkt.</p></div>
+<div class="grid">
+<div class="card"><h3>Nybesök 60 minuter</h3>
+<p class="grow">Passar när du söker för ett avgränsat besvär, eller är osäker på vad du ska välja.</p>
+<div class="price-row"><span>Via video</span><strong>2 500 kr</strong></div>
+<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_60}">Boka 60 min</a></div></div>
+<div class="card"><h3>Nybesök 90 minuter</h3>
+<p class="grow">Passar när du har flera diagnoser, en lång behandlingshistorik eller frågor om ADHD.</p>
+<div class="price-row"><span>Via video</span><strong>3 500 kr</strong></div>
+<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_90}">Boka 90 min</a></div></div>
+</div>
+</div></section>
+<section class="band-white"><div class="wrap">
+<div class="section-head"><h2>Psykiatrikerna du kan träffa via video</h2></div>
+{doctors_grid(s, p, only="Online")}
+</div></section>
+<section><div class="wrap prose">
+<h2>Så går ett videobesök till</h2>
+<ol>
+<li>Välj en ledig tid, logga in med BankID och betala.</li>
+<li>Fyll i hälsodeklarationen. Har du journaler eller tidigare utredningar kan du ladda upp dem i Kaddio.</li>
+<li>Träffa läkaren via video. Ni går igenom dina besvär, din bakgrund och tidigare behandling.</li>
+<li>Du får ett förslag på fortsatt plan: behandling, utredning, uppföljning eller hänvisning om en annan vårdform passar bättre.</li>
+</ol>
 <h2>När passar det att träffa en psykiater online?</h2>
 <p>Ett videobesök fungerar för de flesta bedömningar och uppföljningar. Du kan till exempel söka för <a href="{h('/angest/')}">ångest</a>, <a href="{h('/depression/')}">depression</a> eller <a href="{h('/adhd/')}">ADHD</a>, och särskilt när du</p>
 <ul>
@@ -559,11 +599,11 @@ def online(s):
 <li>En lugn plats där du kan prata ostört</li>
 </ul>
 </div></section>
-<section><div class="wrap">
+<section class="band-white"><div class="wrap">
 <div class="section-head"><h2>Vanliga frågor</h2></div>
 {faq(qa)}
 </div></section>
-<section style="padding-top:0"><div class="wrap">{NOT_FOR_US}</div></section>
+<section><div class="wrap">{NOT_FOR_US}</div></section>
 {cta_band(s, p)}"""
     s.write(p, layout(s, p, "Psykiater online – psykiatriker via video | Lillakliniken",
                       "Psykiater online i hela Sverige. Samma specialistläkare via video från bedömning till uppföljning, även vid flera besvär samtidigt. Nybesök från 2 500 kr.",
@@ -1090,7 +1130,7 @@ def doctors(s):
 </div></section>
 {cta_band(s, p)}"""
     s.write(p, layout(s, p, "Våra läkare | Lillakliniken Psykiatri Cura",
-                      "Möt Lillaklinikens specialistläkare i psykiatri: Giuseppe Guerriero, Nikolai Magerkurth och Cecilia Mircica.", body))
+                      "Möt Lillaklinikens specialistläkare i psykiatri: Giuseppe Guerriero, Nikolai Magerkurth och Cecilia Mircica.", body, jsonld=doctors_jsonld()))
 
 
 def contact(s):
