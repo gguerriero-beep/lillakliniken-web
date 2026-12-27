@@ -205,6 +205,13 @@ thead th { font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase;
 tbody tr { border-top: 1px solid var(--line); }
 td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
 caption { text-align: left; padding: 18px 20px 4px; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+@media (max-width: 560px) {
+  table { min-width: 0; }
+  th, td { padding: 12px 8px; }
+  th:first-child, td:first-child { padding-left: 16px; overflow-wrap: anywhere; hyphens: auto; }
+  th:last-child, td:last-child { padding-right: 16px; }
+  caption { padding-left: 16px; }
+}
 
 .doctors { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .doctor { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
