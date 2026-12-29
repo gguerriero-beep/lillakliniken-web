@@ -797,7 +797,7 @@ def adhd(s):
 <li>Skriftligt utlåtande med rekommendationer</li>
 </ul>
 <h2>Pris</h2>
-<p>Läkarbedömning (nybesök 90 min): 3 500 kr. Fullständig ADHD-utredning med psykolog och specialistläkare: 26 900 kr. Kroppslig undersökning på vår mottagning i Göteborg ingår i utredningen. På en extern mottagning kostar undersökningen 1 500 kr. Se alla <a href="{h('/priser/')}">priser</a>.</p>
+<p>Läkarbedömning (nybesök 90 min): 3 500 kr. Fullständig ADHD-utredning med psykolog och specialistläkare: 26 900 kr. Behandlingen efter utredningen ingår inte, se <a href="{h('/adhd-behandling/')}">så går behandlingen till och vad den kostar</a>. Kroppslig undersökning på vår mottagning i Göteborg ingår i utredningen. På en extern mottagning kostar undersökningen 1 500 kr. Se alla <a href="{h('/priser/')}">priser</a>.</p>
 <h2>Om läkemedel</h2>
 <p>Läkemedelsbehandling kan aldrig utlovas före en medicinsk bedömning. Centralstimulerande läkemedel förskrivs bara när diagnos och indikation är fastställda, och kräver regelbunden uppföljning.</p>
 </div></section>
@@ -849,6 +849,15 @@ def adhd_treatment(s):
 <div class="actions"><a class="btn btn-ghost" href="{CONTACT_FORM}">Skriv till oss</a></div></div>
 </div>
 </div></section>
+<section><div class="wrap prose">
+<h2>Har du gjort din ADHD-utredning hos oss?</h2>
+<p>Då känner läkaren dig redan och du behöver inget nybesök. Behandlingen ingår inte i utredningens pris. Du betalar för varje besök, och recept som skrivs vid besöket ingår.</p>
+<ol>
+<li><b>Start: 60 minuter, 2 500 kr.</b> Ni går igenom vilka läkemedel som kan passa dig och gör en plan för behandlingen.</li>
+<li><b>Upptrappning: 30 minuter, 1 500 kr per besök.</b> Dosen höjs stegvis, med ett kort återbesök vid varje dosändring. Ibland behöver ni byta läkemedel. Därför varierar antalet besök.</li>
+<li><b>Stabil behandling: 30 minuter, 1 500 kr var sjätte månad.</b> Recept skrivs normalt för tre månader i taget. Receptförnyelse mellan besöken kostar 450 kr.</li>
+</ol>
+</div></section>
 <section class="band-white"><div class="wrap prose">
 <h2>ADHD är ofta inte hela bilden</h2>
 <p>Många med ADHD har också ångest, nedstämdhet eller sömnproblem. Därför börjar vi inte med ett recept, utan med att förstå hur dina besvär hänger ihop. Sedan behandlar vi dem i den ordning som passar dig.</p>
@@ -856,7 +865,7 @@ def adhd_treatment(s):
 <ol>
 <li><b>Nybesök.</b> Läkaren går igenom utredningen, din hälsa, tidigare behandling och andra besvär. Ni bestämmer vad som behöver behandlas först.</li>
 <li><b>Kroppslig undersökning.</b> Den behövs innan centralstimulerande läkemedel kan sättas in: hjärta och lungor, blodtryck, puls, längd och vikt. På mottagningen ingår den i nybesöket. Efter ett videobesök bokas den separat.</li>
-<li><b>Behandling.</b> Om läkemedel är rätt för dig provar ni ut dosen steg för steg. Blodtryck och puls följs vid varje dosändring. Du kan ofta mäta hemma eller på apotek.</li>
+<li><b>Behandling.</b> Om läkemedel är rätt för dig provar ni ut dosen steg för steg, med ett återbesök på 30 minuter vid varje dosändring. Blodtryck och puls följs vid varje dosändring. Du kan ofta mäta hemma eller på apotek.</li>
 <li><b>Uppföljning.</b> När behandlingen fungerar ses ni minst var sjätte månad. Läkaren följer effekt, biverkningar, blodtryck och puls, och hur du mår i övrigt.</li>
 </ol>
 <h2>Vad kostar det?</h2>
@@ -867,7 +876,8 @@ def adhd_treatment(s):
     ("Nybesök, via video eller på mottagningen", "90 min", "3 500 kr"),
     ("Kroppslig undersökning vid nybesök på mottagningen", "–", "Ingår"),
     ("Kroppslig undersökning efter videobesök, i Göteborg eller på extern mottagning", "–", "1 500 kr"),
-    ("Återbesök", "30 min", "1 500 kr"),
+    ("Start av behandling efter ADHD-utredning hos oss", "60 min", "2 500 kr"),
+    ("Återbesök vid upptrappning och uppföljning, recept ingår", "30 min", "1 500 kr"),
     ("Receptförnyelse mellan besöken", "–", "450 kr"),
 ])}
 <p class="muted" style="margin-top:16px">Läkemedel och eventuella prover betalas separat. Se alla <a href="{h('/priser/')}">priser</a>.</p>
@@ -1159,7 +1169,7 @@ def prices(s):
                      crumbs="Priser", cta=False) + f"""
 <section><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
 <div class="note"><strong>Vad ingår i tiden?</strong><p>När du bokar ett läkarbesök är tiden läkarens hela arbetstid för besöket. Den räcker både till mötet med dig och till efterarbetet: journal, recept och planering av uppföljningen. I tabellen ser du ungefär hur länge du träffar läkaren.</p></div>
-{table("Läkarbesök", [('Nybesök hos specialistläkare i psykiatri<span class="cell-note">Cirka 50 min med läkaren, resten är efterarbete</span>', "60 min", "2 500 kr"), ('Nybesök vid mer komplex frågeställning<span class="cell-note">Cirka 75 min med läkaren, resten är efterarbete</span>', "90 min", "3 500 kr"), ("Journalgranskning inför övertag av pågående behandling (före nybesöket)", "30 min", "1 500 kr"), ('Återbesök<span class="cell-note">Cirka 20 min med läkaren, resten är efterarbete</span>', "30 min", "1 500 kr"), ('Återbesök<span class="cell-note">Cirka 35 min med läkaren, resten är efterarbete</span>', "45 min", "2 000 kr"), ('Återbesök<span class="cell-note">Cirka 45 min med läkaren, resten är efterarbete</span>', "60 min", "2 500 kr"), ("Telefonrådgivning", "20 min", "750 kr"), ("Anhörigkonsultation", "30 min", "1 500 kr"), ("Anhörigkonsultation", "60 min", "2 500 kr")])}
+{table("Läkarbesök", [('Nybesök hos specialistläkare i psykiatri<span class="cell-note">Cirka 50 min med läkaren. Eventuella recept ingår.</span>', "60 min", "2 500 kr"), ('Nybesök vid mer komplex frågeställning<span class="cell-note">Cirka 75 min med läkaren. Eventuella recept ingår.</span>', "90 min", "3 500 kr"), ("Journalgranskning inför övertag av pågående behandling (före nybesöket)", "30 min", "1 500 kr"), ('Återbesök<span class="cell-note">Cirka 20 min med läkaren. Eventuella recept ingår.</span>', "30 min", "1 500 kr"), ('Återbesök<span class="cell-note">Cirka 35 min med läkaren. Eventuella recept ingår.</span>', "45 min", "2 000 kr"), ('Återbesök<span class="cell-note">Cirka 45 min med läkaren. Eventuella recept ingår.</span>', "60 min", "2 500 kr"), ("Telefonrådgivning", "20 min", "750 kr"), ("Anhörigkonsultation", "30 min", "1 500 kr"), ("Anhörigkonsultation", "60 min", "2 500 kr")])}
 {table("Utredning", [("ADHD-utredning (psykolog och specialistläkare, inkl. läkarbesök 90 min)", "Flera besök", "26 900 kr")])}
 {table("Recept, intyg och administration", [("Receptförnyelse", "–", "450 kr"), ("Kontakt med andra vårdgivare", "20 min", "750 kr"), ("Remissutfärdande", "15 min", "750 kr"), ("Specialistunderlag för vård", "20 min", "1 000 kr"), ("Läkarintyg till försäkringsbolag / arbetsgivare (inkl. moms)", "20 min", "1 250 kr"), ("Reseintyg för läkemedel (inkl. moms)", "20 min", "1 250 kr"), ("Läkarintyg för förskola (inkl. moms)", "20 min", "1 250 kr"), ("Sjukintyg FK7804", "30 min", "1 500 kr"), ("Medicinsk sammanfattning på begäran", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag inför intyg, utlåtande eller bedömning", "30 min", "1 500 kr"), ("Journalgenomgång av externa underlag", "60 min", "2 500 kr"), ("Journalgenomgång av externa underlag", "90 min", "3 500 kr"), ("Läkarutlåtande för aktivitets- eller sjukersättning", "60 min", "2 500 kr"), ("Färdtjänstintyg (inkl. moms)", "20 min", "1 875 kr"), ("Läkarintyg Transportstyrelsen (inkl. moms)", "30 min", "1 875 kr"), ("Rättsligt intyg / medicinskt underlag (inkl. moms)", "30 min", "1 875 kr")])}
 {table("Provtagning och laboratorieprover", [("Provtagning och analyser av standardprover (SYNLAB)", "–", "500 kr"), ("Remiss utan läkarbesök (tillkommer)", "15 min", "750 kr"), ("Specialprover hos annat laboratorium, t.ex. Sahlgrenska (betalas i förskott)", "–", "Labbets pris + 150 kr")])}
