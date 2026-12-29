@@ -839,7 +839,7 @@ def adhd_treatment(s):
 <div class="section-head"><h2>Vilken väg passar dig?</h2></div>
 <div class="grid">
 <div class="card"><span class="eyebrow">Ingen pågående behandling</span><h3>Du har en diagnos men ingen läkare</h3>
-<p class="grow">Boka ett nybesök på 90 minuter och ladda upp ditt utredningsutlåtande i Kaddio före besöket. Du behöver ingen remiss.</p>
+<p class="grow">Boka ett nybesök på 90 minuter och ladda upp ditt utredningsutlåtande i Kaddio före besöket. Läkarens genomgång av utlåtandet ingår i nybesöket. Om du har mycket journalmaterial får du en tidsuppskattning och ett pris i förväg. Du behöver ingen remiss.</p>
 <div class="price-row"><span>Nybesök, 90 minuter</span><strong>3 500 kr</strong></div>
 <div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_90}">Boka via video</a>
 <a class="btn btn-ghost" href="{BOOK_ONSITE_90}">Boka i Göteborg</a></div></div>
@@ -857,6 +857,7 @@ def adhd_treatment(s):
 <li><b>Upptrappning: 30 minuter, 1 500 kr per besök.</b> Dosen höjs stegvis, med ett kort återbesök vid varje dosändring. Ibland behöver ni byta läkemedel. Därför varierar antalet besök.</li>
 <li><b>Stabil behandling: 30 minuter, 1 500 kr var sjätte månad.</b> Recept skrivs normalt för tre månader i taget. Receptförnyelse mellan besöken kostar 450 kr.</li>
 </ol>
+<p>Har du gjort utredningen någon annanstans börjar du med ett nybesök. Därefter gäller samma steg och priser för upptrappning och uppföljning.</p>
 </div></section>
 <section class="band-white"><div class="wrap prose">
 <h2>ADHD är ofta inte hela bilden</h2>
