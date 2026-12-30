@@ -313,7 +313,7 @@ def booking_faq(h):
     return [
         ("Vad kostar ett besök?", f'Nybesök hos specialistläkare i psykiatri kostar 2 500 kr (60 min) eller 3 500 kr (90 min). Återbesök kostar 1 500 kr (30 min), 2 000 kr (45 min) eller 2 500 kr (60 min). I tiden ingår läkarens journalföring och recept: vid ett återbesök på 30 minuter träffar du läkaren i cirka 20 minuter. Receptförnyelse kostar 450 kr. Alla priser finns på <a href="{h("/priser/")}">prissidan</a>.'),
         ("Ska jag välja 60 eller 90 minuter?", "Välj 90 minuter om din situation är mer komplex, till exempel vid frågor om ADHD, flera diagnoser eller lång behandlingshistorik. Nybesök på mottagningen i Göteborg är alltid 90 minuter. Är du osäker räcker det att boka 60 minuter online – läkaren hjälper dig vidare."),
-        ("Hur bokar jag?", f'Gå till <a href="{h("/boka/")}">Boka nybesök</a>, välj video eller mottagningen i Göteborg, läkare och en ledig tid. Du loggar in med BankID och betalar direkt vid bokningen. Inför besöket fyller du i en hälsodeklaration. Du behöver inte ringa eller skriva till oss först.'),
+        ("Hur bokar jag?", f'Gå till <a href="{h("/boka/")}">Boka nybesök</a>, välj video eller mottagningen i Göteborg, besökets längd, läkare och en ledig tid. Du loggar in med BankID och betalar direkt vid bokningen. Inför besöket fyller du i en hälsodeklaration. Du behöver inte ringa eller skriva till oss först.'),
         ("Vad ingår i nybesöket?", "En genomgång av dina besvär, din bakgrund och tidigare behandling, en medicinsk helhetsbedömning av en specialistläkare i psykiatri och ett förslag på fortsatt plan som ni går igenom tillsammans. Planen kan vara behandling, utredning, uppföljning eller hänvisning om en annan vårdform passar bättre."),
         ("Behöver jag remiss?", "Nej. Du bokar direkt. Har du journaler eller tidigare utredningar kan du ladda upp dem i Kaddio när du har bokat."),
         ("Hur snabbt kan jag få en tid?", f'Lediga tider syns direkt när du väljer besök på <a href="{h("/boka/")}">bokningssidan</a>.'),
@@ -502,17 +502,20 @@ def doctors_grid(s, path, short=False, place=None, only90=False):
     return '<div class="doctors">' + "".join(out) + "</div>"
 
 
-def visit_picker(s, path, place, only90=False):
-    """Välj läkare och tid. Används i korten för video och mottagning på flera sidor."""
-    rows = []
-    for img, name, role, bio, langs, slug, where, visits in DOCTORS:
-        shown = [v for v in visits if v[3] == place and not (only90 and v is V60)]
-        if not shown:
+def visit_picker(s, path, place):
+    """Välj besökets längd och sedan läkare. Används i korten för video och mottagning."""
+    out = []
+    for visit in (V60, V90, G90):
+        if visit[3] != place:
             continue
-        btns = "".join(visit_button(name, slug, v, f"Boka {v[1]}") for v in shown)
-        rows.append(f'<li><img src="{s.asset(path, "img/" + img)}" alt="" width="56" height="56" loading="lazy">'
-                    f'<div class="who"><b>{name}</b><span>{langs}</span></div><div class="actions">{btns}</div></li>')
-    return '<p class="pick-label">Välj läkare och se lediga tider</p><ul class="pick">' + "".join(rows) + "</ul>"
+        how = "via video" if place == "video" else "på mottagningen i Göteborg"
+        links = "".join(
+            f'<a class="pick" data-boka href="{book_url(slug, visit)}" aria-label="Boka {visit[1]} {how} hos {name}, {visit[2]}">'
+            f'<img src="{s.asset(path, "img/" + img)}" alt="" width="44" height="44" loading="lazy"><b>{name.split()[0]}</b>'
+            '<span aria-hidden="true">Se tider →</span></a>'
+            for img, name, role, bio, langs, slug, where, visits in DOCTORS if visit in visits)
+        out.append(f'<div class="pick-visit"><div class="price-row"><span>{visit[1].replace("min", "minuter")}</span><strong>{visit[2]}</strong></div>{links}</div>')
+    return "".join(out)
 
 
 def doctors_jsonld():
@@ -659,12 +662,9 @@ def goteborg(s):
 <div class="grid">
 <div class="card"><span class="eyebrow">På mottagningen</span><h3>Nybesök på Vändgatan 9</h3>
 <p class="grow">Du träffar en psykiatriker på plats i Göteborg. Nybesöket på mottagningen är alltid 90 minuter.</p>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
 {visit_picker(s, p, "plats")}</div>
 <div class="card"><span class="eyebrow">Via video</span><h3>Nybesök online</h3>
 <p class="grow">Träffa läkaren hemifrån, utan resväg. Passar de flesta bedömningar och uppföljningar.</p>
-<div class="price-row"><span>60 minuter</span><strong>2 500 kr</strong></div>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
 {visit_picker(s, p, "video")}</div>
 </div>
 <p class="muted" style="margin-top:18px">Du loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Läs <a href="{h('/vanliga-fragor/')}">vanliga frågor</a>.</p>
@@ -775,18 +775,15 @@ def boka(s):
     p = "/boka/"
     h = lambda t: s.href(p, t)
     body = page_hero(s, p, "Boka nybesök", "Hur vill du träffa läkaren?",
-                     "Alla nya patienter börjar med ett nybesök hos en specialistläkare i psykiatri. Välj video eller mottagningen i Göteborg och vilken läkare du vill träffa – sedan ser du lediga tider direkt.",
+                     "Alla nya patienter börjar med ett nybesök hos en specialistläkare i psykiatri. Välj video eller mottagningen i Göteborg, hur lång tid du behöver och vilken läkare du vill träffa. Sedan ser du lediga tider direkt.",
                      crumbs="Boka nybesök", cta=False) + f"""
 <section><div class="wrap">
 <div class="grid">
 <div class="card"><span class="eyebrow">Online – hela Sverige</span><h3>Nybesök via video</h3>
 <p class="grow">Du träffar läkaren via säker videolänk, var du än bor i Sverige. Välj 90 minuter om du har en mer komplex frågeställning, till exempel ADHD eller en lång sjukdomshistoria.</p>
-<div class="price-row"><span>60 minuter</span><strong>2 500 kr</strong></div>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
 {visit_picker(s, p, "video")}</div>
 <div class="card"><span class="eyebrow">På mottagningen i Göteborg</span><h3>Nybesök på plats</h3>
 <p>Du träffar läkaren på vår mottagning på {ADDRESS}. Nybesöket på plats är alltid 90 minuter.</p>
-<div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
 {visit_picker(s, p, "plats")}</div>
 </div>
 <div class="card" style="margin-top:24px"><span class="eyebrow">Pågående behandling</span><h3>Vill du att vi tar över din behandling?</h3>
