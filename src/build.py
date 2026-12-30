@@ -334,6 +334,12 @@ def booking_faq(h):
     ]
 
 
+# Avviso temporaneo su /priser/ e /boka/: togliere quando la regola è nota ai pazienti.
+PAY_RULE = "Om vi bokar tiden åt dig får du en betallänk i bekräftelsen, och besöket ska vara betalt senast 24 timmar före."
+PAY_NOTICE = f"""<div class="note"><strong>Nya rutiner för betalning från den 1 januari 2027</strong>
+<p>Vi byter system för fakturering och administration. Därför betalar du läkarbesöket online när du bokar. {PAY_RULE}</p></div>"""
+
+
 NOT_FOR_US = """<div class="note">
 <h2 style="font-size:1.3rem">Vi är inte rätt mottagning om du</h2>
 <ul>
@@ -561,7 +567,7 @@ def how(s):
 <h2>Andra yrkesgrupper</h2>
 <p>Läkaren leder vården. Vid behov arbetar vi tillsammans med legitimerad psykolog, till exempel vid utredning av ADHD, och med provtagning via externt laboratorium.</p>
 <h2>Betalning och avbokning</h2>
-<p>Vi är en privat mottagning utan avtal med regionen. Nybesök betalas vid bokningen. Villkor för avbokning och ombokning framgår när du bokar. Se alla <a href="{h('/priser/')}">priser</a>.</p>
+<p>Vi är en privat mottagning utan avtal med regionen. Läkarbesök betalas vid bokningen. {PAY_RULE} Villkor för avbokning och ombokning framgår när du bokar. Se alla <a href="{h('/priser/')}">priser</a>.</p>
 </div></section>
 <section><div class="wrap">{NOT_FOR_US}</div></section>
 {cta_band(s, p)}"""
@@ -784,6 +790,7 @@ def boka(s):
                      "Alla nya patienter börjar med ett nybesök hos en specialistläkare i psykiatri. Välj video eller mottagningen i Göteborg, hur lång tid du behöver och vilken läkare du vill träffa. Sedan ser du lediga tider direkt.",
                      crumbs="Boka nybesök", cta=False) + f"""
 <section><div class="wrap">
+<div style="margin-bottom:24px">{PAY_NOTICE}</div>
 <div class="grid">
 <div class="card"><span class="eyebrow">Online – hela Sverige</span><h3>Nybesök via video</h3>
 <p class="grow">Du träffar läkaren via säker videolänk, var du än bor i Sverige. Välj 90 minuter om du har en mer komplex frågeställning, till exempel ADHD eller en lång sjukdomshistoria.</p>
@@ -1202,6 +1209,7 @@ def prices(s):
                      "Vi är en privat mottagning utan avtal med regionen. Högkostnadsskyddet gäller inte. Alla priser i svenska kronor.",
                      crumbs="Priser", cta=False) + f"""
 <section><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+{PAY_NOTICE}
 <div class="note"><strong>Vad ingår i tiden?</strong><p>När du bokar ett läkarbesök är tiden läkarens hela arbetstid för besöket. Den räcker både till mötet med dig och till efterarbetet: journal, recept och planering av uppföljningen. I tabellen ser du ungefär hur länge du träffar läkaren.</p></div>
 {table("Läkarbesök", [('Nybesök hos specialistläkare i psykiatri<span class="cell-note">Cirka 50 min med läkaren. Eventuella recept ingår.</span>', "60 min", "2 500 kr"), ('Nybesök vid mer komplex frågeställning<span class="cell-note">Cirka 75 min med läkaren. Eventuella recept ingår.</span>', "90 min", "3 500 kr"), ("Journalgranskning inför övertag av pågående behandling (före nybesöket)", "30 min", "1 500 kr"), ('Återbesök<span class="cell-note">Cirka 20 min med läkaren. Eventuella recept ingår.</span>', "30 min", "1 500 kr"), ('Återbesök<span class="cell-note">Cirka 35 min med läkaren. Eventuella recept ingår.</span>', "45 min", "2 000 kr"), ('Återbesök<span class="cell-note">Cirka 45 min med läkaren. Eventuella recept ingår.</span>', "60 min", "2 500 kr"), ("Telefonrådgivning", "20 min", "750 kr"), ("Anhörigkonsultation", "30 min", "1 500 kr"), ("Anhörigkonsultation", "60 min", "2 500 kr")])}
 {table("Utredning", [("ADHD-utredning (psykolog och specialistläkare, inkl. läkarbesök 90 min)", "Flera besök", "26 900 kr")])}
@@ -1229,7 +1237,7 @@ def prices(s):
 <section class="band-white"><div class="wrap prose">
 <h2>Villkor</h2>
 <ul>
-<li>Nybesök betalas vid bokningen.</li>
+<li>Läkarbesök betalas vid bokningen. {PAY_RULE}</li>
 <li>Villkor för avbokning och ombokning framgår när du bokar.</li>
 <li>Tiderna är ungefärliga. I läkarbesökens tid ingår läkarens efterarbete, till exempel journal och recept.</li>
 <li>Intyg och administrativa tjänster är inte patientbesök och bokas separat.</li>
