@@ -44,11 +44,21 @@ def social_links():
 # Kaddio – direktlänkar. Uppdatera här när behandlingsformerna byter namn.
 # ---------------------------------------------------------------------------
 K = "https://lillakliniken.kaddio.com"
-BOOK_NEW_60 = K + "/booking/cal/psykiater-nybesok-60-min-online"
-BOOK_NEW_90 = K + "/booking/cal/psykiater-nybesok-90-min-online"
-BOOK_ADHD = K + "/booking/cal/psykiater-nybesok-90-min-online"   # byt till ADHD-frågeställning när den finns
-BOOK_RX = K + "/booking/cal/psykiater-forskrivningsfornyelse"
-BOOK_ONSITE_90 = K + "/booking/cal/psykiater-nybesok-90-min-mottagning-goteborg"
+# Nybesök som kan bokas utan inloggning: (Kaddio-tjänst, tid, pris, plats).
+V60 = ("psykiater-nybesok-60-min-online", "60 min", "2 500 kr", "video")
+V90 = ("psykiater-nybesok-90-min-online", "90 min", "3 500 kr", "video")
+G90 = ("psykiater-nybesok-90-min-mottagning-goteborg", "90 min", "3 500 kr", "plats")
+
+
+def book_url(doctor, visit):
+    """Direkt till lediga tider: läkare och besök är redan valda på webbplatsen.
+    selectonly=true gör att Kaddio hoppar över stegen Behandlare och Plats och
+    glömmer tidigare val. static/js/menu.js lägger till dagens datum vid klick."""
+    return f"{K}/booking/cal/{doctor}/{visit[0]}?selectonly=true"
+
+
+# Receptförnyelse, återbesök och intyg visas i Kaddio bara för inloggade patienter.
+# Länka därför till LOGIN, aldrig direkt till tjänsten (då visas bara nybesök).
 LOGIN = K + "/login"
 CONTACT_FORM = K + "/contact-us"
 KDK = "https://lillaklinikendk.kaddio.com"   # dansk enhed (DKK)
@@ -303,7 +313,7 @@ def booking_faq(h):
     return [
         ("Vad kostar ett besök?", f'Nybesök hos specialistläkare i psykiatri kostar 2 500 kr (60 min) eller 3 500 kr (90 min). Återbesök kostar 1 500 kr (30 min), 2 000 kr (45 min) eller 2 500 kr (60 min). I tiden ingår läkarens journalföring och recept: vid ett återbesök på 30 minuter träffar du läkaren i cirka 20 minuter. Receptförnyelse kostar 450 kr. Alla priser finns på <a href="{h("/priser/")}">prissidan</a>.'),
         ("Ska jag välja 60 eller 90 minuter?", "Välj 90 minuter om din situation är mer komplex, till exempel vid frågor om ADHD, flera diagnoser eller lång behandlingshistorik. Nybesök på mottagningen i Göteborg är alltid 90 minuter. Är du osäker räcker det att boka 60 minuter online – läkaren hjälper dig vidare."),
-        ("Hur bokar jag?", f'Gå till <a href="{h("/boka/")}">Boka nybesök</a>, välj video eller mottagningen i Göteborg och välj en ledig tid. Du loggar in med BankID och betalar direkt vid bokningen. Inför besöket fyller du i en hälsodeklaration. Du behöver inte ringa eller skriva till oss först.'),
+        ("Hur bokar jag?", f'Gå till <a href="{h("/boka/")}">Boka nybesök</a>, välj video eller mottagningen i Göteborg, läkare och en ledig tid. Du loggar in med BankID och betalar direkt vid bokningen. Inför besöket fyller du i en hälsodeklaration. Du behöver inte ringa eller skriva till oss först.'),
         ("Vad ingår i nybesöket?", "En genomgång av dina besvär, din bakgrund och tidigare behandling, en medicinsk helhetsbedömning av en specialistläkare i psykiatri och ett förslag på fortsatt plan som ni går igenom tillsammans. Planen kan vara behandling, utredning, uppföljning eller hänvisning om en annan vårdform passar bättre."),
         ("Behöver jag remiss?", "Nej. Du bokar direkt. Har du journaler eller tidigare utredningar kan du ladda upp dem i Kaddio när du har bokat."),
         ("Hur snabbt kan jag få en tid?", f'Lediga tider syns direkt när du väljer besök på <a href="{h("/boka/")}">bokningssidan</a>.'),
@@ -450,13 +460,13 @@ def home(s):
 DOCTORS = [
     ("giuseppe-guerriero.jpg", "Giuseppe Guerriero", "Specialistläkare i psykiatri · grundare och medicinskt ansvarig",
      "Ser varje människa som en helhet, där symtom är ett uttryck för samspelet mellan kropp, psyke och livssituation. Lång klinisk erfarenhet i Sverige och internationellt, och doktorand vid Sahlgrenska akademin, Göteborgs universitet.",
-     "Svenska, italienska, engelska, danska", "giuseppe-guerriero", "Online och på mottagningen i Göteborg"),
+     "Svenska, italienska, engelska, danska", "giuseppe-guerriero", "Online och på mottagningen i Göteborg", [V90, G90]),
     ("nikolai-magerkurth.jpg", "Nikolai Magerkurth", "Specialistläkare i psykiatri",
      "Humanistisk och fenomenologisk inriktning med en helhetssyn på människan. Ser behandling som en relationell process där samtalet är lika viktigt som läkemedlet.",
-     "Svenska, engelska, spanska", "nikolai-magerkurth", "Online via video"),
+     "Svenska, engelska, spanska", "nikolai-magerkurth", "Online via video", [V60, V90]),
     ("cecilia-mircica.jpg", "Cecilia Mircica", "Specialistläkare i psykiatri och allmänmedicin",
      "Helhetsinriktad och systemisk, med blick för relationer, familj och livssituation. Kombinerar medicinska och psykologiska perspektiv och har även utbildning i psykologi och psykoterapi.",
-     "Svenska, rumänska, engelska", "cecilia-mircica", "På mottagningen i Göteborg"),
+     "Svenska, rumänska, engelska", "cecilia-mircica", "På mottagningen i Göteborg", [G90]),
 ]
 
 
@@ -467,18 +477,42 @@ def hero_doctors(s, path):
             'Specialister i psykiatri. Giuseppe forskar även vid Sahlgrenska akademin, Göteborgs universitet.</span></a>')
 
 
-def doctors_grid(s, path, short=False, only=None):
+def visit_button(name, slug, visit, label):
+    first = name.split()[0]
+    how = "via video" if visit[3] == "video" else "på mottagningen i Göteborg"
+    return (f'<a class="btn btn-primary" data-boka href="{book_url(slug, visit)}" '
+            f'aria-label="{label} – nybesök {how} hos {first}, {visit[2]}">{label}</a>')
+
+
+def doctors_grid(s, path, short=False, place=None, only90=False):
+    """Läkarna. Med bokningsknappar (short=False) som går direkt till lediga tider."""
     out = []
-    for img, name, role, bio, langs, slug, where in DOCTORS:
-        if only and only not in where:
+    for img, name, role, bio, langs, slug, where, visits in DOCTORS:
+        shown = [v for v in visits if (not place or v[3] == place) and (not only90 or v is not V60)]
+        if not shown:
             continue
         b = "" if short else f"<p>{bio}</p>"
         src = s.asset(path, "img/" + img)
-        book = "" if short else (f'<span class="langs">Nybesök: {where}</span>'
-                                 f'<a class="btn btn-primary doctor-book" href="{K}/booking/{slug}">Boka tid hos {name.split()[0]}</a>')
+        book = "" if short else (
+            f'<span class="langs">Nybesök: {where}</span><div class="doctor-book">'
+            + "".join(visit_button(name, slug, v, f'Boka {v[1]} {"video" if v[3] == "video" else "i Göteborg"}') for v in shown)
+            + "</div>")
         out.append(f'<div class="doctor"><img class="photo" src="{src}" alt="{name}" width="120" height="120" loading="lazy"><h3>{name}</h3>'
                    f'<span class="role">{role}</span>{b}<span class="langs">Språk: {langs}</span>{book}</div>')
     return '<div class="doctors">' + "".join(out) + "</div>"
+
+
+def visit_picker(s, path, place, only90=False):
+    """Välj läkare och tid. Används i korten för video och mottagning på flera sidor."""
+    rows = []
+    for img, name, role, bio, langs, slug, where, visits in DOCTORS:
+        shown = [v for v in visits if v[3] == place and not (only90 and v is V60)]
+        if not shown:
+            continue
+        btns = "".join(visit_button(name, slug, v, f"Boka {v[1]}") for v in shown)
+        rows.append(f'<li><img src="{s.asset(path, "img/" + img)}" alt="" width="56" height="56" loading="lazy">'
+                    f'<div class="who"><b>{name}</b><span>{langs}</span></div><div class="actions">{btns}</div></li>')
+    return '<p class="pick-label">Välj läkare och se lediga tider</p><ul class="pick">' + "".join(rows) + "</ul>"
 
 
 def doctors_jsonld():
@@ -487,7 +521,7 @@ def doctors_jsonld():
         {"@type": "Person", "name": name, "jobTitle": role.split(" · ")[0], "image": f"{SITE_URL}/img/{img}",
          "url": SITE_URL + "/lakare/", "knowsLanguage": langs.split(", "),
          "worksFor": {"@type": "MedicalClinic", "name": "Lillakliniken Psykiatri Cura", "url": SITE_URL + "/"}}
-        for img, name, role, bio, langs, slug, where in DOCTORS]}
+        for img, name, role, bio, langs, slug, where, visits in DOCTORS]}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
@@ -507,7 +541,7 @@ def how(s):
 </div></section>
 <section class="band-white"><div class="wrap prose">
 <h2>Online eller på mottagningen</h2>
-<p>De flesta besök sker via video, oavsett var i Sverige du bor. Vår mottagning ligger i en villa i ett lugnt bostadsområde nära Östra sjukhuset, på {ADDRESS}. Besök på mottagningen bokas efter överenskommelse med din läkare, till exempel när en fysisk undersökning behövs.</p>
+<p>De flesta besök sker via video, oavsett var i Sverige du bor. Vår mottagning ligger i en villa i ett lugnt bostadsområde nära Östra sjukhuset, på {ADDRESS}. Ett <a href="{h('/boka/')}">nybesök på mottagningen</a> bokar du direkt. Återbesök kan också ske där, till exempel när en kroppslig undersökning behövs.</p>
 <h2>Vad du kan förvänta dig vid första besöket</h2>
 <ul>
 <li>En genomgång av dina besvär, din bakgrund och tidigare behandling</li>
@@ -552,21 +586,19 @@ def online(s):
 </div></section>
 <section style="padding-top:0"><div class="wrap">
 <div class="section-head"><h2>Boka en psykiatriker online</h2>
-<p class="muted">Du behöver ingen remiss. Välj hur lång tid du vill ha och se lediga tider direkt.</p></div>
+<p class="muted">Du behöver ingen remiss. Fundera på hur lång tid du behöver. Välj sedan läkare här under och se lediga tider direkt.</p></div>
 <div class="grid">
 <div class="card"><h3>Nybesök 60 minuter</h3>
 <p class="grow">Passar när du söker för ett avgränsat besvär, eller är osäker på vad du ska välja.</p>
-<div class="price-row"><span>Via video</span><strong>2 500 kr</strong></div>
-<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_60}">Boka 60 min</a></div></div>
+<div class="price-row"><span>Via video</span><strong>2 500 kr</strong></div></div>
 <div class="card"><h3>Nybesök 90 minuter</h3>
 <p class="grow">Passar när du har flera diagnoser, en lång behandlingshistorik eller frågor om ADHD.</p>
-<div class="price-row"><span>Via video</span><strong>3 500 kr</strong></div>
-<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_90}">Boka 90 min</a></div></div>
+<div class="price-row"><span>Via video</span><strong>3 500 kr</strong></div></div>
 </div>
 </div></section>
 <section class="band-white"><div class="wrap">
-<div class="section-head"><h2>Psykiatrikerna du kan träffa via video</h2></div>
-{doctors_grid(s, p, only="Online")}
+<div class="section-head"><h2 id="lakare">Välj psykiatriker och se lediga tider</h2></div>
+{doctors_grid(s, p, place="video")}
 </div></section>
 <section><div class="wrap prose">
 <h2>Så går ett videobesök till</h2>
@@ -628,12 +660,12 @@ def goteborg(s):
 <div class="card"><span class="eyebrow">På mottagningen</span><h3>Nybesök på Vändgatan 9</h3>
 <p class="grow">Du träffar en psykiatriker på plats i Göteborg. Nybesöket på mottagningen är alltid 90 minuter.</p>
 <div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
-<div class="actions"><a class="btn btn-primary" href="{BOOK_ONSITE_90}">Boka på mottagningen</a></div></div>
+{visit_picker(s, p, "plats")}</div>
 <div class="card"><span class="eyebrow">Via video</span><h3>Nybesök online</h3>
-<p class="grow">Samma specialistläkare, utan resväg. Passar de flesta bedömningar och uppföljningar.</p>
+<p class="grow">Träffa läkaren hemifrån, utan resväg. Passar de flesta bedömningar och uppföljningar.</p>
 <div class="price-row"><span>60 minuter</span><strong>2 500 kr</strong></div>
 <div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
-<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_60}">Boka 60 min</a><a class="btn btn-ghost" href="{BOOK_NEW_90}">Boka 90 min</a></div></div>
+{visit_picker(s, p, "video")}</div>
 </div>
 <p class="muted" style="margin-top:18px">Du loggar in med BankID och betalar vid bokningen. Osäker på vad du ska välja? Läs <a href="{h('/vanliga-fragor/')}">vanliga frågor</a>.</p>
 </div></section>
@@ -743,7 +775,7 @@ def boka(s):
     p = "/boka/"
     h = lambda t: s.href(p, t)
     body = page_hero(s, p, "Boka nybesök", "Hur vill du träffa läkaren?",
-                     "Alla nya patienter börjar med ett nybesök hos en specialistläkare i psykiatri. Välj om du vill ses via video eller på vår mottagning i Göteborg – sedan ser du lediga tider direkt.",
+                     "Alla nya patienter börjar med ett nybesök hos en specialistläkare i psykiatri. Välj video eller mottagningen i Göteborg och vilken läkare du vill träffa – sedan ser du lediga tider direkt.",
                      crumbs="Boka nybesök", cta=False) + f"""
 <section><div class="wrap">
 <div class="grid">
@@ -751,12 +783,11 @@ def boka(s):
 <p class="grow">Du träffar läkaren via säker videolänk, var du än bor i Sverige. Välj 90 minuter om du har en mer komplex frågeställning, till exempel ADHD eller en lång sjukdomshistoria.</p>
 <div class="price-row"><span>60 minuter</span><strong>2 500 kr</strong></div>
 <div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
-<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_60}">Boka 60 min online</a>
-<a class="btn btn-ghost" href="{BOOK_NEW_90}">Boka 90 min online</a></div></div>
+{visit_picker(s, p, "video")}</div>
 <div class="card"><span class="eyebrow">På mottagningen i Göteborg</span><h3>Nybesök på plats</h3>
-<p class="grow">Du träffar läkaren på vår mottagning på {ADDRESS}. Nybesöket på plats är alltid 90 minuter.</p>
+<p>Du träffar läkaren på vår mottagning på {ADDRESS}. Nybesöket på plats är alltid 90 minuter.</p>
 <div class="price-row"><span>90 minuter</span><strong>3 500 kr</strong></div>
-<div class="actions"><a class="btn btn-primary" href="{BOOK_ONSITE_90}">Boka 90 min på mottagningen</a></div></div>
+{visit_picker(s, p, "plats")}</div>
 </div>
 <div class="card" style="margin-top:24px"><span class="eyebrow">Pågående behandling</span><h3>Vill du att vi tar över din behandling?</h3>
 <p class="grow">Har du redan en diagnos och pågående läkemedelsbehandling, till exempel för ADHD, börjar du med en journalgranskning. Läkaren går igenom din journal och tidigare utredning och ger besked om vi kan ta över behandlingen och vilket nybesök som passar. Skriv till oss via kontaktformuläret, så återkommer vi med pris och nästa steg. Du betalar via en länk innan granskningen och laddar upp journalkopia och utredning i Kaddio. Övertag kan inte garanteras innan medicinsk bedömning. Gäller det ADHD? <a href="{h('/adhd-behandling/')}">Läs hur det går till</a>.</p>
@@ -841,8 +872,7 @@ def adhd_treatment(s):
 <div class="card"><span class="eyebrow">Ingen pågående behandling</span><h3>Du har en diagnos men ingen läkare</h3>
 <p class="grow">Boka ett nybesök på 90 minuter och ladda upp ditt utredningsutlåtande i Kaddio före besöket. Läkarens genomgång av utlåtandet ingår i nybesöket. Om du har mycket journalmaterial får du en tidsuppskattning och ett pris i förväg. Du behöver ingen remiss.</p>
 <div class="price-row"><span>Nybesök, 90 minuter</span><strong>3 500 kr</strong></div>
-<div class="actions"><a class="btn btn-primary" href="{BOOK_NEW_90}">Boka via video</a>
-<a class="btn btn-ghost" href="{BOOK_ONSITE_90}">Boka i Göteborg</a></div></div>
+<div class="actions"><a class="btn btn-primary" href="#lakare">Välj läkare och tid</a></div></div>
 <div class="card"><span class="eyebrow">Pågående behandling</span><h3>Du har redan läkemedel från en annan mottagning</h3>
 <p class="grow">Börja med en journalgranskning. Läkaren läser din journal och utredning och ger besked om vi kan ta över och vilket nybesök som passar. Nybesöket betalas separat.</p>
 <div class="price-row"><span>Journalgranskning, 30 minuter</span><strong>1 500 kr</strong></div>
@@ -884,8 +914,8 @@ def adhd_treatment(s):
 <p class="muted" style="margin-top:16px">Läkemedel och eventuella prover betalas separat. Se alla <a href="{h('/priser/')}">priser</a>.</p>
 </div></section>
 <section><div class="wrap">
-<div class="section-head"><h2>Läkarna du kan träffa</h2></div>
-{doctors_grid(s, p)}
+<div class="section-head"><h2 id="lakare">Boka nybesök, 90 minuter</h2><p class="muted">Välj läkare. Du kommer direkt till lediga tider.</p></div>
+{doctors_grid(s, p, only90=True)}
 </div></section>
 <section class="band-white"><div class="wrap">
 <div class="section-head"><h2>Vanliga frågor</h2></div>
@@ -1124,8 +1154,8 @@ def rx(s):
 <section><div class="wrap prose">
 <h2>Receptförnyelse</h2>
 <p>Receptförnyelse innebär alltid en medicinsk bedömning av läkare, som går igenom journal, tidigare ordinationer och behandlingsplan. Avgiften (450 kr) gäller bedömningen, även om receptet inte förnyas.</p>
-<p>Så går det till: du väljer din läkare, loggar in med BankID och betalar 450 kr vid beställningen. Därefter fyller du i ett kort formulär om vilket läkemedel det gäller och hur du mår. Din läkare går igenom begäran inom 48 timmar på vardagar.</p>
-<p><a class="btn btn-primary" href="{BOOK_RX}">Begär receptförnyelse (BankID)</a></p>
+<p>Så går det till: du loggar in med BankID, går till Tidsbokning och väljer <b>Förskrivningsförnyelse</b> och din läkare. Du betalar 450 kr vid beställningen. Därefter fyller du i ett kort formulär om vilket läkemedel det gäller och hur du mår. Din läkare går igenom begäran inom 48 timmar på vardagar.</p>
+<p><a class="btn btn-primary" href="{LOGIN}">Logga in och begär receptförnyelse</a></p>
 <div class="note">
 <h3 style="font-size:1.1rem">Beställer du för en patient?</h3>
 <p>Är du sjuksköterska i hemsjukvården, personal på ett boende, god man eller annat ombud skickar du receptbegäran via vårt <a href="{CONTACT_FORM}">kontaktformulär</a> – det kräver inget BankID. Ange patientens namn och personnummer, vilka läkemedel och doser det gäller, när de tar slut, hur läkemedlen förvaras samt ditt namn, din roll och hur vi når dig. Formuläret är krypterat, så du kan skriva patientuppgifter där. Vi svarar inom två arbetsdagar. Avgiften för receptbedömning faktureras patienten.</p>
@@ -1232,7 +1262,7 @@ def contact(s):
 <div class="grid grid-3">
 <div class="card"><h3>Skriv till oss</h3><p class="grow">Gäller det pris eller bokning? Svaret finns oftast redan bland <a href="{s.href(p, '/vanliga-fragor/')}">vanliga frågor</a>. Frågor om vård, recept, intyg eller bokning – ny patient eller redan patient. Meddelandet hamnar säkert hos oss i journalsystemet. Vi svarar inom två arbetsdagar.</p><a class="btn btn-primary" href="{CONTACT_FORM}">Öppna kontaktformuläret</a><a class="small" href="{LOGIN}">Redan patient? Logga in med BankID →</a></div>
 <div class="card"><h3>Ny patient?</h3><p class="grow">Du behöver inte ringa eller skriva först. Boka en läkarbedömning direkt med BankID – det går snabbast.</p><a class="btn btn-ghost" href="{s.href(p, '/boka/')}">Boka läkarbedömning</a></div>
-<div class="card"><h3>Mottagning</h3><p class="grow">{ADDRESS}. Besök på mottagningen sker efter överenskommelse med din läkare.</p><p class="small">E-post för allmänna frågor (inte för personuppgifter eller hälsofrågor): {EMAIL}</p></div>
+<div class="card"><h3>Mottagning</h3><p class="grow">{ADDRESS}. Alla besök är tidsbokade. Nybesök på plats bokar du direkt, återbesök när du är inloggad.</p><p class="small">E-post för allmänna frågor (inte för personuppgifter eller hälsofrågor): {EMAIL}</p></div>
 </div>
 <div class="note" style="margin-top:24px">
 <h2 style="font-size:1.3rem">Vårdpersonal, kommun, boende eller ombud?</h2>
