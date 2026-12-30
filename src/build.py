@@ -8,6 +8,7 @@ Användning:
 Allt innehåll finns i den här filen. Ändra texter, priser eller Kaddio-länkar här
 och kör skriptet igen.
 """
+import hashlib
 import json
 import os
 import re
@@ -109,6 +110,11 @@ class Site:
         depth = len(cur_dir.split("/")) if cur_dir else 0
         return "../" * depth + a
 
+    def versioned(self, cur, a):
+        """Som asset(), men med filens hash så att webbläsaren hämtar ny CSS/JS direkt."""
+        with open(os.path.join(STATIC, a), "rb") as f:
+            return self.asset(cur, a) + "?v=" + hashlib.sha256(f.read()).hexdigest()[:8]
+
     def write(self, path, html):
         dest = os.path.join(self.out, path.strip("/"), "index.html") if path != "/404" else os.path.join(self.out, "404.html")
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -124,7 +130,7 @@ class Site:
 
 def layout(s, path, title, desc, body, lang="sv", alt=None, jsonld=""):
     h = lambda t: s.href(path, t)
-    css = s.asset(path, "css/site.css")
+    css = s.versioned(path, "css/site.css")
     ico = s.asset(path, "favicon.svg")
     canonical = SITE_URL + path
     alt_links = ""
@@ -179,7 +185,7 @@ def layout(s, path, title, desc, body, lang="sv", alt=None, jsonld=""):
 <meta name="theme-color" content="#16232B">
 <link rel="icon" href="{ico}" type="image/svg+xml">
 <link rel="stylesheet" href="{css}">
-<script src="{s.asset(path, "js/menu.js")}" defer></script>
+<script src="{s.versioned(path, "js/menu.js")}" defer></script>
 {jsonld}
 </head>
 <body>
@@ -460,7 +466,7 @@ def home(s):
 DOCTORS = [
     ("giuseppe-guerriero.jpg", "Giuseppe Guerriero", "Specialistläkare i psykiatri · grundare och medicinskt ansvarig",
      "Ser varje människa som en helhet, där symtom är ett uttryck för samspelet mellan kropp, psyke och livssituation. Lång klinisk erfarenhet i Sverige och internationellt, och doktorand vid Sahlgrenska akademin, Göteborgs universitet.",
-     "Svenska, italienska, engelska, danska", "giuseppe-guerriero", "Online och på mottagningen i Göteborg", [V90, G90]),
+     "Svenska, italienska, engelska, danska", "giuseppe-guerriero", "Online och på mottagningen i Göteborg", [V60, V90, G90]),
     ("nikolai-magerkurth.jpg", "Nikolai Magerkurth", "Specialistläkare i psykiatri",
      "Humanistisk och fenomenologisk inriktning med en helhetssyn på människan. Ser behandling som en relationell process där samtalet är lika viktigt som läkemedlet.",
      "Svenska, engelska, spanska", "nikolai-magerkurth", "Online via video", [V60, V90]),
