@@ -11,3 +11,14 @@ if (menu) {
     }
   });
 }
+
+// Bokningslänkar till Kaddio: börja alltid från i dag. Annars minns Kaddio datumet
+// från en tidigare sökning och kan visa en vecka utan lediga tider.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-boka]");
+  if (!a) return;
+  const d = new Date();
+  const url = new URL(a.href);
+  url.searchParams.set("date", [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"));
+  a.href = url.toString();
+});

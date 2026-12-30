@@ -222,7 +222,13 @@ caption { text-align: left; padding: 18px 20px 4px; font-family: var(--font-disp
 .doctor .role { color: var(--accent); font-weight: 600; font-size: 0.97rem; }
 .doctor p { color: var(--muted); }
 .doctor .langs { font-size: 0.92rem; color: var(--faint); }
-.doctor .doctor-book { margin-top: auto; align-self: flex-start; }
+.doctor .doctor-book { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; }
+.pick-visit { display: grid; gap: 10px; }
+.pick-visit + .pick-visit { margin-top: 10px; }
+.pick { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 7px 16px 7px 8px; border: 1.5px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.pick:hover { border-color: var(--accent); }
+.pick img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--soft); }
+.pick span { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
 
 .faq { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
