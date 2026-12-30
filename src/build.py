@@ -63,10 +63,10 @@ def book_url(doctor, visit):
 LOGIN = K + "/login"
 CONTACT_FORM = K + "/contact-us"
 KDK = "https://lillaklinikendk.kaddio.com"   # dansk enhed (DKK)
-DK_FIRST_60 = KDK + "/booking/cal/psykiater-frste-konsultation-60-min-online"
-DK_FIRST_90 = KDK + "/booking/cal/psykiater-frste-konsultation-90-min-online"
-# Danmark: False = ingen nye patienter (pause besluttet 2026-12-26, tages op igen i slutningen af marts 2027).
-DK_NYE_PATIENTER = False
+DK_FIRST_60 = KDK + "/booking/cal/giuseppe-guerriero/psykiater-frste-konsultation-60-min-online?selectonly=true"
+DK_FIRST_90 = KDK + "/booking/cal/giuseppe-guerriero/psykiater-frste-konsultation-90-min-online?selectonly=true"
+# Danmark: False = ingen nye patienter (pause 2026-12-26 til 2026-12-30, genåbnet af Giuseppe).
+DK_NYE_PATIENTER = True
 DK_LOGIN = KDK + "/login"
 DK_CONTACT_FORM = KDK + "/contact-us"
 
@@ -158,7 +158,7 @@ def layout(s, path, title, desc, body, lang="sv", alt=None, jsonld=""):
                      ("/dk/#laege", "Lægen"), ("/dk/kontakt/", "Kontakt")]
         if DK_NYE_PATIENTER:
             login = f'<a class="btn btn-ghost" href="{DK_LOGIN}">Log ind</a>'
-            book = f'<a class="btn btn-primary" href="{DK_FIRST_60}">Book konsultation</a>'
+            book = f'<a class="btn btn-primary" href="{h("/dk/")}#book">Book konsultation</a>'
         else:
             login = ""
             book = f'<a class="btn btn-primary" href="{DK_LOGIN}">Log ind</a>'
@@ -338,6 +338,10 @@ def booking_faq(h):
 PAY_RULE = "Om vi bokar tiden åt dig får du en betallänk i bekräftelsen, och besöket ska vara betalt senast 24 timmar före."
 PAY_NOTICE = f"""<div class="note"><strong>Nya rutiner för betalning från den 1 januari 2027</strong>
 <p>Vi byter system för fakturering och administration. Därför betalar du läkarbesöket online när du bokar. {PAY_RULE}</p></div>"""
+
+
+DK_PAY_NOTICE = """<div class="note"><strong>Nye betalingsrutiner fra den 1. januar 2027</strong>
+<p>Vi skifter system til fakturering og administration. Derfor betaler du konsultationen online, når du booker. Hvis vi booker tiden for dig, får du et betalingslink i bekræftelsen, og konsultationen skal være betalt senest 24 timer før.</p></div>"""
 
 
 NOT_FOR_US = """<div class="note">
@@ -1349,13 +1353,21 @@ def dk_home(s):
     h = lambda t: s.href(p, t)
     if DK_NYE_PATIENTER:
         pause = ""
-        cta = f'<a class="btn btn-primary btn-lg" href="{DK_FIRST_60}">Book første konsultation</a>'
+        def visit(minutes, price, url):
+            return (f'<div class="pick-visit"><div class="price-row"><span>{minutes} minutter</span><strong>{price} kr.</strong></div>'
+                    f'<a class="pick" data-boka href="{url}" aria-label="Book {minutes} minutter via video hos Giuseppe Guerriero, {price} kr.">'
+                    f'<img src="{s.asset(p, "img/giuseppe-guerriero.jpg")}" alt="" width="44" height="44"><b>Giuseppe</b>'
+                    '<span aria-hidden="true">Se tider →</span></a></div>')
+        visits = visit("60", "2 500", DK_FIRST_60) + visit("90", "3 500", DK_FIRST_90)
+        cta = f'<a class="btn btn-primary btn-lg" href="#book">Book første konsultation</a>'
         meta = ("Privat psykiater online: speciallæge i psykiatri via video i hele Danmark. "
                 "Første konsultation fra 2 500 kr. Log ind med MitID.")
     else:
         pause = ('<div class="note"><p><b>Vi tager ikke imod nye patienter i Danmark lige nu.</b> '
                  'Er du allerede patient hos os, fortsætter din behandling som planlagt. '
                  'Log ind for at booke opfølgning eller skrive til os.</p></div>')
+        visits = ('<div class="price-row"><span>60 minutter</span><strong>2 500 kr.</strong></div>'
+                  '<div class="price-row"><span>90 minutter</span><strong>3 500 kr.</strong></div>')
         cta = f'<a class="btn btn-primary btn-lg" href="{DK_LOGIN}">Allerede patient? Log ind</a>'
         meta = ("Speciallæge i psykiatri via video i Danmark. Vi tager ikke imod nye patienter lige nu. "
                 "Er du allerede patient, kan du logge ind med MitID.")
@@ -1365,14 +1377,13 @@ def dk_home(s):
 <span class="eyebrow">Speciallæge i psykiatri</span>
 <h1>Psykiater online – i hele Danmark</h1>
 <p class="lead">Psykiatrisk vurdering, medicinsk behandling og opfølgning hos speciallæge i psykiatri. Alle konsultationer foregår som videokonsultation.</p>
-{pause}
+{pause}{DK_PAY_NOTICE}
 <div class="actions">{cta}
 <a class="btn btn-ghost btn-lg" href="#sadan">Sådan foregår det</a></div>
 </div>
-<aside class="hero-side"><div class="price-card" id="priser">
+<aside class="hero-side"><div class="price-card" id="book">
 <h2>Første konsultation</h2>
-<div class="price-row"><span>60 minutter</span><strong>2 500 kr.</strong></div>
-<div class="price-row"><span>90 minutter</span><strong>3 500 kr.</strong></div>
+{visits}
 <ul class="checks">
 <li>{CHECK}Kun videokonsultation</li>
 <li>{CHECK}Log ind med MitID</li>
@@ -1383,13 +1394,13 @@ def dk_home(s):
 <section id="sadan" class="band-white"><div class="wrap">
 <div class="section-head"><h2>Sådan foregår det</h2></div>
 <ol class="steps">
-<li><b>Book og udfyld</b><span>Du booker online, logger ind med MitID og udfylder en helbredserklæring.</span></li>
+<li><b>Book og udfyld</b><span>Du booker online, logger ind med MitID, betaler og udfylder en helbredserklæring.</span></li>
 <li><b>Videokonsultation</b><span>Du taler med en speciallæge i psykiatri via video.</span></li>
 <li><b>Vurdering og plan</b><span>Lægen foretager en psykiatrisk vurdering og foreslår næste skridt.</span></li>
 <li><b>Opfølgning</b><span>Ved behov fortsætter du med opfølgende konsultationer hos samme læge.</span></li>
 </ol>
 </div></section>
-<section><div class="wrap">
+<section id="priser"><div class="wrap">
 <div class="section-head"><h2>Priser</h2><p class="muted">Alle priser i danske kroner.</p></div>
 <div class="table-box"><table><thead><tr><th scope="col">Ydelse</th><th scope="col">Tid</th><th scope="col" class="num">Pris</th></tr></thead><tbody>
 <tr><td>Første konsultation</td><td>60 min</td><td class="num">2 500 kr.</td></tr>
